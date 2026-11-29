@@ -1475,9 +1475,9 @@ theorem mix_swap (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) (μ ν : FinDist α) :
 
 /-- A point in the first law's support remains supported by a mixture with
 positive first weight. -/
-theorem mem_support_mix_left (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
-    (ht : 0 < t) {μ ν : FinDist α} {a : α} (ha : a ∈ μ.support) :
-    a ∈ (mix t h0 h1 μ ν).support := by
+theorem mem_support_mix_left (t : ℝ) (ht : 0 < t) (h1 : t ≤ 1)
+    {μ ν : FinDist α} {a : α} (ha : a ∈ μ.support) :
+    a ∈ (mix t ht.le h1 μ ν).support := by
   rw [← prob_pos_iff, prob_mix]
   exact add_pos_of_pos_of_nonneg
     (mul_pos ht (prob_pos_iff.mpr ha))
@@ -1485,9 +1485,9 @@ theorem mem_support_mix_left (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
 
 /-- A point in the second law's support remains supported by a mixture whose
 second weight is positive. -/
-theorem mem_support_mix_right (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
-    (ht : t < 1) {μ ν : FinDist α} {a : α} (ha : a ∈ ν.support) :
-    a ∈ (mix t h0 h1 μ ν).support := by
+theorem mem_support_mix_right (t : ℝ) (h0 : 0 ≤ t) (ht : t < 1)
+    {μ ν : FinDist α} {a : α} (ha : a ∈ ν.support) :
+    a ∈ (mix t h0 ht.le μ ν).support := by
   rw [← prob_pos_iff, prob_mix]
   exact add_pos_of_nonneg_of_pos
     (mul_nonneg h0 (prob_nonneg μ a))
@@ -1495,9 +1495,9 @@ theorem mem_support_mix_right (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
 
 /-- With both weights positive, the support of a mixture is exactly the union
 of the two supports. -/
-theorem mem_support_mix_iff (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
-    (ht0 : 0 < t) (ht1 : t < 1) {μ ν : FinDist α} {a : α} :
-    a ∈ (mix t h0 h1 μ ν).support ↔ a ∈ μ.support ∨ a ∈ ν.support := by
+theorem mem_support_mix_iff (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1)
+    {μ ν : FinDist α} {a : α} :
+    a ∈ (mix t ht0.le ht1.le μ ν).support ↔ a ∈ μ.support ∨ a ∈ ν.support := by
   constructor
   · intro ha
     by_contra hmem
@@ -1507,17 +1507,17 @@ theorem mem_support_mix_iff (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
       prob_eq_zero_iff.mpr hν] at ha
     linarith
   · rintro (ha | ha)
-    · exact mem_support_mix_left t h0 h1 ht0 ha
-    · exact mem_support_mix_right t h0 h1 ht1 ha
+    · exact mem_support_mix_left t ht0 ht1.le ha
+    · exact mem_support_mix_right t ht0.le ht1 ha
 
 /-- A nondegenerate mixture of two point masses supports exactly its named
 points. -/
 theorem mem_support_mix_pure_iff
-    (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) (ht0 : 0 < t) (ht1 : t < 1)
+    (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1)
     (first second a : α) :
-    a ∈ (mix t h0 h1 (pure first) (pure second)).support ↔
+    a ∈ (mix t ht0.le ht1.le (pure first) (pure second)).support ↔
       a = first ∨ a = second := by
-  rw [mem_support_mix_iff t h0 h1 ht0 ht1,
+  rw [mem_support_mix_iff t ht0 ht1,
     mem_support_pure, mem_support_pure]
 
 /-- Expectation is affine in the law. -/

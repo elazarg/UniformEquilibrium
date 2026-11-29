@@ -226,8 +226,7 @@ theorem IsCoordinateAffine.eq_const_of_isMinOn_box
     apply forall_congr'
     intro i
     exact GameTheory.Math.Probability.FinDist.mem_support_mix_pure_iff
-      (weight i) (hweightPos i).le (hweightLt i).le
-      (hweightPos i) (hweightLt i) (lower i) (upper i) (vertex i)
+      (weight i) (hweightPos i) (hweightLt i) (lower i) (upper i) (vertex i)
   have hvertices : ∀ vertex : ι → ℝ,
       (∀ i, vertex i = lower i ∨ vertex i = upper i) →
         function vertex = function minimum := by
