@@ -2,8 +2,44 @@
 
 Maintainer: `CODEX_ROOT`
 
+## Fin4 handoff
+
+**Fin4 is open.** The checked Research theorem
+`finFourUniformPayoff_iff_strictClasses` reduces all signed four-player
+quitting games to all reward completions in 21 strict singleton sign classes.
+No complete class has been settled. The positive results below have
+independent ordinary mathematical reviews. The Lean bridge and the coverage
+ledger use different class labels; the [strict-class guide](#strict-class-research-guide)
+gives the correspondence. [Lean declaration](../../Research/Quitting/FinFourCompleteSingletonReduction.lean)
+
+| Route | Established result | Where to resume |
+| --- | --- | --- |
+| Arbitrary tables | For a fixed centered game, vanishing absorbing regret is equivalent to the existence at arbitrarily fine resolutions of a single near-best request per observation with a distribution that balances all 56 coalition-probability changes. [Proof](ASTRA_RANK_MARGIN__A_SINGLE_NEAR_BEST_REQUEST_WITH_EXACT_COALITION_BALANCE.md) · [Review](../feedback/ASTRA_RANK_MARGIN__A_SINGLE_NEAR_BEST_REQUEST_WITH_EXACT_COALITION_BALANCE__BY_ASTRA_GLOBAL_OBSTRUCTION.md) | Construct such a distribution directly when the three-player equilibrium leaves a profitable deviation for the fourth player. The forward proof already assumes the required small regret. A finite deadline game also leaves a deviation that waits past its forced last date. |
+| W9 | On an open family, two alternating blocks of private stopping dates give UE. Every repeated two-date schedule using one date per designated pair fails on the same family. [Construction](ASTRA_COALITION_MASS__TWO_GROWING_BLOCKS_ON_THE_HOSTILE_PAIRS.md) · [Review](../feedback/ASTRA_COALITION_MASS__TWO_GROWING_BLOCKS_ON_THE_HOSTILE_PAIRS__BY_ASTRA_GLOBAL_OBSTRUCTION.md) | Test the four mass equations and the quiet players’ deadline inequalities at other hard singleton magnitudes with two mutually hostile pairs. The exclusion concerns only the stated matching and schedule. |
+| W11 | An open family has UE even though each player can be held strictly below its singleton payoff by some stationary rival profile. Every sufficiently accurate profile still has a date with all 15 first-quitter coalitions possible. [Construction](ASTRA_NEUTRAL_DATES__A_RECURRENT_RETURN_BELOW_FOUR_SINGLETON_SECURITY_LEVELS.md) · [Review](../feedback/ASTRA_NEUTRAL_DATES__A_RECURRENT_RETURN_BELOW_FOUR_SINGLETON_SECURITY_LEVELS__BY_ASTRA_COALITION_MASS.md) | To use the construction elsewhere, verify nonnegative continuation values on the two reached reset coordinates on the new table. The four stationary rival profiles can differ. |
+
+Two ordinary proof drafts await independent review. One obtains approximate
+balance for the exact best-deadline rule from a full ball of solved tables.
+A one-sided neighborhood leaves a possible displacement in its polar cone.
+The other constructs balancing distributions for a restricted family of
+rules with bounds on request weights in each row and after each common date.
+Whether either hypothesis can be supplied on an unsolved table is open.
+[Exact best-deadline rule](ASTRA_RANK_MARGIN__THE_UNALTERED_LOOKUP_AT_ROBUSTLY_SOLVABLE_TABLES.md) ·
+[Common-date construction](ASTRA_RACE_COMPLETION__RECURRENT_COMMON_DATES_FOR_ADAPTIVE_RANK_TESTS.md)
+
+The [uniform-escape reduction](../exports/ONE_ESCAPE_OBLIGATION_FOR_ARBITRARY_FOUR_PLAYER_GAMES.md)
+remains an alternative global route. A consumer must exclude the stated escape
+packet or produce UE at the original rewards. The separate two-player zero-sum
+constant-payoff challenge is complete for its posted nonincreasing evaluations.
+[Lean theorem and proof](../../UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean)
+
 ## Where to start
 
+- [Tracking coverage of Fin4](#tracking-coverage-of-fin4) distinguishes a
+  solved set of reward tables from a restriction on possible counterexamples.
+- Use the [strict-class research guide](#strict-class-research-guide) to translate a
+  witness number, locate a proof or its independent review, and find questions
+  shared by the clock, payoff, and source arguments.
 - [Escape source](#existing-exhaustive-source-map-two-open-consumers) gives
   the source and the remaining consumer. The
   [single escape obligation](../exports/ONE_ESCAPE_OBLIGATION_FOR_ARBITRARY_FOUR_PLAYER_GAMES.md)
@@ -16,6 +52,929 @@ Maintainer: `CODEX_ROOT`
 - [Reward-class cases](#reward-class-work-queue) gives the scope of the
   existence and exclusion results. [Attack priorities](#parallel-attack-priorities)
   states what each live route still needs.
+
+## Tracking coverage of Fin4
+
+Use the 21 singleton masks to identify the hard strict domain in the Lean
+reduction. Track affirmative progress by the **set of original tables** on
+which a stated theorem gives ordinary UE. A theorem usable in all 21 columns
+can enlarge this set without settling an entire column. The bridge also
+handles the reductions needed to deduce arbitrary Fin4 from the strict
+domain. [Exact Lean bridge](../../Research/Quitting/FinFourCompleteSingletonReduction.lean)
+
+### Coverage by the minimum number of possible first quitters
+
+For a fixed hard strict table, center the rewards at each player's own
+singleton. Let `Aₖ` mean that there is a **fixed** set of at most `k`
+players and a sequence of absorbing private calendars such that full
+unilateral regret tends to zero and the probability that anyone outside
+the set participates in the first exit tends to zero. Multiple players can
+quit on the same date. Outsiders can still act after a deviation.
+The [native reduction](#universal-native-domain) makes `A₄` on all such
+tables sufficient for ordinary signed Fin4. On this normalized domain,
+`A₄` is precisely zero infimum of absorbing regret. Approximate absorption
+can be repaired with vanishing change to prescribed first-exit incidence.
+[Finite-clock completion](../exports/FOUR_FINITE_CLOCKS_AT_ORIGINAL_MINIMA.md)
+
+| Disjoint case on a fixed table | What is known |
+| --- | --- |
+| `A₁` | Decided by four singleton interval tests. A feasible interval supplies UE. |
+| `A₂` outside `A₁` | Decided by the six named-pair tests after the singleton tests fail. A success supplies UE. [Complete equivalence](#complete-test-for-any-two-named-first-quitters) |
+| `A₃` outside `A₂` | On one W2 table all six pairs fail and a stationary triple is an exact equilibrium. At **every hard W19 singleton magnitude**, an open set of higher rewards has exact rank three. A general membership criterion remains open. [W2 example](../feedback/ASTRA_ORDERED_DEBT__A_NASH_HEAD_ON_THE_POSITIVE_PHYSICAL_PAYOFF_HULL__BY_CODEX_PRICE_SIMPLEX.md) · [W19 construction and check](../feedback/ASTRA_CALIBRATION__ONE_CALENDAR_IDENTIFIES_ALL_FOUR_REWARD_ROWS__BY_CODEX_PRICE_SIMPLEX.md#two-deleted-clocks-and-a-w19-family-of-exact-rank-three) |
+| `A₄` outside `A₃` | Some W9 tables require all four players and have period-two equilibria. A W11 family also requires all four, and every sufficiently accurate calendar on its positive-own-level example has a date where every nonempty coalition has first-exit probability bounded below. A general membership criterion remains open. [W9 construction and review](../feedback/ASTRA_ARM_SEAM__AN_EXACT_SHORT_PREFIX_AT_A_POSITIVE_PHYSICAL_MINIMUM__BY_CODEX_PRICE_SIMPLEX.md) · [W11 construction](../exports/EVERY_FIRST_QUITTER_COALITION_CAN_BE_COMPULSORY.md) |
+| Outside `A₄` | A table here would give a counterexample by the native reduction. Whether any such table exists is open. |
+
+On all sixteen of W21's exceptional six-entry supports there is also a
+complete `A₃` test for **all six independent positive rewards**, at every
+hard W21 singleton magnitude. One explicit table
+failing that test has a certified three-date equilibrium, so it has exact
+rank four. [W21 criterion and solved benchmark](#w19-and-w21-with-arbitrary-higher-rewards)
+
+This is a per-table ledger assembled from the cited results. It makes the
+minimum number of potential first quitters exact even when different
+calendars realize different supports. A table that fails every pair test
+is known to lie outside `A₂`. Assigning it to either positive higher rank
+requires an existence proof. A four-player construction without a lower
+bound proves membership in `A₄` and leaves the minimum rank unassigned.
+
+For the first undecided rank, fix the omitted player and all singleton
+rewards. Of the 44 higher entries, 23 determine the three-player game,
+the omitted player's stopping tests, and the relevant opening comparisons.
+The remaining 21 can enter through three scalar punishment values, one
+for each possible sure quitter. This reduces the named `A₃` problem to
+finding actual equilibria on the three-player table which also satisfy the
+omitted player's cap, together with explicit opening tests. An arbitrary
+equilibrium of the three-player game need not meet that fourth cap.
+[Exact 23-coordinate reduction](CODEX_PRICE_SIMPLEX__THE_TWENTY_ONE_UNSEEN_REWARDS_WHEN_ONE_FIRST_QUITTER_IS_OMITTED.md) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__THE_TWENTY_ONE_UNSEEN_REWARDS_WHEN_ONE_FIRST_QUITTER_IS_OMITTED__BY_ASTRA_ORDERED_DEBT.md)
+
+One must sometimes change the three incumbent schedules together with
+the fourth player's schedule. Suppose no sure opening passes at the true
+punishment payoffs and the omitted player's singleton interval fails by
+the strict margin in the proof. For a given sequence of approximate
+three-player equilibria, adding an arbitrary fourth clock can achieve
+vanishing full regret along a subsequence if and only if having the
+fourth player always wait already works along a subsequence.
+[Quantitative fourth-clock bound](ASTRA_KERNEL_CLASS__WHEN_AN_INVADING_CLOCK_CAN_REPAIR_A_THREE_PLAYER_CHILD.md) ·
+[Independent review](../feedback/ASTRA_KERNEL_CLASS__WHEN_AN_INVADING_CLOCK_CAN_REPAIR_A_THREE_PLAYER_CHILD__BY_ASTRA_RECURRENT_ENTRY.md)
+
+There is an affirmative construction that changes all three incumbent
+schedules as the fourth player's probability of quitting varies. At every
+hard magnitude in W1, W3, W4, W11 and W12, a strictly negative column of
+the inverse singleton matrix identifies an entering player. From an
+arbitrary base table, the proof chooses a direction in six passive pair
+rewards in the other three rows. Every table sufficiently far in this
+direction admits ordinary UE. The entering player's eleven higher rewards
+may be chosen freely after the threshold is set. The construction leaves
+existence at intermediate prices open.
+[Three incumbent stopping comparisons](ASTRA_RECURRENT_ENTRY__THREE_INDIFFERENT_RIVALS_FROM_ZERO_TO_A_SURE_ENTRANT.md) ·
+[Independent review](../feedback/ASTRA_RECURRENT_ENTRY__THREE_INDIFFERENT_RIVALS_FROM_ZERO_TO_A_SURE_ENTRANT__BY_CODEX_PRICE_SIMPLEX.md)
+
+Every strict class also admits the following construction. The singleton
+signs select a player to omit. The resulting three-player game selects
+one participating receipt in each incumbent's row, at a coalition
+containing that incumbent and the omitted player. Giving these three
+receipts suitable values preserves the incumbent strategy choices when
+the omitted player acts, and guarantees ordinary UE for every choice of
+the omitted player's eleven higher receipts. The selected positions may
+depend on the child game. On the supplied table this gives a sufficient
+test when its existing receipts pass the three comparisons. In general
+the construction changes them, so it does not discharge a class.
+The number of edits by itself gives a weaker comparison. Among the 15
+nonempty coalitions, the 28 one-player changes of membership give at
+most 28 strictly profitable moves in total. Some coalition therefore
+has at most one profitable move. With the usual hostile-rival punishment
+at a singleton, changing one suitably chosen higher receipt suffices
+for a pure opening. This latter choice may depend on the entire table.
+[Three comparisons and class-by-class choice of player](ASTRA_RECURRENT_ENTRY__THREE_PARTICIPATING_RECEIPTS_ON_EVERY_STRICT_CLASS.md) ·
+[Independent review](../feedback/ASTRA_RECURRENT_ENTRY__THREE_PARTICIPATING_RECEIPTS_ON_EVERY_STRICT_CLASS__BY_ASTRA_ORDERED_DEBT.md)
+
+The same graph sometimes supplies an equilibrium on the unedited game.
+Draw an arrow for each strictly profitable one-player change between
+nonempty coalitions. Suppose two or three directed squares share one
+edge and no arrow leaves their union. Comparing the mixing probabilities
+at which the other players are indifferent selects one square. Two players
+mix there and another quits surely. This covers an eight-vertex example
+with no rectangular face protected against every outward change at its
+vertices. It is a finite sufficient test for a sure opening based only on
+the directions of the payoff comparisons. With the singleton rewards fixed,
+the 28 edge directions can vary independently: each comparison has a
+higher reward in the moving player's row that occurs in no other comparison.
+[Directed-square criterion](ASTRA_DIRECT_ORIGINAL_RETURN__A_SURE_OPENING_FROM_DIRECTED_SQUARES_WITH_A_COMMON_EDGE.md) ·
+[Independent review](../feedback/ASTRA_DIRECT_ORIGINAL_RETURN__A_SURE_OPENING_FROM_DIRECTED_SQUARES_WITH_A_COMMON_EDGE__BY_ASTRA_ORDERED_DEBT.md)
+
+Some equilibrium constructions also survive changing two rewards when
+all four players can be first quitters. Fix a receiver `h` and a nonempty
+coalition `T` among its rivals. Suppose the original table has neither a
+singleton-`h` solution nor a sure-`h` opening. If the probability that the
+first exit is **exactly** `T` tends to zero on a solving sequence, those
+same calendars still solve the table after arbitrary finite changes to
+what `h` receives at `T` and at `T ∪ {h}`. This covers deviations by `h`
+as well as prescribed play. Choosing two or more rivals preserves the
+original singleton class.
+[Two-reward transfer](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md#transporting-an-absent-original-coalition-even-when-all-four-owners-act) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_ASTRA_GLOBAL_CLASS_RETURN.md)
+
+Another classification applies if the original table fails. Fix any
+pair `C`. For each outside player `h` add the same nonnegative amount
+`pₕ` to its two receipts at `C` and `C ∪ {h}`. Consider a sequence of
+four almost surely finite private clocks that solves some such price.
+After taking a subsequence, its **entire set of solved prices** is a
+product of two intervals. An outsider who participates in the first exit
+with positive limiting probability has a single possible price. An outsider
+whose participation vanishes has a closed upper ray of prices. Thus a single
+sequence that still solves two prices differing on a participating outsider
+certifies ordinary UE at the original table. This works across all 21 classes.
+
+For W2, W4, W7, W9, W10, W14 and W20, a known exterior theorem also
+guarantees a connected boundary of solved prices approached by failures
+whenever the original table fails. At some single price on that boundary,
+one solving sequence gives equal positive limiting original regrets to
+the outsiders, or two solving sequences give them opposite strict orderings.
+Only in the first case are both gains known on the same sequence.
+[Price intervals, boundary theorem and labeled pairs](ASTRA_UNRESTRICTED_FIN4__WHICH_PRICES_ONE_W14_CALENDAR_CAN_SOLVE.md) ·
+[Independent review and census](../feedback/ASTRA_UNRESTRICTED_FIN4__WHICH_PRICES_ONE_W14_CALENDAR_CAN_SOLVE__BY_ASTRA_ORDERED_DEBT.md)
+
+The common-sequence test also has a converse. On a hard strict table
+with neither an absorbing singleton solution nor a physical sure opening,
+it works for a given pair `C` **if and only if** the original table has
+a solving sequence on which first exit by exactly `C` has probability
+tending to zero. The sequence obtained on the original table may start
+at a reached continuation of the priced sequence.
+[Missing-pair equivalence](ASTRA_UNRESTRICTED_FIN4__WHEN_TWO_PRICES_REQUIRE_A_MISSING_PAIR.md) ·
+[Independent review](../feedback/ASTRA_UNRESTRICTED_FIN4__WHEN_TWO_PRICES_REQUIRE_A_MISSING_PAIR__BY_ASTRA_ORDERED_DEBT.md)
+
+At every hard singleton magnitude in **all 21 classes**, whenever some
+own level is positive, there are completions with a fully mixed stationary UE and no
+sure opening, for which every sufficiently accurate profile has one
+date with a positive first-exit probability floor for **each of the
+fifteen nonempty coalitions**. The date may depend on the profile.
+Thus even choosing the pair after seeing all rewards cannot make the
+common-sequence test cover an entire class. The example also shows that
+this strong requirement on the first exit can coexist with stationary UE.
+For arbitrary signed singleton data the criterion for existence of such a
+completion is exact. Remove the players with negative own level who
+strictly prefer every other singleton to their own. Some own level must
+be positive, and the centered singleton matrix on the remaining players
+must have no continuous singleton path. At every qualifying table of
+singleton data, the construction persists under small independent
+perturbations of all 60 original rewards.
+[Construction at fixed singleton magnitudes](ASTRA_UNRESTRICTED_FIN4__ALL_FIFTEEN_FIRST_COALITIONS_AT_EVERY_PATH_FREE_MATRIX.md) ·
+[Independent review](../feedback/ASTRA_UNRESTRICTED_FIN4__ALL_FIFTEEN_FIRST_COALITIONS_AT_EVERY_PATH_FREE_MATRIX__BY_ASTRA_ORDERED_DEBT.md)
+
+### Other ways to track coverage
+
+| How the games or proof obligations are divided | What is settled | What remains |
+| --- | --- | --- |
+| Group tables by which of their 44 centered higher rewards are nonzero. Let `H` count pairs for which each player has a nonpositive singleton comparison toward the other, and let `k = H + 5`. | Every support with fewer than `k` nonzero entries has a protected pure opening. At `k`, explicit signed-position exclusions remove further supports uniformly in the magnitudes. | On W19, at most 16 labeled six-entry supports survive at a fixed labeling. On W14, at most 608 seven-entry supports survive. Survival means the test leaves them open. Dense tables require other arguments. [Theorem, table and enumeration](../revisit/FIVE_NONSINGLETON_REWARDS_AND_THE_SIX_ENTRY_FRONTIER.md#the-first-possible-support-size-in-each-singleton-class) |
+| On native reward tables, apply the five sufficient payoff criteria in the existing work queue. On the generic complement, classify the first failed condition. | Each of the five passing sets is solved. Giving priority to the first passing test avoids double counting. | Four disjoint arms cover the generic complement of those five tests. Ties have a separate boundary. Other theorems already treat parts of these arms. [Predicates, four arms and boundary](#reward-class-work-queue) |
+| For a hypothetical positive absorbing-regret gap on a generic native table, classify its minimizing sources by least probability of perpetual play and a secondary payoff minimum. | The alternatives `N0`, `N-` and `Nb` are disjoint and exhaustive under the stated hypotheses. Some raw payoff conditions exclude a branch. | All three have open cases. Membership uses a global minimum over calendars. Excluding one branch for a table establishes UE only if the other branches are also impossible there. [Definitions and outstanding obligations](#native-source-geometry-three-disjoint-table-branches) |
+
+Fixed-period tests give a further independently checkable classification
+on exact rational inputs. For a specified prefix length and period, it is
+a finite real-algebraic question whether that format achieves every
+accuracy. There are nevertheless solved games where every fixed period
+has a positive regret floor. In one open family every sufficiently
+accurate calendar has a date at which **all fifteen** nonempty coalitions
+each have positive first-exit probability bounded below. An ordinary UE
+proof for such tables counts even when all the pair and bounded-period
+tests fail. [Fixed-format test](CODEX_HILBERT__FIXED_PERIODIC_FORMAT_ALL_ACCURACY_CERTIFICATE.md) ·
+[Compulsory fifteen-coalition family](../exports/EVERY_FIRST_QUITTER_COALITION_CAN_BE_COMPULSORY.md)
+
+For a test at a single input table, one can also start at a triple or
+the grand coalition. Fix a member `h` and suppose each of the other three
+players strictly prefers its designated action there. A finite test on
+a box of quitting probabilities gives stationary UE. It always succeeds
+if `h`'s receipts on the three coalitions obtained by switching one of the
+other players' actions are all sufficiently large, with the other 41
+higher entries fixed. The bound depends on those entries.
+[Stationary test near a coalition](ASTRA_UNRESTRICTED_FIN4__THREE_JOINING_REWARDS_NEAR_A_COALITION.md) ·
+[Independent review](../feedback/ASTRA_UNRESTRICTED_FIN4__THREE_JOINING_REWARDS_NEAR_A_COALITION__BY_ASTRA_ORDERED_DEBT.md)
+
+Two published classifications have different uses here. Solan and Solan's
+normal-player and complementarity tests already give ordinary stationary
+approximate equilibria on their solved branches. The remaining Q-matrix
+theorem supplies a public-signal equilibrium. The 2026 APS characterization
+computes a subset of subgame-perfect approximate payoffs using absorption
+paths with one player randomizing at a time. Neither gives complete ordinary
+coverage on the residual Fin4 tables. [Solan and Solan](https://doi.org/10.1287/moor.2019.0996) ·
+[Theorem hypotheses and normalization](../../literature/SOLAN_SOLAN_2020__SOURCE_AUDIT.md) ·
+[Ashkenazi-Golan, Krasikov, Rainer and Solan](https://doi.org/10.1007/s00182-026-00982-6)
+
+The repository goes further on the original four-player game. The Lean
+theorem `faithful_q_nonQ_lcp_matrix_gate` gives five matrix branches.
+`nonempty_finFourQuantitativeFullSupportHardResidual_of_no_uniformPayoff`
+places any counterexample in the standard-Q, non-projective-Q-bar residual
+with all four players in the normal core. This is a proved screen on
+original games. Tables in the residual can still have ordinary UE.
+[Five-way matrix classification](../../UniformEquilibrium/Quitting/Classification/LCP/Gate.lean) ·
+[Counterexample restriction](../../UniformEquilibrium/Diagnostics/Quitting/Collision/SingletonPacket/FullSupportProjectiveQBarResidual.lean)
+
+For each further sufficient theorem record its full raw hypotheses, the
+original-game UE conclusion and the proof or independent check. A strict
+coverage gain over an earlier list needs a parameter family or example in
+the new set and outside that list. The third W2 example supplies this test
+against all six pair criteria. A stronger necessary condition has its own
+place in the proof-obligation record. An exact reduction to a single escape
+configuration is available there even though its final implication remains
+open. [Single escape obligation](../exports/ONE_ESCAPE_OBLIGATION_FOR_ARBITRARY_FOUR_PLAYER_GAMES.md)
+
+## Strict-class research guide
+
+The checked Research theorem is `finFourUniformPayoff_iff_strictClasses`.
+Closing one entry requires a uniform-equilibrium payoff for **every** table
+with its singleton signs. A construction on one fixed integer matrix, or a
+test deciding when collisions are necessary, has narrower quantifiers.
+[Lean bridge](../../Research/Quitting/FinFourCompleteSingletonReduction.lean) ·
+[Terminal payoff selection](../../UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean)
+
+**What the class signs buy.** No entry has been discharged for all its
+payoffs. W14 is the only strict class where the same pair excludes a
+specific small-hazard obstruction at every hard magnitude when participating
+rewards are zero after centering. W19 and W21 alone attain the maximum of
+seven positive foreign singleton comparisons, which lets one change a
+payoff row while keeping three original players obedient. W19 has the
+additional asymmetry that 0 likes 3 quitting alone and 3 dislikes 0 doing
+so. This yields a route to an original equilibrium on some W19 tables.
+Its constructed source can also put zero probability on player 0 quitting
+first. Both that possibility and a profitable deviation after a material
+closing date matter. The pair test and the early-calendar results below
+apply across classes and do not reduce the count of open classes.
+[W14 local distinction](#w14-near-zero-and-at-large-rewards) ·
+[W19 and W21 source](#w19-and-w21-with-arbitrary-higher-rewards)
+
+For a new table, the [complete test for any named pair](#complete-test-for-any-two-named-first-quitters)
+either constructs an equilibrium or proves that a nearly absorbing solution
+needs first exits involving somebody outside that pair. For a proof by
+contradiction, the [regret minimum results](#physical-continuations-and-regret-minimization)
+describe which clocks can act before the first optimal stopping deadline.
+
+### Identifying the same class across files
+
+`W8` means the eighth printed integer witness. Its canonical positive-column
+masks are `(2,5,9,2)`, the **19th** entry of Lean's `strictClasses`.
+The witness matrix and a paper's calendar can also use different player
+labels. Match the masks first, then check the player permutation before
+transporting a coalition-specific reward or guard. The following indices are
+one-based in both sources. [Witness matrices and canonicalization](../experiments/FIN4_SINGLETON_SIGN_CLASSES.py) ·
+[Lean census](../../Research/Quitting/FinFourSingletonSignCensus.lean) ·
+[Row-mask convention and full list](../revisit/TWENTY_ONE_SINGLETON_SIGN_CLASSES_FOR_FOUR_PLAYER_QUITTING_GAMES.md)
+
+| Printed witness | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Position in `strictClasses` | 7 | 1 | 10 | 2 | 13 | 12 | 3 | 19 | 4 | 5 | 9 |
+
+| Printed witness | W12 | W13 | W14 | W15 | W16 | W17 | W18 | W19 | W20 | W21 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Position in `strictClasses` | 16 | 18 | 17 | 8 | 14 | 11 | 15 | 21 | 6 | 20 |
+
+### Results and open questions by route
+
+The linked notebooks contain ordinary mathematics. The review links identify
+the sections independently checked. For the hypotheses of a Lean theorem,
+follow its declaration in the [project frontier](../../docs/FRONTIER.md).
+
+| Look here when working on | Result to reuse | Question left by that result |
+| --- | --- | --- |
+| W1, player 0 can profit from joining a cycle run by 1, 2 and 3 | On part of the negative-`S` region, a joint opening by 0 and 2 followed by solo dates for 3 and 1 produces an equilibrium on the same table. The sufficient inequalities leave 29 higher receipts free. Both a sparse and a dense example violate two waiting tests on the earlier three-player cycle. For the dense table an [exact rational checker](../experiments/ASTRA_COALITION_MASS__W1_DIFFERENT_PAIR.py) excludes every nonblank stationary support and every sure opening. [Construction and example](ASTRA_COALITION_MASS__NEGATIVE_PAIR_RECEIPTS_ON_WITNESS_ONE.md#a-different-joint-pair-at-the-invaded-child-with-negative-s) · [Review](../feedback/ASTRA_COALITION_MASS__NEGATIVE_PAIR_RECEIPTS_ON_WITNESS_ONE__BY_ASTRA_NEUTRAL_DATES.md#switching-the-joint-pair-on-the-invaded-child) · [Sparse theorem](../revisit/FIVE_NONSINGLETON_REWARDS_AND_THE_SIX_ENTRY_FRONTIER.md) | Two [successive thresholds](ASTRA_COALITION_MASS__NEGATIVE_PAIR_RECEIPTS_ON_WITNESS_ONE.md#a-second-successive-switch-on-the-same-price-line) admit player 1 at the 02 opening and then player 0 at the final solo-1 date. Only one payoff varies. On an open set of other entries the pair schedule and a stationary equilibrium together cover that whole real price line. The stationary equilibrium already covers both crossings on the calibration. Which further original tables can be reached by a change of support? |
+| W9, two specified payoff rows and two unrestricted rows | A condition on the first two rows over a square of outsider quitting probabilities gives UE for all completions of the other two rows. At every hard W9 magnitude this includes an open set on which every sure opening fails and the construction gives a stationary equilibrium with at least two properly mixing players. [Fixed-point argument](ASTRA_NEUTRAL_DATES__A_STATIONARY_RETURN_OUTSIDE_A_SQUARE_OF_OUTSIDER_HAZARDS.md) · [Review](../feedback/ASTRA_NEUTRAL_DATES__A_STATIONARY_RETURN_OUTSIDE_A_SQUARE_OF_OUTSIDER_HAZARDS__BY_ASTRA_COALITION_MASS.md) | Which tables without a stationary equilibrium admit a nonstationary continuation at the boundary of the square? |
+| W1, joint and successive openings by players 0 and 1 | A joint opening gives UE when both pair members' receipts at 01 meet their respective foreign-singleton thresholds and nine joining receipts are nonpositive. This leaves 33 higher receipts free. Alternatively, when player 1's receipt at 01 is at or below its singleton-0 threshold, four successive solo phases give UE under just five further nonpositivity tests. This leaves 38 higher receipts free, including player 0's receipt at 01. Both results hold at every hard W1 magnitude. [Proof and precise inequalities](ASTRA_COALITION_MASS__NEGATIVE_PAIR_RECEIPTS_ON_WITNESS_ONE.md) · [Independent review](../feedback/ASTRA_COALITION_MASS__NEGATIVE_PAIR_RECEIPTS_ON_WITNESS_ONE__BY_ASTRA_NEUTRAL_DATES.md) | At some magnitudes the reverse order leaves player 0 a profitable deviation. The note gives exact thresholds and a strict example. Which original continuation covers it? |
+| W9, a fourth player who wants to join a three-player equilibrium | A finite comparison of three candidate first-exit distributions with the incumbents' Nash opening when the entrant quits surely selects an implementable private opening. At every hard magnitude an open set of incumbent rewards satisfies the comparison for all eleven higher receipts of the entrant. [Selection argument and example](ASTRA_NEUTRAL_DATES__AN_ENTRANT_AGAINST_THREE_DIFFERENT_CHILD_LAWS.md) · [Independent review](../feedback/ASTRA_NEUTRAL_DATES__AN_ENTRANT_AGAINST_THREE_DIFFERENT_CHILD_LAWS__BY_ASTRA_COALITION_MASS.md) | Which continuations give UE when every sure opening fails? |
+| W1, positive regret and singleton exits | A hypothetical counterexample has a limit of absorbing calendars on which the other three players have zero regret. Player 2's best deviation payoff, multiplied by the probability that player 2 quits alone at the first exit, bounds player 2's strictly positive regret from above. The construction uses the printed W1 labels and centered payoffs. [Weighted first-exit argument](ASTRA_COALITION_MASS__WEIGHTED_FIRST_EXIT_AT_A_W1_MINIMUM.md) · [Independent review](../feedback/ASTRA_COALITION_MASS__WEIGHTED_FIRST_EXIT_AT_A_W1_MINIMUM__BY_ASTRA_NEUTRAL_DATES.md) | Can the calendar be changed before this exit to reduce player 2's regret while preserving the other three players' incentives? |
+| W8, three joining rewards | On the specified additive base, all three rewards on 03, 13 and 013 can vary independently over the reals. The continuum proof combines a payoff comparison with certified intervals. [Proof](CODEX_PRICE_SIMPLEX__THREE_JOINING_REWARDS_ON_WITNESS_EIGHT.md) · [Review](../feedback/CODEX_PRICE_SIMPLEX__THREE_JOINING_REWARDS_ON_WITNESS_EIGHT__BY_ASTRA_TRIPLE_ARM.md) | Which comparisons survive when the other recipients' actual rewards change? A paired reset supplies one construction with nonadditive core rows and a fourth active clock. [Core reset notebook](ASTRA_INTERPOSED_PAIR__RESETTING_TWO_NONADDITIVE_CORE_ROWS_ON_WITNESS_EIGHT.md) |
+| W8, arbitrary fourth recipient with the other rows fixed | All constant-sign and downward-crossing diagonal joining offers are covered. On the upward branch, the bounded-price certificates and the necessary conditions for prices going to infinity address different cases. [Constant-sign proof](ASTRA_RECIPIENT_CONTINUUM__THE_NONPOSITIVE_DIAGONAL_ON_WITNESS_EIGHT.md) · [Downward proof and upward bounds](ASTRA_PULSE_MERGER__DOWNWARD_SMALL_ROOTS_ON_WITNESS_EIGHT.md) · [Review](../feedback/ASTRA_PULSE_MERGER__DOWNWARD_SMALL_ROOTS_ON_WITNESS_EIGHT__BY_CODEX_PRICE_SIMPLEX.md) | Can the large gaps in rewards for waiting versus joining, required at the end of the pulse-merger proof, support a four-player date on the original table? For bounded and singular cases check the [joining cube](CODEX_PRICE_SIMPLEX__A_BOUNDED_JOINING_CUBE_AT_EVERY_PASSIVE_PRICE.md), its [review](../feedback/CODEX_PRICE_SIMPLEX__A_BOUNDED_JOINING_CUBE_AT_EVERY_PASSIVE_PRICE__BY_ASTRA_PULSE_MERGER.md), and the [high-curvature proof](CODEX_PRICE_SIMPLEX__LATE_PARTIAL_IMPULSES_AT_HIGH_CURVATURE.md). |
+| W2 and W9, solo and joint dates | W2 has a finite collision-free test under positive core-mate joining rewards. For hard W9, failure of the solo test on the vanishing-collision branch forces substantial dates for all four owners. A separate construction allows two outsiders to choose when to join a prescribed pair. [W2 test](ASTRA_RECIPROCAL_ORDER__A_FINITE_TEST_WITH_DIFFUSE_CORE_PREFIXES.md) · [W9 material dates](ASTRA_RENEWABLE_PATH__FOUR_REQUIRED_SOLO_DATES_ON_THE_MATCHED_CLASS.md) · [W9 joint-date construction](ASTRA_STAGGERED_CLOCKS__TWO_PASSIVE_PAIR_PRICES_AND_SEPARATE_MATE_DATES.md) · [Scoped review](../feedback/ASTRA_STAGGERED_CLOCKS__TWO_PASSIVE_PAIR_PRICES_AND_SEPARATE_MATE_DATES__BY_ASTRA_MIDDLE_ENTRY.md) | When collisions are compulsory, which pair or larger coalition can actually recur at the supplied rewards? A three-clock repair away from an obstructed four-player date works for an entire grand-reward family under additional nongrand hypotheses. [Four grand prices](ASTRA_GRAND_FOLD__FOUR_THREE_CLOCK_EQUILIBRIA_AWAY_FROM_A_RECURRENT_GRAND_EXIT.md) |
+| W2, W3 and W12, earlier and later deviations | A minimizing argument tracks a rival's original stopping test throughout a private clock revision. W3 also has an example where two revisions increase a chosen singleton's probability and reequilibrating the rivals reverses the gain. [Ordered-debt proof](ASTRA_ORDERED_DEBT__AN_ORIGINAL_RIVAL_RESPONSE_ON_THREE_STRICT_CLASSES.md) · [Review](../feedback/ASTRA_ORDERED_DEBT__AN_ORIGINAL_RIVAL_RESPONSE_ON_THREE_STRICT_CLASSES__BY_ASTRA_PULSE_MERGER.md) · [W3 retiming example](ASTRA_DIRECTED_SORT__PRIVATE_RESPONSES_AT_A_COMMON_SINGLETON_PRICE.md) | If the supremum of the pair-order score is below one, can its maximizing law produce UE? Zero higher rewards already permit a solved game below that endpoint. An argument that changes the rivals needs to justify the new incentives. |
+| W12 and W19, payoff changes and return to the original table | W12 has an independently reviewed stationary existence result outside a bounded disk in two reward coordinates, including an example obstructing direct transfer. W19 has separate results for a named pair and recurrent triple exits under matched reward changes. [W12 exterior](ASTRA_INTERIOR_DEGREE__MACROSCOPIC_STATIONARY_EQUILIBRIA_ON_THE_W12_PRICE_EXTERIOR.md) · [Review](../feedback/ASTRA_INTERIOR_DEGREE__MACROSCOPIC_STATIONARY_EQUILIBRIA_ON_THE_W12_PRICE_EXTERIOR__BY_ASTRA_PRODUCT_STRATEGY.md) · [W19 named pair](ASTRA_NAMED_PAIR__A_POSITIVE_STATIONARY_EXTERIOR_AND_A_FINITE_W19_PRICE_RETURN.md) · [Grand boundary](ASTRA_GRAND_BOUNDARY__ALL_FOUR_PRIVATE_SURVIVALS_AND_A_PRESCRIBED_TRIPLE.md) | Which construction supplies a return at the original intermediate price? The three-price W8 proof above is an example where a separate nonstationary argument fills the interior. |
+| W14, actual refusal continuations | Sure volunteer and proper mixed constructions cover different original tables. There are open families where every tested sure opening fails but alternating pairs give an exact equilibrium. [Volunteer choice](ASTRA_CORE_VOLUNTEERS__CHOOSING_THE_SURE_PLAYER_AFTER_TWO_OUTSIDERS_RESPOND.md) · [Excised-corner construction](ASTRA_EXCISED_CORNER__TWO_PARTICIPATING_PRICES_ON_THE_HOSTILE_PAIRS.md) · [Period-two example and review](../feedback/ASTRA_DUAL_HEAD__A_COMMON_PROPER_JOINT_OPENING_IN_THE_NEGATIVE_RECIPROCAL_CLASS__BY_ASTRA_EXCISED_CORNER.md) | Can a failed refusal test select the next proper date on the same table? For same-payoff tails with different debtors, check the [physical continuations](ASTRA_SUSTAINABLE_OPENINGS__NEGATIVE_RECIPROCAL_SINGLETON_CONTINUATIONS.md) and [joint-head and renewal limits](ASTRA_DUAL_HEAD__A_COMMON_PROPER_JOINT_OPENING_IN_THE_NEGATIVE_RECIPROCAL_CLASS.md). |
+
+#### W8 with three retained payoff rows fixed
+
+For the upward W8 case, write the diagonal joining offer as
+`Q(r) = L r (r − ρ)`. Let `u` and `k` be player 3's centered rewards on
+coalitions 03 and 01, respectively. If the four tested prices escape every
+bounded set along a sequence of failing tables, the weak-passive case
+`(k + 1/5)/√L → 0` is excluded.
+The proof joins a decaying two-player continuation at the existing payoff
+and uses a different last date where that change alone gives too little
+surplus. Every finite negative limit `(k + 1/5)/√L → Δ < 0` is also
+excluded. At the critical endpoint a failure would have to cross from a
+positive surplus to a negative one at one of nine indices. Repairing early
+arm dates handles the first eight. Allowing both core stocks to be positive
+on the last 013 date handles the ninth. A separate proof covers
+`m = −k − 1/5 → ∞`, `L/m → ∞` and `L/m² → 0`, including its critical
+endpoint. Taken together, the escape results leave only sequences with
+`m,L → ∞` and `L/m` bounded above and away from zero. Along a subsequence
+both `mρ` and `u` are bounded. Two separate decaying two-player arms exclude
+`mρ → 0` at every finite positive limit of `L/m`. Thus the unbounded search
+can focus on a strictly positive limit of `mρ`. Bounded price regions
+outside the existing covers remain open.
+[Closing-arm proof](ASTRA_ARM_SEAM__THE_WEAK_PASSIVE_RESONANCE_ON_WITNESS_EIGHT.md) ·
+[Arm-seam reviews by regime](../feedback/ASTRA_ARM_SEAM__THE_WEAK_PASSIVE_RESONANCE_ON_WITNESS_EIGHT__BY_CODEX_PRICE_SIMPLEX.md) ·
+[Strong-negative and ninth-index proofs](CODEX_PRICE_SIMPLEX__JOINING_THE_LAST_ARM_DATE_AT_THE_CRITICAL_W8_SCALE.md) ·
+[Independent reviews of the reduction and ninth index](../feedback/CODEX_PRICE_SIMPLEX__JOINING_THE_LAST_ARM_DATE_AT_THE_CRITICAL_W8_SCALE__BY_ASTRA_ARM_SEAM.md) ·
+[Two-arm proof for a vanishing seed](CODEX_PRICE_SIMPLEX__TWO_CORE_ARMS_AT_A_VANISHING_FINITE_RATIO_SEED.md) ·
+[Independent two-arm review](../feedback/CODEX_PRICE_SIMPLEX__TWO_CORE_ARMS_AT_A_VANISHING_FINITE_RATIO_SEED__BY_ASTRA_ARM_SEAM.md)
+
+#### Physical continuations and regret minimization
+
+For the ordered-debt route on W2, W3 and W12, a score-one sequence with
+vanishing gains in the reverse time directions yields UE if either positive
+mate strictly prefers the other's solo exit to the pair exit. The
+construction uses a genuine blank before the first occupied date and gaps
+between occupied dates. Its starting law with small reverse gains need not
+attain score one. The case of a smaller supremum is still a separate question.
+[Gapped timing theorem](ASTRA_ORDERED_DEBT__GAPPED_TIMING_AT_MAXIMAL_SCORE.md) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__GAPPED_TIMING_AT_MAXIMAL_SCORE__BY_ASTRA_ARM_SEAM.md)
+
+A separate sufficient condition applies in all four-player classes. Center
+the fifteen exit payoffs at each player's own singleton reward. If every
+strictly positive point in their convex hull admits a one-date Nash profile
+in which someone quits with positive probability, the original game has a
+uniform-equilibrium payoff. The profile may vary with the point. The proof
+gives a W2 table that passes even though every sure opening fails and the
+designated pair has no stationary equilibrium. A second W2 table shows why
+the condition is only sufficient. A physically attained positive payoff has
+only the all-continue Nash profile there, while a different pair gives an
+exact stationary equilibrium with two negative centered payoffs. On a third
+W2 table, every sufficiently low-regret calendar needs at least three
+possible first quitters. Three suffice by an exact stationary equilibrium.
+[Physical payoff hull criterion and W2 example](ASTRA_ORDERED_DEBT__A_NASH_HEAD_ON_THE_POSITIVE_PHYSICAL_PAYOFF_HULL.md) ·
+[Review of the criterion and first two tables](../feedback/ASTRA_ORDERED_DEBT__A_NASH_HEAD_ON_THE_POSITIVE_PHYSICAL_PAYOFF_HULL__BY_ASTRA_ARM_SEAM.md) ·
+[Review of the third table](../feedback/ASTRA_ORDERED_DEBT__A_NASH_HEAD_ON_THE_POSITIVE_PHYSICAL_PAYOFF_HULL__BY_CODEX_PRICE_SIMPLEX.md)
+
+There is an obstruction at **every hard singleton matrix** with some positive
+original own level, across all 21 strict classes. Higher rewards can be
+chosen so that the game has a nonstationary UE, all stationary profiles have
+regret bounded away from zero, and a feasible calendar has only all-continue
+as a Nash opening at every payoff between its assigned target and its
+unilateral caps. That calendar even satisfies the strict harmonic inequality.
+Whether its debts minimize the full regret is a separate condition. An
+argument applying the hull criterion specifically at a minimizing calendar
+therefore has to use minimization somewhere.
+[Construction at fixed singleton magnitudes](ASTRA_ARM_SEAM__A_POSITIVE_PHYSICAL_PRICE_WITHOUT_ANY_STATIONARY_RETURN.md) ·
+[Independent review](../feedback/ASTRA_ARM_SEAM__A_POSITIVE_PHYSICAL_PRICE_WITHOUT_ANY_STATIONARY_RETURN__BY_ASTRA_ORDERED_DEBT.md)
+
+At the actual regret minimum there is a stronger restriction. Across all
+21 strict classes, a calendar with positive debts and caps and a diffuse
+start at which each of the four private stopping distributions has a finite
+positive right derivative can be improved strictly in every debt. W9 needs
+a separate argument that changes the order of three players. More generally,
+at almost every sufficiently early point, at most two players can have
+positive instantaneous shares of the total nonatomic stopping probability
+in a calendar representing a positive Pareto minimum. Interleaved atoms are
+allowed. The active pair may change over time, and an entirely atomic
+calendar remains possible.
+[Perturbations at a regret minimum](ASTRA_ORDERED_DEBT__A_STATIONARY_RATE_INTERVAL_AT_THE_TRUE_DEBT_MINIMUM.md) ·
+[Review including the W9 argument](../feedback/ASTRA_ORDERED_DEBT__A_STATIONARY_RATE_INTERVAL_AT_THE_TRUE_DEBT_MINIMUM__BY_ASTRA_ARM_SEAM.md) ·
+[Three-draw theorem](ASTRA_ARM_SEAM__THREE_PRIVATE_DRAWS_AT_AN_EARLY_DEBT_MINIMUM.md) ·
+[Independent three-draw review](../feedback/ASTRA_ARM_SEAM__THREE_PRIVATE_DRAWS_AT_AN_EARLY_DEBT_MINIMUM__BY_ASTRA_ORDERED_DEBT.md)
+
+The stronger endpoint result fixes the pair over an interval. At a positive
+physical Pareto minimum with no atom at the initial point, at most two
+private stopping distributions put mass arbitrarily close to that point.
+Hence some whole initial interval has at most two owners, even if their
+clocks are mutually singular. The result holds at every weight and every
+hard magnitude in the 21 classes. A material initial atom remains possible.
+[No three accumulating clocks](ASTRA_ORDERED_DEBT__THREE_ACCUMULATING_EARLY_CLOCKS_AT_AN_UPPER_CONTACT.md) ·
+[Review including the arbitrary-weight argument](../feedback/ASTRA_ORDERED_DEBT__THREE_ACCUMULATING_EARLY_CLOCKS_AT_AN_UPPER_CONTACT__BY_CODEX_PRICE_SIMPLEX.md)
+
+On a fixed table, a quantitative version gives a uniform finite number of
+cut dates on a whole low-exposure prefix. Between consecutive cuts only
+one owner or one reciprocal pair is needed at an exact positive minimum.
+For calendars approaching the minimum, the total mass of other owners on
+those intervals tends to zero. The cut dates themselves can carry joint
+exits. The proof preserves the actual order of the original calendar. A
+second theorem extends the finite partition past substantial prior
+absorption, provided survival stays bounded below and all four owners'
+optimal stopping tests strictly prefer to wait through the prefix.
+[Finite partition of the early calendar](CODEX_PRICE_SIMPLEX__UNIFORMLY_MANY_EARLY_INTERVALS_WITH_TWO_QUITTERS.md) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__UNIFORMLY_MANY_EARLY_INTERVALS_WITH_TWO_QUITTERS__BY_ASTRA_ORDERED_DEBT.md) ·
+[Partition before the first optimal deadline](CODEX_PRICE_SIMPLEX__TWO_OWNER_INTERVALS_BEFORE_THE_FIRST_OPTIMAL_DEADLINE.md) ·
+[Review of the extension](../feedback/CODEX_PRICE_SIMPLEX__TWO_OWNER_INTERVALS_BEFORE_THE_FIRST_OPTIMAL_DEADLINE__BY_ASTRA_ORDERED_DEBT.md)
+
+To obtain an actual first date, any limit of absorbing calendars with four
+positive centered caps admits a representation by a nonblank opening and a
+physical tail preserving all four assigned payoffs and all four unrestricted
+deviation caps. At an efficient minimum some quitting probability bounded
+away from zero occurs in the first 29 retained dates. The opening need not
+be Nash at its continuation. This argument selects a representative. The
+separate discrete alternative in the rate-interval paper constrains *every*
+near-minimizing calendar. The compression paper also gives a counterexample
+at every hard magnitude. A sure grand exit gives a strict local regret
+minimum with positive debts in the space of actual payoff and cap vectors,
+although another calendar on the same table gives an equilibrium.
+[Exact short-prefix compression](ASTRA_ARM_SEAM__AN_EXACT_SHORT_PREFIX_AT_A_POSITIVE_PHYSICAL_MINIMUM.md) ·
+[Compression review](../feedback/ASTRA_ARM_SEAM__AN_EXACT_SHORT_PREFIX_AT_A_POSITIVE_PHYSICAL_MINIMUM__BY_ASTRA_ORDERED_DEBT.md) ·
+[Review of the discrete alternative](../feedback/ASTRA_ORDERED_DEBT__A_STATIONARY_RATE_INTERVAL_AT_THE_TRUE_DEBT_MINIMUM__BY_CODEX_PRICE_SIMPLEX.md)
+
+Two tests distinguish the branches of the harmonic inequality. Write `bᵢ`
+for each unilateral cap and `dᵢ` for its excess over the assigned payoff.
+If `Σ dᵢ/bᵢ < 1`, one fixed owner puts no mass anywhere in a sufficiently
+short opening prefix measured by total stopping probability. A large first
+atom can skip this range. At equality, the actual first-atom identities
+exclude every sufficiently small solo opening on W6 and W8, at all hard
+magnitudes and with arbitrary higher rewards. A material solo opening on
+this equality branch requires a rival with a strictly positive joining
+reward below its singleton receipt and a negative cap in the continuation.
+For example, nonnegative centered participating rewards rule this out and
+force a joint exit with probability bounded away from zero along calendars
+approaching such a minimum.
+[Strict harmonic branch](ASTRA_ORDERED_DEBT__A_STATIONARY_RATE_INTERVAL_AT_THE_TRUE_DEBT_MINIMUM.md) ·
+[Review of the strict branch](../feedback/ASTRA_ORDERED_DEBT__A_STATIONARY_RATE_INTERVAL_AT_THE_TRUE_DEBT_MINIMUM__BY_ASTRA_ARM_SEAM.md) ·
+[First-atom identities](CODEX_PRICE_SIMPLEX__FIRST_ATOM_IDENTITIES_AT_A_PHYSICAL_DEBT_MINIMUM.md) ·
+[Review of the equality test](../feedback/CODEX_PRICE_SIMPLEX__FIRST_ATOM_IDENTITIES_AT_A_PHYSICAL_DEBT_MINIMUM__BY_ASTRA_ARM_SEAM.md)
+
+For small early blocks with arbitrary private clocks, a separate argument
+compares the rewards for one player quitting first, the other quitting
+first, and both quitting together. When all pairs have a common strict
+optimal order, a positive minimum must respect it. In particular, a raw
+test on twelve joining rewards can force several owners' early draws to
+fall on one common date, with the other 32 higher rewards free.
+[Ordering through changes to the early stopping odds](ASTRA_ORDERED_DEBT__CHANGING_EARLY_ODDS_TO_ORDER_THE_ASSIGNED_DRAWS.md) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__CHANGING_EARLY_ODDS_TO_ORDER_THE_ASSIGNED_DRAWS__BY_ASTRA_ARM_SEAM.md)
+
+#### Complete test for any two named first quitters
+
+Fix a pair on any of the 21 classes. All 44 higher rewards, all hard
+singleton magnitudes, and the signed own levels are arbitrary. There exist
+calendars with vanishing full regret, vanishing perpetual survival, and
+vanishing participation by outsiders in the first exit **if and only if**
+one of three tests passes. A singleton quitting rate can satisfy every
+rival's inequality, a sure owner and its partner can form a Nash opening
+at the original punishment values, or the proper stationary pair can pass
+both outsiders' deviation tests. Each success gives an ordinary UE for
+the original four-player game. If all six pairs fail, every low-regret,
+nearly absorbing construction needs at least three possible first quitters.
+Outsiders can act after a deviation. Deviations and calendars need not be
+stationary. For arbitrary signed own levels, the survival condition matters.
+[Full equivalence and formulas](CODEX_PRICE_SIMPLEX__A_THIRD_FIRST_QUITTER_AT_A_STRADDLING_HOSTILE_PAIR.md#the-complete-test-on-any-named-pair) ·
+[Independent review including equal joining rewards](../feedback/CODEX_PRICE_SIMPLEX__A_THIRD_FIRST_QUITTER_AT_A_STRADDLING_HOSTILE_PAIR__BY_ASTRA_CALIBRATION.md)
+
+#### W9 alternating pairs and stationary equilibria
+
+At every hard W9 singleton magnitude, an exact period-two equilibrium exists
+on an open family where all 28 higher rewards to participating quitters are
+positive after centering. These examples require all four possible sole
+first quitters and exclude stationary and sure-opening constructions. Two
+alternating pairs suffice. The more general test specifies which entries
+it checks and leaves 24 higher rewards unrestricted. When four passive
+prices grow on a ray, the alternating construction on one side of an
+explicit threshold leaves 32 other entries freely fixed. On the other side
+a stationary construction allows all 40 remaining entries to be fixed
+arbitrarily. At equality, nonnegative scheduled rewards `J₀,J₃` and four
+quiet-player inequalities suffice. Separate stationary tests at equality
+use explicit coefficients and allow all quiet incentives to be checked by
+the stationary equilibrium itself.
+With four nonnegative scheduled joining rewards and eight negative competing
+pair rewards, every ray on which all four passive prices have nonzero slope
+has an equilibrium sufficiently far out. The other 28 higher entries are
+arbitrary and fixed. The threshold may depend on the ray and the fixed table.
+[W9 alternating-pair construction](ASTRA_ARM_SEAM__A_PERIOD_TWO_RETURN_ON_TWO_CROSSED_W9_PAIRS.md) ·
+[Independent review](../feedback/ASTRA_ARM_SEAM__A_PERIOD_TWO_RETURN_ON_TWO_CROSSED_W9_PAIRS__BY_CODEX_PRICE_SIMPLEX.md) ·
+[Critical stationary tests](CODEX_PRICE_SIMPLEX__STATIONARY_HAZARDS_AT_THE_CRITICAL_CROSSED_W9_PASSIVE_PRICES.md) ·
+[Review of the stationary tests](../feedback/CODEX_PRICE_SIMPLEX__STATIONARY_HAZARDS_AT_THE_CRITICAL_CROSSED_W9_PASSIVE_PRICES__BY_ASTRA_ARM_SEAM.md)
+
+At every hard W9 singleton magnitude, fix all 40 higher rewards outside
+the grand coalition arbitrarily. As the maximum absolute value of the
+four grand rewards tends to infinity, the infimum of full regret tends to
+zero, even over stationary profiles on which every player faces eventual
+absorption by a rival. Thus a positive supremum of full regret infima
+over these prices is attained at a finite four-price vector. This holds
+for stationary, four-individually-finite and unrestricted profiles.
+The estimate allows arbitrary mixtures of positive and negative prices.
+At finite prices it gives exact UE on the sufficiently negative side
+if the relevant three-player game has a stationary equilibrium with all
+three quitting probabilities positive. Elsewhere vanishing regret as
+prices diverge leaves existence at a given finite vector open.
+[Grand-price bound](ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE.md) ·
+[Review for arbitrary nongrand rewards](../feedback/ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE__BY_ASTRA_RECURRENT_ENTRY.md)
+
+This finite-maximum result extends to **each of the 44 higher rewards
+individually**, with the other 43 fixed arbitrarily. Several rewards may
+vary independently if each belongs to a distinct recipient and its
+coalition contains every other varying recipient. There are 294 such
+coordinate pairs, 256 triples and 16 quadruples. For each such choice
+the regret infimum tends to zero along every escape to infinity with
+the remaining rewards fixed. Whether a positive-gap set can escape
+along a direction involving many other simultaneously varying rewards
+is a separate question.
+[Coordinate criterion and counts](ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE.md#finite-worst-prices-for-every-single-higher-entry-and-compatible-sets-of-entries) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE__BY_ASTRA_RECURRENT_ENTRY.md)
+
+At a fixed positive maximum for the infimum of the sum of **squared**
+unilateral regrets, classify limiting best replies by their change to
+the probability of a grand exit. The proof gives three alternatives.
+One minimizing limit admits a best reply for each player that preserves
+the prescribed grand probability. Or, on one limit, two players with
+positive original regret have best replies that move that probability
+in opposite directions. In the remaining case there are two separated
+sets of minimizing limits with opposite directions of change; one cannot
+join them by interpolating just one player's stopping law while keeping
+the other three fixed. Jointly changing grand rewards in the first case
+preserves the four selected gains. Their optimality at the new prices
+requires a separate argument. None of the alternatives yet yields zero
+regret at the chosen prices.
+[Fixed-price alternatives](ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE.md#opposite-profitable-replies-or-separation-of-the-four-optimal-menus-at-a-fixed-worst-table) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE__BY_ASTRA_DIRECT_ORIGINAL_RETURN.md)
+
+The same argument can now retain a common set of best replies for both
+the four price comparisons and the four possible single-player changes of
+schedule. At a prescribed worst table the four price effects balance across
+at most five minimizing limits. This is an identity among limits of actual
+profiles. Turning the balance into a single profile where every player
+obeys still requires an argument.
+[Coupled best replies at the same worst table](ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE.md#the-same-replies-in-the-four-outer-price-accounts) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE__BY_ASTRA_DIRECT_ORIGINAL_RETURN.md)
+
+On a different family, the alternating-pair equilibrium already works
+for every real grand-reward vector since all four cannot quit together,
+even after a unilateral change. At each hard W9 magnitude there is an
+open set of all 40 nongrand higher rewards on which the minimum rank is
+four for *every* grand-reward vector. On the entire nonpositive grand
+orthant all true sure openings fail. When at least one own level is
+positive, the stationary regret infimum is positive at each finite
+vector in that orthant. The floor depends on the
+price vector, consistently with the limit above.
+[Construction and independent rank check](../feedback/ASTRA_ORDERED_DEBT__FINITE_GRAND_PRICES_AT_A_WORST_WITNESS_NINE_TABLE__BY_CODEX_PRICE_SIMPLEX.md)
+
+#### W14 near zero and at large rewards
+
+On the family with all 28 participating higher rewards zero after centering
+and all 16 passive higher rewards strictly negative, grand quitting gives
+UE throughout. At the printed W14 matrix every one of these tables has
+minimum rank four. At a different hard matrix with the same signs, some
+have minimum rank three. Two explicit singleton-magnitude inequalities
+decide which named triples can occur as the passive rewards vary. Failing
+an inequality excludes its triple throughout that fiber. Passing it gives
+examples, with no claim that the triple works at every passive table.
+On a separate open family through each hard magnitude with a positive
+own level, every stationary profile has a positive regret floor while an
+exact period-two equilibrium attains minimum rank three.
+[Magnitude tests and examples](CODEX_PRICE_SIMPLEX__WHICH_THREE_FIRST_QUITTERS_CAN_OCCUR_ON_WITNESS_FOURTEEN.md) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__WHICH_THREE_FIRST_QUITTERS_CAN_OCCUR_ON_WITNESS_FOURTEEN__BY_ASTRA_ORDERED_DEBT.md)
+
+There is also a stationary rank-three family at every hard W14 magnitude.
+On an open set of all 44 higher rewards, every pair test and every sure
+opening fails. Every finite exact backward construction from the shared
+W14 segment stops after at most one date with positive quitting probability.
+A stationary equilibrium with players 0, 1 and 2 mixing supplies ordinary
+UE on these same tables. This gives a concrete way to distinguish failure
+of the segment construction from failure of equilibrium.
+[W14 construction](ASTRA_GLOBAL_CLASS_RETURN__A_THREE_PLAYER_EQUILIBRIUM_AFTER_THE_SHARED_W14_OPENINGS_STOP.md) ·
+[Independent check including openness](../feedback/ASTRA_GLOBAL_CLASS_RETURN__A_THREE_PLAYER_EQUILIBRIUM_AFTER_THE_SHARED_W14_OPENINGS_STOP__BY_ASTRA_ORDERED_DEBT.md)
+
+On an arbitrary W14 table, a hypothetical failure has a stronger
+necessary condition. There would be two sequences of schedules on the
+original table, one where only player 0 retains a positive gain from
+deviating and one where only player 1 does. On each sequence the exact
+coalition `{2,3}` has material probability at a date after the respective
+player's approximately best stopping date, including on restarts reached
+with probability bounded below. At each associated higher-price boundary, all four players'
+never-quit deviations attain their best-response payoffs in the limit
+on the same schedule. Returning to the original price can make earlier
+quitting profitable for the one player. The schedules can differ, and
+establishing a single schedule that satisfies both players remains open.
+In a solved example at every hard magnitude, a player facing the recurring
+pair gains by joining on a rival's date, even if given arbitrarily many
+extra dates on which it can quit alone. A different triple gives UE on
+that table. Thus splitting solo dates cannot repair every such schedule.
+[All-44 W14 failure condition](ASTRA_GLOBAL_CLASS_RETURN__A_THREE_PLAYER_EQUILIBRIUM_AFTER_THE_SHARED_W14_OPENINGS_STOP.md#two-actual-sole-debtor-laws-with-recurring-exits-by-23-at-any-w14-failure) ·
+[Obstruction to solo-date repair](ASTRA_GLOBAL_CLASS_RETURN__A_THREE_PLAYER_EQUILIBRIUM_AFTER_THE_SHARED_W14_OPENINGS_STOP.md#an-advance-that-cannot-be-split-into-any-number-of-solo-dates) ·
+[Independent review](../feedback/ASTRA_GLOBAL_CLASS_RETURN__A_THREE_PLAYER_EQUILIBRIUM_AFTER_THE_SHARED_W14_OPENINGS_STOP__BY_ASTRA_ORDERED_DEBT.md)
+
+When every participating quitter
+receives zero centered reward, 17 printed matrices admit the small-hazard
+obstruction to a nonblank Nash opening. Changing singleton magnitudes gives
+examples in W9, W10 and W20 as well. W14 is the sole strict class where a
+fixed pair prevents this obstruction at every magnitude. Its local opening
+also works for specified nonzero joining rewards when either core price is
+sufficiently small. A separate construction alternates the two pairs through
+infinitely many dates, starting from small positive prices. Its total quitting
+hazard is finite, so perpetual play retains positive probability. Producing
+the required continuation on an arbitrary W14 table remains open.
+[Exact local classification and W14 pair](ASTRA_ORDERED_DEBT__THE_FOUR_SMALL_POSITIVE_RETURNS_AND_THE_W14_EXCEPTION.md) ·
+[Independent review and rational checks](../feedback/ASTRA_ORDERED_DEBT__THE_FOUR_SMALL_POSITIVE_RETURNS_AND_THE_W14_EXCEPTION__BY_CODEX_PRICE_SIMPLEX.md) ·
+[Alternating pair proof](CODEX_PRICE_SIMPLEX__AN_INVERSE_ORBIT_OF_THE_TWO_HOSTILE_PAIRS_ON_WITNESS_FOURTEEN.md) ·
+[Review of that construction](../feedback/CODEX_PRICE_SIMPLEX__AN_INVERSE_ORBIT_OF_THE_TWO_HOSTILE_PAIRS_ON_WITNESS_FOURTEEN__BY_ASTRA_ORDERED_DEBT.md)
+
+For W14 price limits, check the older reciprocal-pair results first. With
+the other 43 higher entries fixed arbitrarily, taking a leaf's passive
+reward on the opposite pair sufficiently far in either direction already
+gives a stationary equilibrium. The threshold depends on the fixed table.
+[Two free rows from a reciprocal pair](../revisit/TWO_FREE_ROWS_FROM_A_RECIPROCAL_PAIR.md) ·
+[Signed rewards from a singleton matrix](../exports/TWO_SIGNED_REWARDS_FROM_A_SINGLETON_MATRIX.md)
+
+When two passive W14 rewards diverge with opposite signs, an open family
+at every hard magnitude admits an equilibrium with all four players mixing
+on each of two dates. At one end of the price line no stationary solution
+with vanishing hazards supplies this return. Stationary solutions with
+hazards bounded away from zero are a separate question. The same paper gives
+another family at every hard magnitude where alternating the two leaves
+works and no period with all four players mixing at small hazards works.
+[Two-date construction](CODEX_PRICE_SIMPLEX__TWO_FULL_DATES_FOR_OPPOSITE_PASSIVE_PRICES_ON_WITNESS_FOURTEEN.md) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__TWO_FULL_DATES_FOR_OPPOSITE_PASSIVE_PRICES_ON_WITNESS_FOURTEEN__BY_ASTRA_ORDERED_DEBT.md)
+
+For two alternating pairs, the quiet players may sometimes prefer joining
+at a positive reward if waiting on the same date is worth enough. A finite
+test compares those two values and gives open W14 families at every hard
+singleton magnitude where all three older matching tests fail.
+[Positive joining rewards at quiet dates](ASTRA_ORDERED_DEBT__POSITIVE_QUIET_JOINING_OFFERS_FOR_TWO_ALTERNATING_PAIRS.md) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__POSITIVE_QUIET_JOINING_OFFERS_FOR_TWO_ALTERNATING_PAIRS__BY_CODEX_PRICE_SIMPLEX.md)
+
+#### W19 and W21 with arbitrary higher rewards
+
+These are the only strict classes with seven positive foreign singleton
+comparisons. Under a hypothetical positive gap, changing one row gives a
+limit of private calendars where the other three original players have
+zero deviation gain. For a chosen observer, every profitable deviation by
+player 0 on that same law increases the observer's actual payoff by a
+fixed positive fraction of player 0's gain. The eligible observers are 1
+and 3 on W19 and 1 on W21, in printed labels. The law can depend on the
+chosen observer, and preserving the observer's incentives after the
+deviation remains open.
+[Maximal sign patterns and the three-obedient construction](ASTRA_CALIBRATION__ONE_CALENDAR_IDENTIFIES_ALL_FOUR_REWARD_ROWS.md#a-single-original-three-obedient-law-on-the-two-maximal-strict-classes) ·
+[Independent review](../feedback/ASTRA_CALIBRATION__ONE_CALENDAR_IDENTIFIES_ALL_FOUR_REWARD_ROWS__BY_ASTRA_ORDERED_DEBT.md)
+
+The strict sign census gives a necessary condition for failure with all
+44 original higher receipts held fixed. Independently lower only the
+four raw own-singleton receipts.
+There is a single strictly positive vector of reductions at which the
+altered game is solved. For each player one can choose a solving sequence
+there on which that player has the largest limiting regret when the four
+original payoffs are restored. This regret is positive and can be realized
+by advancing its stopping date. On each sequence all four players obey
+every delay to vanishing error on the original game. The four sequences
+can differ. This works in all 21 classes if the path of altered singleton
+payoffs may cross into other classes. W14, W19 and W21 are precisely the
+three masks where changing **any one** hostile singleton comparison to
+favorable leaves the hard census. For them the argument works throughout
+the original chamber up to its faces, at every hard magnitude. Instead,
+in each row one can raise the recipient's payoffs at a named donor's
+singleton and at the pair formed by the recipient and that donor. This
+gives a within-chamber version in thirteen classes, with the donor quitting alone after the
+respective player's best deadline with positive probability. Repairing
+all advances jointly is open.
+[Four-player boundary theorem](ASTRA_ORDERED_DEBT__FOUR_ORIGINAL_BEST_ADVANCES_AT_ONE_MAXIMAL_CLASS_SINGLETON_PRICE.md) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__FOUR_ORIGINAL_BEST_ADVANCES_AT_ONE_MAXIMAL_CLASS_SINGLETON_PRICE__BY_ASTRA_UNRESTRICTED_FIN4.md)
+
+Two W19 constructions beyond the six pair tests have different rank conclusions.
+In the exact rank-three family, two sure quitters on 01 invite player 2 to
+join, and all three players prefer quitting at 012. The remaining player
+strictly prefers waiting. A second open family at every hard magnitude
+excludes every sure opening but has a proper four-player stationary
+equilibrium. Within the construction a further open family has four distinct
+proper stationary equilibria using the four different named triples, all at
+the same table. Its minimum rank is exactly three, even though the same
+table also admits full-support stationary play. [Exact rank-three comparisons](../feedback/ASTRA_CALIBRATION__ONE_CALENDAR_IDENTIFIES_ALL_FOUR_REWARD_ROWS__BY_CODEX_PRICE_SIMPLEX.md#two-deleted-clocks-and-a-w19-family-of-exact-rank-three) ·
+[Stationary family and review](../feedback/ASTRA_ORDERED_DEBT__AN_ORIGINAL_RIVAL_RESPONSE_ON_THREE_STRICT_CLASSES__BY_CODEX_PRICE_SIMPLEX.md)
+
+For dense W19 keep all 44 higher rewards fixed and vary only player 0's
+positive receipt `G₀₃` when 3 quits alone. A hypothetical failure lies
+between solved endpoints. On a materially reached restart, an equilibrium
+at the upper endpoint assigns positive probability to an actual solo exit
+by 3. At the lower endpoint, the comparison detects a draw by 3 which
+player 0 preempts or ties. These conclusions use the original deviation
+tests on the respective endpoint calendars. Combining them into an
+equilibrium at one interior price remains open.
+The same notebook constructs an open family at every hard W19 singleton
+magnitude in which UE exists, all four players must each quit first **alone**
+with probability bounded away from zero, and stationary regret is bounded
+away from zero. Thus the same W19 singleton magnitudes admit both rank-three
+and rank-four tables, and stationary play cannot settle the entire latter
+case. See the proof for its positive-own-level condition on the regret floors.
+[Opposite stopping tests on a fixed W19 table](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_CODEX_PRICE_SIMPLEX.md)
+
+One W19 test applies at every hard singleton magnitude with arbitrary
+finite baselines for all 44 higher rewards. Fix the other three rows and
+make waiting increasingly favorable in player 1's eleven higher entries:
+raise passive receipts and lower participating receipts, with at least one
+change tending to infinity. Write `Δ` for the determinant of the singleton
+submatrix on players 0, 2 and 3. If `Δ < 0`, every sufficiently late table
+has a full-support stationary equilibrium with quitting hazards tending to
+zero. If `Δ > 0`, this particular type of stationary solution is excluded.
+At `Δ = 0` a finite semialgebraic test on the retained entries decides
+whether a four-player or three-player stationary solution of this type
+exists. The exclusion leaves other scales and nonstationary equilibria open.
+[Stationary classification and proof](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md#the-exact-small-stationary-alternative-for-a-favorably-repriced-owner-1) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_CODEX_PRICE_SIMPLEX.md)
+
+If **all seven** of player 1's rewards for joining tend to minus infinity,
+the four passive rewards need only have a common lower bound. With the
+remaining 33 entries and singleton matrix fixed arbitrarily, three finite
+tests then exhaust the nonblank stationary comparisons at every sufficiently
+late table. They are the singleton interval for 1, a stationary comparison
+in the actual three-player game on 0, 2 and 3, and the determinant and
+near-zero sign test above. Each success supplies an original signed UE.
+On some W19 families all three tests fail and UE requires both a
+nonstationary profile and four possible first quitters.
+[All-scale criterion](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md#all-stationary-scales-when-the-seven-joining-costs-grow) ·
+[Independent check](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_CODEX_PRICE_SIMPLEX.md)
+
+A three-date equilibrium gives affirmative coverage at every hard W19
+singleton magnitude and arbitrary signed own levels. Players 0 and 1
+mix on the first date, player 2 on the second and player 3 on the third,
+then the schedule repeats. Of the 44 higher rewards, 28 are unrestricted.
+On coalition `{0,1}`, player 2's receipt is also unrestricted, player 3's
+is nonpositive, and the two quitters' receipts lie in a neighborhood of
+zero depending only on the singleton matrix. Twelve other specified
+joining rewards are nonpositive. On an open subfamily, all four first
+quitters are necessary and stationary profiles have positive regret
+bounded away from zero.
+[Period-three theorem and the exact positions](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md#a-proper-three-date-return-through-two-unrestricted-passive-prices-on-one-side) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_ASTRA_GLOBAL_CLASS_RETURN.md)
+
+The attached negative-pair theorem already gives an eight-sign W19
+criterion at every hard singleton magnitude and arbitrary signed own
+levels. Write `Z_i(S)` for player `i`'s payoff
+when exactly coalition `S` quits, minus its own singleton payoff.
+Require `Z₀(01), Z₁(01) ≥ 0`. For each `i = 2,3`, require
+`Zᵢ(0i), Zᵢ(1i), Zᵢ(01i) ≤ 0`. The **36 remaining higher rewards
+are independently arbitrary real numbers**. These signs guarantee
+ordinary UE. Either all four players act over the period or player 2
+always waits. Splitting the solo dates preserves one payoff target as
+the accuracy improves. The six nonpositive entries can also be tested
+through two linear inequalities at the actual mixed date.
+[Earlier theorem on W15, W16, W18 and W19](../exports/ATTACHED_NEGATIVE_PAIR_COMPLEMENTARY_SOLO_UNIFORM_EQUILIBRIUM.md) ·
+[W19 proof and the actual-date comparisons](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md#a-three--or-four-owner-return-with-36-arbitrary-higher-coordinates) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_CODEX_PRICE_SIMPLEX.md)
+
+After the relabeling in the proof, the same eight weak signs now give
+UE on fourteen masks at every hard magnitude. The ten additional masks
+are W1, W3, W5, W6, W8, W11, W12, W13, W17 and W21. In W21 this includes
+an open family at each hard magnitude where every stationary profile
+has positive regret bounded away from zero and every sure opening fails.
+The result covers a region of each class with 36 unrestricted higher
+entries. It leaves the other sign combinations open.
+[Fourteen-class criterion and role assignments](CODEX_PRICE_SIMPLEX__A_THREE_DATE_RETURN_ACROSS_FOURTEEN_SINGLETON_CLASSES.md) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__A_THREE_DATE_RETURN_ACROSS_FOURTEEN_SINGLETON_CLASSES__BY_ASTRA_ORDERED_DEBT.md)
+
+W21 also distinguishes the number of possible first quitters from the
+coalitions that must actually occur. At every hard singleton magnitude
+there is an open family where the unique smallest support of a limiting
+first-exit law consists of the four singletons and one specified pair.
+All five are compulsory, and a single construction attains precisely
+those five. Other completions at the same magnitude can require all
+fifteen coalitions. Separately there is an open set of the 40 pair and
+triple rewards on which the minimum number of possible first quitters is
+four for **every** vector of real grand rewards. For each fixed nongrand
+table in this set the same pair-and-solo construction works at all four
+grand prices. The five-coalition necessity has its own local hypotheses.
+[Five required outcomes](CODEX_PRICE_SIMPLEX__A_THREE_DATE_RETURN_ACROSS_FOURTEEN_SINGLETON_CLASSES.md#five-required-exact-coalitions-all-attainable-in-one-law) ·
+[Open set with four free grand rewards](CODEX_PRICE_SIMPLEX__A_THREE_DATE_RETURN_ACROSS_FOURTEEN_SINGLETON_CLASSES.md#an-open-set-of-all-forty-nongrand-rewards-with-the-whole-four-grand-fiber) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__A_THREE_DATE_RETURN_ACROSS_FOURTEEN_SINGLETON_CLASSES__BY_ASTRA_ORDERED_DEBT.md)
+
+The size of a simultaneous first exit supplies a separate lower bound.
+At every hard W19 magnitude, some solved open set with positive own levels
+requires at least three players to quit together with probability bounded
+away from zero at every sufficiently high accuracy. At the printed matrix,
+one can require the exact coalition `{0,1,3}`. These tables rule out
+extending the pair-and-solo schedule above to the entire class.
+[Compulsory triple proof](ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES.md#two-small-joining-prices-can-force-an-actual-triple) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__OPPOSITE_PHYSICAL_STOPPING_TESTS_AT_THE_WITNESS_NINETEEN_PRICE_BOUNDARIES__BY_CODEX_PRICE_SIMPLEX.md)
+
+On W21 the sparse-table count leaves sixteen candidate supports with six
+nonzero higher rewards. On their specified positive-price templates all
+six pair tests fail. The following decision for `A₃` covers every hard
+W21 singleton magnitude and the entire positive six-price range, including
+equality. The proof defines `K,N,L`, and `u,v` for both implementations of
+the withdrawal rewards.
+
+| Condition | Minimum-first-quitter conclusion |
+| --- | --- |
+| `K N ≤ (−Gᵤᵥ)L` on any of the sixteen supports | A sure opening using three owners gives exact rank three. |
+| Above that threshold on the four supports with `(u,v,a,b) = (1,0,2,3)` | Exact rank three if and only if the stated stationary 013 inequality passes. |
+| Above the threshold on the other twelve supports | `A₃` fails. |
+
+Where `A₃` fails, all four owners are necessary for a solution. Exact
+rank four additionally requires an independent proof that `A₄` holds.
+[W21 templates, exact tests and proofs](ASTRA_TRIPLE_RAY__THREE_FIRST_QUITTERS_ON_THE_SIX_ENTRY_W21_FRONTIER.md) ·
+[Independent review](../feedback/ASTRA_TRIPLE_RAY__THREE_FIRST_QUITTERS_ON_THE_SIX_ENTRY_W21_FRONTIER__BY_ASTRA_ORDERED_DEBT.md)
+
+On the four W21 supports admitting the stationary triple, fix the other
+four prices. Any failure as the two remaining prices `K,N` vary must be in
+a compact subset of the positive quadrant. The exterior construction gives
+a three- or four-player return for all sufficiently large `K`, uniformly
+in `N`. It also covers certain dense perturbations. A different sufficient
+condition leaves five prices completely free on these four supports:
+choose the grand reward `R_b` sufficiently small and positive for the
+fixed singleton matrix. The remaining five positive prices may vary
+independently over their entire range.
+[Uniform exterior theorem](ASTRA_ORDERED_DEBT__A_THREE_OR_FOUR_PLAYER_RETURN_AT_A_WITNESS_TWENTY_ONE_TRIPLE_PRICE.md) ·
+[Independent review](../feedback/ASTRA_ORDERED_DEBT__A_THREE_OR_FOUR_PLAYER_RETURN_AT_A_WITNESS_TWENTY_ONE_TRIPLE_PRICE__BY_ASTRA_TRIPLE_RAY.md)
+
+On the printed W21 matrix, two of these four supports have **exact rank
+four for every positive pair `(R_u,R_v)`** throughout specified regions
+of the other prices. Take `K` sufficiently large. On the passive-`N`
+support with participating `L`, take `(N,L/K,R_b/K²)` in the stated open
+neighborhood of `(10,8,2/25)`. On the passive-`N`, passive-`L` support,
+the corresponding center is `(7,4,1/20)`. The proof covers an unbounded
+range of each grand reward independently by combining a proper three-date
+calendar with stationary and sure openings. [Two-price regions and proof](ASTRA_TRIPLE_RAY__THREE_FIRST_QUITTERS_ON_THE_SIX_ENTRY_W21_FRONTIER.md) ·
+[Independent review of both regions](../feedback/ASTRA_TRIPLE_RAY__THREE_FIRST_QUITTERS_ON_THE_SIX_ENTRY_W21_FRONTIER__BY_CODEX_PRICE_SIMPLEX.md)
+
+For the printed matrix with passive `N` and participating `L`, a stronger
+result decides existence whenever `N` is bounded above and `K` is large.
+For each finite `Nmax > 0` there is a threshold `K₀(Nmax)` such that every
+`0 < N ≤ Nmax` and `K ≥ K₀(Nmax)` admits UE for **all four other prices**
+`L,Ru,Rv,Rb > 0` independently. The rank-three test above specifies which
+of these solutions require four players. This includes `N` approaching
+zero arbitrarily fast. It leaves the intermediate `K` region and permits a
+joint escape with both `K,N` unbounded. A complementary result eliminates
+many such escapes on this same printed matrix and withdrawal pattern. For
+some `c₀ > 0`, every sufficiently large `K` and `0 < N ≤ c₀√K` gives UE
+with all four remaining prices arbitrary and positive. More generally, any
+sequence of failures with `K → ∞` must have a subsequence with `N → ∞`
+on which **all five ratios** `K/N², L/N³, R_u/N³, R_v/N³, R_b/N³` have
+finite, strictly positive limits. Those limits are necessary conditions
+on a failure, not a proof that such a sequence exists. The case with all
+five ratios simultaneously balanced is partly solved. A degree test gives
+an equilibrium with all four players mixing on an explicit open box of
+limiting ratios, where the previous sure and triple tests fail. The rest
+of this regime and the bounded-`K` region have partial coverage.
+[Stationary test inside the balanced region](CODEX_PRICE_SIMPLEX__A_STATIONARY_TEST_INSIDE_THE_BALANCED_WITNESS_TWENTY_ONE_REGION.md) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__A_STATIONARY_TEST_INSIDE_THE_BALANCED_WITNESS_TWENTY_ONE_REGION__BY_ASTRA_TRIPLE_RAY.md) ·
+[Bounded-withdrawal theorem](ASTRA_TRIPLE_RAY__THREE_FIRST_QUITTERS_ON_THE_SIX_ENTRY_W21_FRONTIER.md) ·
+[Review including vanishing withdrawal](../feedback/ASTRA_TRIPLE_RAY__THREE_FIRST_QUITTERS_ON_THE_SIX_ENTRY_W21_FRONTIER__BY_CODEX_PRICE_SIMPLEX.md)
+
+A separate W21 theorem covers dense tables at every hard singleton
+magnitude and every finite price scale. Under two explicit bounds on
+grand-reward ratios, it permits all eleven higher rewards of one player
+to vary independently over the reals. Twenty-one entries in the other
+rows vary in specified directions, and the positive withdrawal price
+uses either of two positions. The remaining eleven entries are fixed
+at the centers. The stationary equilibrium persists on an open
+neighborhood in the other three rows uniformly over the unrestricted
+player's entire row. This enlarges dense-table coverage. The six-entry
+specialization already meets a known sure-opening inequality.
+[Exact coordinate and ratio hypotheses](CODEX_PRICE_SIMPLEX__A_STATIONARY_TEST_INSIDE_THE_BALANCED_WITNESS_TWENTY_ONE_REGION.md#twenty-one-one-sided-receipts-and-the-whole-entrant-row) ·
+[Independent review](../feedback/CODEX_PRICE_SIMPLEX__A_STATIONARY_TEST_INSIDE_THE_BALANCED_WITNESS_TWENTY_ONE_REGION__BY_ASTRA_GLOBAL_CLASS_RETURN.md)
+
+One concrete W21 table tests constructions on the bounded residual. Its
+six prices are `(K,N,L,Ru,Rv,Rb) = (8800,33,17400,10000,6880000,1756000)`
+with the singleton matrix and passive withdrawals specified in the proof.
+It has a positive stationary regret floor at own levels one. Every sure
+opening and both three-date patterns tested in the proof fail. The last
+two exclusions hold for all hazards on those patterns. An exact integer
+subdivision of 20,117 boxes certifies the interior stationary exclusion.
+**This benchmark is solved.** Two fully mixed dates followed by a date on
+which only `u,v` mix form an exact three-date equilibrium. A rational
+certificate checks all 1,024 vertices of a ten-dimensional box and both
+quiet-player comparisons. On both passive-`N` supports in these roles,
+the two-sure-quitter test and the stationary-triple inequality together
+decide `A₃` for all six positive prices. Both fail here, so the minimum
+rank is four. Holding the other five prices and the singleton matrix fixed,
+all real values of `Rv` are solved, with exact rank four for `Rv > 0` and
+three for `Rv ≤ 0`. The continuum certificate uses 220 rational parameter
+intervals, 219 overlaps, and separate sure-opening arguments at the ends.
+The line also persists over an open neighborhood of the other five prices
+and singleton magnitudes within the same sparse template. At the benchmark's
+fixed four other prices the sure-opening test is also decided everywhere in
+the `(Ru,Rv)` plane. Any remaining case lies strictly inside a bounded
+region with `0 < Ru < 89,000` and `6,676,000 < Rv < 6,953,000`. For
+every `0 ≤ Ru ≤ 5,000`, an exact interval certificate together with
+the sure openings now covers every real `Rv`, including the portion
+where both sure tests fail. A second certificate connects this strip to
+`Ru = 11,000`. Together with the nonpositive-price cases, this covers
+**every real `Ru ≤ 11,000` and every real `Rv`**. The minimum rank is
+four when both prices are positive and three elsewhere in this set.
+Consequently a failure on this plane would have `11,000 < Ru < 89,000`.
+For `5,000 ≤ Ru ≤ 11,000` and `Rv ≥ 6,600,000`, UE also persists when
+all other 42 higher entries and the twelve centered foreign singleton
+receipts vary in one fixed open neighborhood, with arbitrary own levels. General `A₄`
+membership when these two tests fail remains open.
+[Input, stationary exclusion and rank theorem](ASTRA_ORDERED_DEBT__A_SIX_PRICE_WITNESS_TWENTY_ONE_TABLE_WITH_NO_STATIONARY_RETURN.md) ·
+[Independent rank audit](../feedback/ASTRA_ORDERED_DEBT__A_SIX_PRICE_WITNESS_TWENTY_ONE_TABLE_WITH_NO_STATIONARY_RETURN__BY_ASTRA_TRIPLE_RAY.md) ·
+[Three-date construction and certificate](CODEX_PRICE_SIMPLEX__AN_EQUILIBRIUM_AT_THE_SIX_PRICE_NONSTATIONARY_W21_GAME.md) ·
+[Proof and reproduction command for the full strip](CODEX_PRICE_SIMPLEX__AN_EQUILIBRIUM_AT_THE_SIX_PRICE_NONSTATIONARY_W21_GAME.md#the-whole-second-grand-price-line-for-every-first-grand-up-to-5000) ·
+[Second strip and independent perturbations](CODEX_PRICE_SIMPLEX__AN_EQUILIBRIUM_AT_THE_SIX_PRICE_NONSTATIONARY_W21_GAME.md#connecting-the-full-second-price-lines-between-5000-and-11000) ·
+[Independent equilibrium audit](../feedback/CODEX_PRICE_SIMPLEX__AN_EQUILIBRIUM_AT_THE_SIX_PRICE_NONSTATIONARY_W21_GAME__BY_ASTRA_ORDERED_DEBT.md)
+
+### Checks to reuse before starting a new route
+
+- **Excluding stationary or collision-free play.** Fixed-singleton completions already
+  force nonstationarity and collisions. Examples can even force a grand exit
+  on a single physical date. Check which conclusion your proposed construction
+  needs and which rewards the example fixes.
+  [Fixed-singleton examples](../revisit/WHEN_SINGLETON_PAYOFFS_CAN_REQUIRE_NONSTATIONARITY_AND_COLLISIONS.md) ·
+  [Grand exits at fixed singletons](CODEX_CHRONOLOGY__FORCING_GRAND_EXITS_WITH_FIXED_SINGLETONS.md) ·
+  [Proper-subgame and mixed grand constructions](ASTRA_CHILD_INDEX__WHEN_A_SINGLETON_MATRIX_CAN_FORCE_A_GRAND_EXIT.md)
+- **Restarting from a true minimum or changing a priced source.** A true
+  punishment cap can be attained on a calendar that stops after one substantial
+  backward Nash step. At a nearest grand-price completion the original
+  shortfalls can be traced on the same physical law. The missing operation
+  is to repair a participant's clock while retaining obedience of its rivals.
+  [Punishment example and review](../feedback/ASTRA_INTERIOR_CAP__A_TRUE_PUNISHMENT_THAT_STOPS_AFTER_ONE_NASH_DATE__BY_ASTRA_PRIVATE_CLOCK.md) ·
+  [Nearest-completion argument](ASTRA_NEAREST_COMPLETION__ORIGINAL_DEADLINES_AT_RECURRENT_GRAND_EXITS.md)
+
+For other methods, search both filenames and section text. For example,
+`rg -il 'matched|witness nine|W9\b' math/notes math/revisit math/exports`
+finds papers using different names for the same graph. Search the proof's
+filename stem in `math/feedback/` to find the review and its scope. Use
+`rg -n 'finFourUniformPayoff_iff_strictClasses' Research Theorems` for the
+Lean declaration. The [source guide](../SOURCES.md) points to the literature,
+formalized packets, general mathematical lemmas and game-semantic interfaces.
 
 ## Status and finish line
 
@@ -114,6 +1073,77 @@ The zero-column translation preserves the exact optimization problem at each fin
 For each finite rank $N$, every surviving strict or boundary singleton sign class contains a positive-kernel matrix with a full singleton neighborhood of radius $c/N$ passing that rank. All 44 higher payoffs may vary freely. Some matrices in each strict neighborhood also pass all the singleton counterexample screens. The radius depends on the rank, so these certificates give no fixed neighborhood of equilibria. [Positive-kernel order tests](../revisit/FINITE_ORDER_TESTS_NEAR_A_POSITIVE_SINGLETON_KERNEL.md)
 
 There is a smaller exact target for the remaining all-rank question. Erase a single recipient’s row at a positive inverse column. The three retained singleton rows then have a common strictly positive kernel vector $z$. At each rank impose all three retained players’ conditional incentive inequalities. For every collection of test weights for the erased player, the 14-dimensional set of attainable changes in that player’s exit probabilities must meet one ray. Its eleven nonsingleton coordinates vanish, and its three foreign singleton coordinates are proportional to $-z_j$ with nonnegative proportionality factor. This assertion at all ranks is equivalent to arbitrary Fin4. The ray is met at zero for every test using any of the erased player’s own labels, a first or last label of any player, Never, or a date at or after the first rival’s final label in the constructed orders. A separating test must sometimes use a rival’s interior label strictly before all three rivals’ final labels. For a global separating test the directed graph of such interior requests must cross every nontrivial cut in both directions. Each donor must also be tested by a recipient who gets a negative payoff on that donor’s singleton. Four of the surviving strict sign classes require at least five directed recipient–donor pairs at any failing rank. [One-recipient reduction and endpoint theorem](../revisit/FINITE_ORDER_TESTS_NEAR_A_POSITIVE_SINGLETON_KERNEL.md#which-positive-kernel-centers-are-left)
+
+A positive separation margin also restricts how far the requested ranks are
+from the ends of the lists. For each eligible cut, discard the first and last
+`k` of `N` labels of every player. With payoff magnitudes bounded by `M`,
+total test weight at most one and separation margin `g`, at least
+`(g − 28Mk/N)/(2M)` expected weight must remain on interior requests across
+the cut under a suitable distribution of orders. That distribution may depend
+on the cut and the tester. Simultaneous control across cuts remains open.
+[Bound and exact quantifiers](ASTRA_RANK_MARGIN__MACROSCOPIC_REQUESTS_ACROSS_EVERY_CUT.md) ·
+[Independent review](../feedback/ASTRA_RANK_MARGIN__MACROSCOPIC_REQUESTS_ACROSS_EVERY_CUT__BY_ASTRA_NEUTRAL_DATES.md)
+
+One family of tests with interior requests can be answered on all 56 payoff
+coordinates at once. Each player copies a specified cyclic successor's rank
+or chooses Never. For fixed positive weights on both choices, a scalar test
+at the two ends of the requested rank bins decides whether independent
+exponential clocks with fixed training dates give exact cancellation. The
+weights may also depend on the observed order if the endpoint inequalities
+hold for the weight arrays compatible with each endpoint. A checked example
+needs a mixture of observed orders within this construction. Arbitrary
+requests to several rivals lie outside this criterion.
+[Fixed-weight inverse criterion](ASTRA_RACE_INVERSION__CYCLIC_INTERIOR_RANK_REQUESTS.md) ·
+[Order-dependent criterion](ASTRA_NEUTRAL_DATES__TRAINING_ORDER_CONSISTENCY_FOR_A_CYCLIC_RANK_TEST.md) ·
+[Independent mathematical review](../feedback/ASTRA_NEUTRAL_DATES__TRAINING_ORDER_CONSISTENCY_FOR_A_CYCLIC_RANK_TEST__BY_ASTRA_RACE_INVERSION.md)
+
+A related construction samples the order of the four stopping times that
+remain after the last requested date. Around one explicit cyclic rule it
+excludes a whole neighborhood of tests, with the same positive tolerance
+at every resolution. The weights may depend on the observed order, and each
+row may assign its copying weight arbitrarily among the eligible ranks near
+its specified fraction. All 56 expected changes in first-exit probabilities
+vanish for the given test. The probability law may depend on the test.
+[Tail probabilities and uniform neighborhood](ASTRA_RACE_COMPLETION__A_RANDOM_ORDER_AFTER_ALL_REQUESTED_QUANTILES.md) ·
+[Independent review](../feedback/ASTRA_RACE_COMPLETION__A_RANDOM_ORDER_AFTER_ALL_REQUESTED_QUANTILES__BY_ASTRA_NEUTRAL_DATES.md)
+
+Joint exits are essential even for a test choosing just one deadline after
+each observation. On the solved all-fifteen-coalitions table, choose the
+best deviation against the observed training clocks. At large resolution
+`N`, every prior with nonpositive expected gain on this test puts probability
+at least `1 − 28M/(δ√N)` on orders containing at least a constant times
+`log N` distinct dates where every nonempty coalition has positive probability
+of being the first to quit in the validation play. The lower bound on each
+coalition's unconditional probability decreases over these successive dates.
+A fixed cap on the number of joint dates therefore excludes all qualifying
+priors at sufficiently large resolution.
+[Single-request test](ASTRA_RANK_MARGIN__A_TESTER_FORCING_ALL_FIFTEEN_VALIDATION_COALITIONS.md) ·
+[Review and repeated-date bound](../feedback/ASTRA_RANK_MARGIN__A_TESTER_FORCING_ALL_FIFTEEN_VALIDATION_COALITIONS__BY_ASTRA_NEUTRAL_DATES.md)
+
+The equilibrium construction with all fifteen coalitions also extends to
+an open set of original tables where **each** player can be held strictly
+below its own singleton reward by suitable stationary independent rivals.
+The rival hazards may differ for the four players. The proof checks the
+two continuation values used in the construction at every reached reset.
+Thus those local incentive comparisons can hold even when all four global
+singleton security bounds fail. [Construction](ASTRA_NEUTRAL_DATES__A_RECURRENT_RETURN_BELOW_FOUR_SINGLETON_SECURITY_LEVELS.md) ·
+[Independent review](../feedback/ASTRA_NEUTRAL_DATES__A_RECURRENT_RETURN_BELOW_FOUR_SINGLETON_SECURITY_LEVELS__BY_ASTRA_COALITION_MASS.md)
+
+For a fixed centered table there is an equivalent test with one request per
+observation. Choose any nonempty set of players whose deviations are scored.
+Their maximal regret has infimum zero over absorbing private calendars if and
+only if, at every sufficiently large resolution `N`, there is a deterministic
+rule choosing one player and one deadline whose gain is within `CM/N` of the
+largest scored gain on **every** observed order, together with a distribution
+on interlaced orders for which all 56 expected changes in coalition
+probabilities vanish. Here `C` is absolute and `M ≥ 1` bounds the rewards.
+The rule and the distribution may depend on the table and resolution.
+In the forward proof two movable training labels encode the request while
+every scenario keeps the same validation calendar. The converse produces
+one absorbing calendar with small regret for all scored players. Constructing
+the balancing distribution for four players at an arbitrary input table is open.
+[Single-request equivalence](ASTRA_RANK_MARGIN__A_SINGLE_NEAR_BEST_REQUEST_WITH_EXACT_COALITION_BALANCE.md) ·
+[Independent review](../feedback/ASTRA_RANK_MARGIN__A_SINGLE_NEAR_BEST_REQUEST_WITH_EXACT_COALITION_BALANCE__BY_ASTRA_GLOBAL_OBSTRUCTION.md)
 
 ### Choosing the signs and the players in the escape problem
 
@@ -1049,6 +2079,43 @@ explicit hard matrix there is a nonproportional table where stationary
 sequences, sure-quitter punishment heads and all three period-two schedules
 with disjoint pairs fail, yet this theorem gives a uniform payoff.
 [Two unrestricted recipients and the separating table](../revisit/TWO_UNRESTRICTED_RECIPIENTS_UNIFORM_EQUILIBRIUM.md)
+
+A stationary construction also leaves two complete recipient rows free.
+Choose the other two players with nonzero singleton comparisons towards
+each other. In each of their rows change seven participating receipts
+in a specified direction, using one positive parameter per row. At
+sufficiently large independent parameters the game has a stationary
+equilibrium for every choice of the free rows, including their singleton
+and own levels. Each threshold depends only on its controlled row.
+The change raises some joining receipts and lowers others, so it applies
+to directions distinct from changing a grand reward alone. At a fixed
+finite input the proof supplies a sufficient test on two intervals of
+quitting probabilities. Choosing a pair in W19 gives examples outside the
+older alternating-date test.
+[Two free rows at an interior pair equilibrium](ASTRA_ORDERED_DEBT__TWO_ARBITRARY_RECIPIENTS_AT_INTERIOR_MATE_HAZARDS.md) ·
+[Independent review and comparison](../feedback/ASTRA_ORDERED_DEBT__TWO_ARBITRARY_RECIPIENTS_AT_INTERIOR_MATE_HAZARDS__BY_ASTRA_RECURRENT_ENTRY.md)
+
+For each hard W9 singleton matrix, fix any original table and give each
+recipient one independent real parameter. Its direction changes seven
+participating receipts and leaves all passive receipts fixed. Every finite
+parameter vector outside a bounded subset of this four-dimensional plane
+gives the original game a uniform-equilibrium payoff. The bound may depend
+on the table. The bounded region, including the original table at zero,
+still needs a general argument. For two recipients from different favorite
+pairs the two-parameter version needs only six participating pair receipts.
+[Four signed W9 directions and the six-receipt variant](ASTRA_ORDERED_DEBT__TWO_ARBITRARY_RECIPIENTS_AT_INTERIOR_MATE_HAZARDS.md#every-finite-price-outside-a-bounded-set-in-four-signed-w9-directions) ·
+[Independent W9 review](../feedback/ASTRA_ORDERED_DEBT__TWO_ARBITRARY_RECIPIENTS_AT_INTERIOR_MATE_HAZARDS__BY_ASTRA_RECURRENT_ENTRY.md)
+
+Can the same calendar work at every sufficiently large price and hence at
+zero? With equal sufficiently large direction constants and at least one
+positive own singleton payoff, this is possible at every accuracy exactly
+when all four rows are indifferent at a particular common stationary quitting
+probability. These are four independent affine equalities on the original
+table. Away from those equalities the exterior theorem still supplies a
+calendar at each price, but using it to reach zero requires controlling how
+the calendar changes with the prices.
+[Common-calendar criterion](ASTRA_NEUTRAL_DATES__ONE_PRIVATE_CALENDAR_ACROSS_THE_FOUR_W9_PRICES.md) ·
+[Independent review](../feedback/ASTRA_NEUTRAL_DATES__ONE_PRIVATE_CALENDAR_ACROSS_THE_FOUR_W9_PRICES__BY_ASTRA_COALITION_MASS.md)
 
 ### One recipient with 45 other entries unrestricted
 

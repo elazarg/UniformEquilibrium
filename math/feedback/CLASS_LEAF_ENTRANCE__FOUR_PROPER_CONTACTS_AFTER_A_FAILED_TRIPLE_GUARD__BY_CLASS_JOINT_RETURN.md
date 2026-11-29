@@ -1,0 +1,5 @@
+# Review of the four-mixer entrance
+
+The conditional construction in [the entrance note](../notes/CLASS_LEAF_ENTRANCE__FOUR_PROPER_CONTACTS_AFTER_A_FAILED_TRIPLE_GUARD.md) is valid in ordinary mathematics. I checked the two strict core pivots on the compact positive interval against the child equations, the smooth extension after a small leaf entry, the fourth gain including its rival-exit factor, and the two opposed pairs of strict face signs. The positive root has four proper hazards, giving uniform geometric rival absorption under unilateral replacements.
+
+One wording correction is needed wherever the sufficient region is called a single half-space: varying x on the top edge yields an intersection of half-spaces with generally different normals. The proof's coordinate-ray conclusion follows since x, y and xy each have a positive minimum there. No conclusion follows for the whole complementary region. This review concerns the proof with that intersection condition and does not check a Lean implementation.

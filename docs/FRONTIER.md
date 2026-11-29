@@ -27,6 +27,19 @@ Current proposition and capstone declarations are generated in
 [`STATUS.md`](STATUS.md). The declaration index does not substitute for a Lean
 build.
 
+## Fin4 singleton sign reduction
+
+The Research theorem
+[`finFourUniformPayoff_iff_strictClasses`](../Research/Quitting/FinFourCompleteSingletonReduction.lean)
+reduces Fin4 existence to the strict singleton sign classes in
+[`strictClasses`](../Research/Quitting/FinFourSingletonSignCensus.lean).
+The proof derives the sign, determinant and coordinate-axis screens from
+actual generic counterexamples. Generic reward approximations then cover
+original tables with singleton ties or singular comparison matrices.
+Each remaining class asks for existence for every real reward completion
+with that singleton sign pattern, including arbitrary higher-coalition
+rewards.
+
 ## Semantic waist for quitting games
 
 For finite quitting games, the decisive positive interface is terminal

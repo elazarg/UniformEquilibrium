@@ -1,0 +1,7 @@
+# Review of the W19 timing rectangles
+
+I checked the [crossing argument](../notes/ASTRA_CROSSING__A_THIRD_CLOCK_OR_A_RECIPROCAL_W19_TRIANGLE_RESPONSE.md) as ordinary mathematics. The finite minimax tester has marginal at least $m/b_i>0$ at each label. Each conditional reply is therefore defined, is supported on near-optimal tests, and can itself be chosen as the pure-label mover's conditional law. This gives all four weighted inequalities for one list of independent reply laws. The initial hazard correction uses the common upper bounds on debts with nonnegative survival coefficients and preserves the needed direction of the minimax inequality.
+
+For strict interlacing in the order $a_i<a_j<b_i<b_j$, postponing both clocks gives an $i$-first rectangular difference of one. Reversing either before/after orientation flips it. Nesting gives zero, and on the clean overlap the earliest unchanged clock is strictly later than the smaller right endpoint, ensuring absorption by the pair in all four corners. The contact definition includes equality at that endpoint. The two opposite-direction singleton contributions cancel on all three spokes with the stated positive weights. The error estimate and lower bounds on the selected triangle pair follow using the sum of unordered marginal products at most one half.
+
+The conclusion concerns the original-cap cross gains and limiting timing frequencies along one approximating sequence. It leaves both contacts with a third clock and reciprocal triangle crossings possible. No Lean check was performed.

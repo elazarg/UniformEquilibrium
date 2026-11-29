@@ -1,0 +1,18 @@
+# Guard drift on altered rows and the grand-coalition reward
+
+Ordinary mathematics, without independent review or a Lean check. Consider the two proper stationary deletion children of the [switching obstruction](ASTRA_CLASS_RESTART__SWITCHING_TWO_INVADED_CHILDREN.md) in the strict class with canonical masks $(2,5,8,5)$. Write $A,B$ for the rows, $i$ for the player absent from $B$, and $h$ for the distinct player absent from $A$.
+
+For any hazard row $q$ let $P_i$ be the unconditional passive receipt on rival exit, $H_i$ the probability that all rivals wait, and $Q_i$ the offer to Quit. Write $F_i=P_i-(1-H_i)Q_i$. At any reached date of an exact terminal equilibrium with $q_i<1$ and $H_i>0$, the conditional payoff $V_t$ satisfies
+$$V_t=P_i+H_i V_{t+1},\qquad V_t\ge Q_i.$$
+Consequently
+$$V_{t+1}-V_t
+=\big((1-H_i)(V_t-Q_i)-F_i\big)/H_i\ge-F_i/H_i.$$
+This inequality includes mixed dates, where the inequality is equality. Between two occurrences of stationary child $A$ the two endpoint values for the intervening excursion agree: mixing at $A$ gives $V_t=Q_i(A)$ and its stationary contact gives $V_{t+1}=Q_i(A)$. Thus on every such nonempty excursion with the displayed hazard restrictions the sum of $F_i/H_i$ is nonnegative. In particular at least one altered row must have $F_i\ge0$. The weighted sum also holds around any proper periodic equilibrium, with no stationary anchor required. It rules out cycles assembled from arbitrarily many different proper child roots on these two supports whenever their omitted owners are strictly invaded: for player $i$, child roots of the $A$ support have $F_i=0$ and every child root of the $B$ support has $F_i<0$. A cycle entirely on one support uses its omitted owner instead.
+
+An independent payoff coordinate obstructs obtaining this crossing by following stationary three-rival responses to an exogenous hazard of $i$. Raise only player $i$'s participating reward at the grand coalition by $T>0$. Every other player's payoff function is unchanged. The entire stationary response correspondence of the three rivals, indexed by the imposed hazard of $i$, stays fixed. At $A$, rival $h$ is absent, so $i$'s original contact stays fixed as well. At $B$, $i$'s invasion becomes stricter. The other omitted owner's invasion at $A$ stays fixed. Explicitly, at every row,
+$$F_i^{\rm new}(q)=F_i(q)-T(1-H_i(q))\prod_{j\ne i}q_j.$$
+On any fixed compact subset of the correspondence with all three rival hazards positive, the coefficient has a positive minimum. Choosing $T$ larger than the maximum of $F_i/((1-H_i)\prod_{j\ne i}q_j)$ there makes the guard strictly negative throughout. This holds even on portions containing a sure hazard. Also, $A$ itself is outside this stationary response correspondence: respondent $h$ has hazard zero there and strictly prefers joining. Continuity excludes a neighborhood of $A$ from the correspondence.
+
+Thus a sign argument along a compact interior portion selected solely from the other three players' responses and the unchanged $i$ contact at $A$ cannot guarantee a crossing for all completions. Branches selected using player $i$'s other rewards, paths reaching a rival-zero face, and nonstationary responses require separate analysis. Neither this obstruction nor the drift budget supplies an equilibrium for the class.
+
+The terminal selection consumer is `quittingGame_isUniformEquilibriumPayoff_of_terminalNash_tendsto` ([TerminalUniformPayoffSelection.lean](../../UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean)). The strict-class reduction is `finFourUniformPayoff_iff_strictClasses` ([FinFourCompleteSingletonReduction.lean](../../Research/Quitting/FinFourCompleteSingletonReduction.lean)).

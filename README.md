@@ -10,6 +10,21 @@ positive accuracy, some behavioral profile both approaches that target and
 caps every unilateral behavioral deviation over every sufficiently long finite
 horizon. The profile may depend on the accuracy; the target may not.
 
+## The constant-payoff theorem
+
+In every finite two-player zero-sum stochastic game, Lean proves that both players
+have Markov strategies with the following property. Give the stages nonincreasing
+weights summing to one, and let `v` be the limiting discounted value at the initial
+state. When both players follow the strategies, the expected payoff accumulated
+over the first fraction `t` of the total weight approaches `t · v` as the largest
+stage weight tends to zero. The approximation holds uniformly over all initial
+states and all fractions `0 ≤ t ≤ 1`.
+
+Each player's strategy also secures its side of the full-game value to the same
+accuracy against every behavioral opponent. At each stage the strategy uses only
+the current state and the fraction of the remaining weight assigned to that stage.
+[Lean theorem and proof: `exists_markov_constant_payoff`](UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean)
+
 ## Status at a glance
 
 <!-- BEGIN GENERATED STATUS -->
@@ -24,6 +39,7 @@ This table is generated from [`docs/ProjectStatus.json`](docs/ProjectStatus.json
 | Three-player finite quitting games (`Fin 3`) | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff_threePlayer`](UniformEquilibrium/Quitting/Classification/ThreePlayer/Existence.lean) | All reward tables on the concrete player type `Fin 3`; reindexing is recorded separately. |
 | Terminal approximate Nash existence and uniform-payoff existence | Equivalence theorem | [`quittingGame_exists_uniformEquilibriumPayoff_iff_terminalNash_all_errors`](UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean) | Finite quitting games; terminal approximate profiles are required at every positive error. |
 | Quitting-game nonexistence and a fixed terminal exploitability gap | Equivalence theorem | [`not_exists_uniformEquilibriumPayoff_iff_exists_terminalExploitabilityGap`](UniformEquilibrium/Quitting/Terminal/ExploitabilityGap.lean) | A counterexample must quantify over every behavioral profile. |
+| Fin4 reduction to 21 strict singleton sign classes | Equivalence theorem | [`finFourUniformPayoff_iff_strictClasses`](Research/Quitting/FinFourCompleteSingletonReduction.lean) | Existence of a uniform-equilibrium payoff for every real Fin4 reward table is equivalent to existence for every real table in the 21 strict singleton sign classes. Higher-coalition rewards are arbitrary. A dense generic perturbation covers all original tables, including singleton ties and singular singleton comparison matrices. |
 | Exact Fin4 scale resolution and counterexample semidecision | Executable resolution and r.e. equivalence | [`exists_finFourCounterexampleStep_iff_exists_real_infimum_pos`](Research/Quitting/FinFourCounterexampleSemidecision.lean) | A total computable stage search emits only independently checked positive-gap certificates, and emits one iff some real Fin4 reward has positive unrestricted terminal-exploitability infimum. For each normalized rational table, the exact scale resolver terminates at every positive rational scale; zero infimum yields actual profiles at every error and one fixed uniform-equilibrium payoff, while positive infimum forces a finite lower event. This is a global existential semidecision, not a decision procedure for a supplied real table; nontermination has no conclusion. |
 | Finite-deadline timing Nash terminal debt | Unconditional quantitative producer | [`exists_threeDateTimingNash_terminalDebt_le_exactMaximum`](UniformEquilibrium/Diagnostics/Quitting/FiniteDeadlineTimingNashDebt.lean) | Every bounded finite quitting table has a literal three-date timing Nash profile whose full behavioral terminal debt is at most (20 - 8 sqrt 6) times the reward bound; the normalized Fin4 hierarchy consequence reaches level 59 in Research. |
 | Fin4 hard-deadline exact timing-Nash architecture | Unconditional exact boundary theorem | [`tendsto_finiteDeadlineTimingNashWorstExploitability_succ_quarter`](UniformEquilibrium/Diagnostics/Quitting/FinFourHardDeadlineTimingNashWorstCase.lean) | The normalized Fin4 worst-table, worst-exact-equilibrium hard-deadline exploitability tends to 1/4. One checked table has a unique exact Nash law at every deadline and debt above 1/4, while non-Nash finite-clock profiles on that table have debt tending to zero; this is an architecture no-go, not a positive all-profile gap. |

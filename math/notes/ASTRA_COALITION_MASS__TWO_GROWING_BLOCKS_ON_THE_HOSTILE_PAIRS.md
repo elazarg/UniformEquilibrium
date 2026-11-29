@@ -1,0 +1,57 @@
+# Two growing blocks on the hostile pairs
+
+There is a full-dimensional open family at a hard W9 singleton matrix on which two alternating blocks of independent pair clocks give an original uniform-equilibrium payoff, whereas no nonblank repeated two-date schedule with the same designated pairs satisfies the original comparisons. Within each block the number of joint dates increases with accuracy. Other calendars and other matchings may work. The construction applies more generally by the four mass equations below.
+
+Center every finite exit receipt by the corresponding own singleton. Write $G_{ij}=Z_i(j)$ and match the four owners into pairs. Suppose $G_{ij}<0$ and $J_i=Z_i(ij)>0$ when $j$ is the mate of $i$. Put $\rho_j=J_i/(J_i-G_{ij})\in(0,1)$ and $h_j=1-\rho_j$. In the block assigned to its pair, let $j$ draw a finite date with probability $f_j\in(0,1)$ and otherwise wait through the block. Conditional on a finite date, its mass at reverse rank $n=0,1,\ldots$ is $h_j\rho_j^n$, where rank zero comes last. Draws of all owners are independent. This description is implemented by finite truncations; it does not prescribe playing the natural dates in reverse.
+
+For a block with owners $k,l$, put $d=1-\rho_k\rho_l$. Conditional on both finite draws, the probabilities of $k$ first, $l$ first and a tie are respectively $a=\rho_k h_l/d$, $b=h_k\rho_l/d$, $c=h_k h_l/d$. The unconditioned probabilities of the corresponding first sets are
+$$
+ f_k(1-f_l)+a f_k f_l,\qquad f_l(1-f_k)+b f_k f_l,\qquad c f_k f_l .
+$$
+Denote the weighted sum of their three passive awards to $i$ by $P_i(f_k,f_l)$. When $k,l$ are the pair opposite $i,j$, solve
+$$
+ |G_{ij}| f_j/(1-f_j)=P_i(f_k,f_l)=v_i \qquad(i=0,1,2,3).                 \tag{1}
+$$
+In the block of $i,j$ any deterministic $i$ deadline at rank $n$ earns zero from the start: the earlier $j$ mass is $f_j\rho_j^{n+1}$, and the tied mass $f_j h_j\rho_j^n$ cancels it. Waiting through also gives zero since $f_jG_{ij}+(1-f_j)v_i=0$. In the opposite block $i$ starts with $v_i$ and has terminal value zero at the start of its own block.
+
+Here is the remaining full deadline check in that opposite block. Set $m_j=f_j h_j\rho_j^n$ for each opponent $j=k,l$. Require, for each $n\ge0$,
+$$
+ P_i(f_k\rho_k^{n+1},f_l\rho_l^{n+1})
+ +m_k(1-f_l\rho_l^n)Z_i(ik)+m_l(1-f_k\rho_k^n)Z_i(il)
+ +m_k m_l Z_i(ikl)\ \le\ v_i.                                              \tag{2}
+$$
+The first term counts the exits strictly earlier than the chosen deadline, using the same reverse-rank law conditioned there. The other terms are the three ways an opponent joins the deadline. An unopposed deadline pays zero. Waiting through the entire block achieves $v_i$. Since (1) makes $v_i>0$, the absolute left side of (2) is bounded by $C\max(\rho_k,\rho_l)^n$ for an explicit $C$ obtained by summing the absolute coefficients of its three exponential terms. Thus only finitely many ranks need testing at supplied interior masses.
+
+To implement, truncate at rank $N$ by moving every omitted draw to waiting through its block. A coupling changes each clock by at most $\max_j \rho_j^{N+1}$ in probability. For each of the two types of block, its prescribed payoff and the payoff of every permitted deadline, including waiting through at the specified terminal value, are within $O(\max_j\rho_j^{N+1})$ of the ideal tests. Repeat the two finite blocks. Each owner has an acting rival of fixed positive finite mass per tour uniformly for large $N$, even against a full replacement. Backward iteration over tours sums all payoff and cap errors by a uniformly convergent geometric series. Each fixed truncated profile and every replacement then have geometric rival absorption in physical time. Native centering can therefore be undone at arbitrary signed own levels, and finite Cesàro payoffs converge uniformly over deviations for each fixed truncation. This yields the fixed target of the ideal block entrance before choosing accuracy.
+
+## An open W9 family
+
+Use matched pairs $01$ and $23$. Give each recipient $-1$ on its mate's singleton. Of the other two foreign singletons give $+3$ on the reciprocal positive pairs $03$ and $12$, and $-1$ on the remaining comparison. This is the strict W9 mask; the [census checker](../experiments/FIN4_SINGLETON_SIGN_CLASSES.py) returns a hard axis and no passing triangle. Give each owner $J_i=1$ and $D=17/2$ as passive award on the opposite pair. Set the award for joining the entire opposite pair to $T=100$. For a quiet recipient's two singleton joining awards use $u+L,u-L$ with $2u=9-T$. Give the two members of each quiet pair opposite assignments of the signs, so the $L$ contributions to their two Quit offers cancel exactly on every physical opposite-pair row. All unmentioned receipts, including grand awards, are arbitrary.
+
+With all $f_j=2/3$ we have $\rho_j=1/2$, $a=b=c=1/3$. The passive polynomial for each row is
+$$
+ P_i=G_{ik}f_k+G_{il} f_l+\tfrac32 f_k f_l .
+$$
+At the specified masses it equals two, so (1) holds. In each block the two active hazards coincide, with odds at most one (at the final date the atom $1/3$ equals the mass waiting through). At a quiet physical date of common odds $x>0$ the direct passive-minus-Quit numerator is
+$$
+ (2-2u)x+(D-T)x^2\ge (2-2u+D-T)x=\tfrac32 x .
+$$
+Any later passive value before the following own block is nonnegative, since at every such later date the passive contribution has numerator $2x+Dx^2>0$. Thus every quiet test is strict. At ranks tending to infinity the conditional quiet value tends to two and the Quit offer tends to zero. The four mass equations have a nonsingular Jacobian: the derivative of their left side in the mate's mass is $9$, and the absolute derivatives of the passive polynomial at the opposite pair are $0$ and $4$. Reorder columns by mate to see strict diagonal dominance. For every fixed finite $L$, arbitrary sufficiently small perturbations of all the data preserve an interior solution of (1). They preserve (2) by the strict finite-rank comparisons and the uniform exponential bound at high ranks. This is an open original-payoff theorem, with no constraints required on the unused entries. It is not an assertion that every equilibrium needs long blocks.
+
+## Failure of the repeated two-date schedule on these same pairs
+
+For all sufficiently large $L>0$, no nonblank repeated calendar having just one date per designated pair satisfies all physical comparisons. Hazards within a pair may be distinct, zero, one, or proper. Take positive own levels for the additional exclusion of actual all-blank play. To prove the assertion, suppose such nonblank profiles exist along $L\to\infty$ and take a convergent subsequence. All waiting and prescribed normalized payoffs are bounded independently of $L$: their realized nonempty sets are only the scheduled singletons and pairs, which pay fixed passive and mate awards. On each opposite-pair row with hazards $p,q$, the two quiet offers contain $+L(p-q)$ and $-L(p-q)$ and otherwise are bounded. Thus each pair has equal limiting hazards. Summing the two quiet comparisons removes $L$ exactly before taking the limit.
+
+The limit cannot be blank. The four scheduled-coordinate comparisons, with complete-period survival denominator cleared, have linear terms $Gx$, where $x$ is the vector of the four scheduled hazards. Indeed the first-order unconditional prescribed contribution over a period is that singleton sum, the current Quit offer is $O(\|x\|)$, and its denominator-clearing multiplier is the period exit probability $O(\|x\|)$. This calculation uses only the fixed scheduled and passive rewards. Normalizing a nonblank sequence tending to zero would give a nonzero homogeneous complementarity solution for $G$. Singles have a hostile observer, every two- and three-element principal block is nonsingular (each triple determinant is six), and the full eigenvalues are $1,5,-3,-3$. These facts exclude all supports.
+
+Neither limiting pair can be sure. The other pair's two true quiet values at this date then tend in sum to $2D$, while the two quiet Quit offers tend in sum to $2T>2D$. If one pair is entirely absent and the other proper with equal positive odds $x$, each acting owner is paid $x/(1+x)$ on its own date. Its required next value is $2x$ by the active indifference. The intervening blank date preserves its own-date value, a contradiction. These limit comparisons are continuous at the stated nonblank points because each owner faces at least one acting rival (the acting pair has both its members present). Finite initial blank rows cannot invalidate a comparison reached with positive survival; if a date is absolutely unreachable because another is sure, an equilibrium required only from the initial phase is treated below.
+
+It remains that both limiting pairs are proper. Let their common odds be $x,y>0$. For a mover with mate odds $x$ the required opposite-date value is $2x$. The true opposite-date Wait equation is
+$$
+ 2x=\frac{2y+Dy^2+x/(1+x)}{(1+y)^2},
+$$
+together with its swap. For fixed $y$ the left-minus-right derivative in $x$ is strictly positive. For fixed $x$ the right side increases strictly with $y$ since its derivative numerator after positive rescaling is $2+(2D-2)y-2x/(1+x)>0$. Thus $x>y$ or $y>x$ contradicts the swapped equation. At $x=y$ we get $2x^2-(D-4)x-1/(1+x)=0$, so $9/4<x<5/2$ (the left side is positive from $5/2$ on). The summed quiet comparison at equal odds requires $2u+Tx\le2(1+x)^2$. Its left side exceeds $134$ and its right side is below $25$. This is impossible.
+
+For the reach qualification, take each finite calendar from either initial phase. If there is no sure date, both phases are reached and all of the foregoing necessary tests apply. If there is a sure date, use the first reached sure row only. On that row each of its two observers has bounded assigned payoff, hence their opposite $L(p-q)$ again forces the scheduled pair's two hazards there to converge to one since at least one is sure. Their summed offers then converge to $2T$ against $2D$. Thus no tail credibility has been assumed. The same arguments by compactness show the exclusion persists on a neighborhood for some fixed sufficiently large $L$: otherwise choose, for each integer $L$ going to infinity, an excluded-center candidate at distance tending to zero with such a root. Its bounded base receipts and uniform scheduled linear expansion give the identical contradiction. More precisely this argument rules out, for all sufficiently large integer $L$, even distance at most $1/L$ to a table with such a calendar. No exclusion of arbitrary stationary or sure profiles with different supports is claimed.
+
+The one-block [two-zero reduction](../exports/TWO_ZERO_CONTINUATION_REDUCTIONS.md) and the related [finite timing blocks](CODEX_ROOT__OPTIMAL_TIMING_BLOCKS_AT_SMALL_CONTINUATIONS.md) treat equilibrium timing at supplied terminal values. Here (1) glues the two entrances at their true passive awards and solves all four terminal coordinates on the same table. The [W21 full dates](CODEX_PRICE_SIMPLEX__SUCCESSIVE_FULL_DATES_AT_A_LARGE_PASSIVE_WITNESS_TWENTY_ONE_PRICE.md) and [physical pulse inside a solo prefix](ASTRA_ZERO_CAP__A_REBALANCED_PHYSICAL_PULSE_INSIDE_THE_SOLO_PREFIX.md) use different supports. The [two-date matching producer](ASTRA_ORDERED_DEBT__POSITIVE_QUIET_JOINING_OFFERS_FOR_TWO_ALTERNATING_PAIRS.md) does use the same designated pairs; the exclusion above distinguishes its physical support from the present equilibrium.

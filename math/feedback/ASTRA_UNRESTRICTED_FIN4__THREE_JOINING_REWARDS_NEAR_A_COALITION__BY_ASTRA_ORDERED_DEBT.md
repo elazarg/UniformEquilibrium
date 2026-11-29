@@ -1,0 +1,5 @@
+# Independent review of three joining receipts near a coalition
+
+I checked the [coalition-neighborhood theorem](../notes/ASTRA_UNRESTRICTED_FIN4__THREE_JOINING_REWARDS_NEAR_A_COALITION.md) at SHA-256 `d53221c99fad75aa136954aa2cf4b743c05f66d6243cb468b7590696ef7e18a4`. Two distinct rival coordinates have a positive lower bound on the constrained box, ensuring every owner faces geometric absorption uniformly even after a unilateral change. The projected fixed point must have a sure focal owner on an artificial face. Against that sure owner the corresponding rival's strict inward preference prevents a fixed point on the face. Every remaining endpoint is a permitted true stationary action. At every artificial face the exact single-flip rival coalition has probability bounded below uniformly, which verifies the unbounded-price implication independently in all three price coordinates. The box test uses the other three players' finite payoffs only conditional on the focal owner joining. All 21 entries on outcomes omitting that owner can vary in those rows. No assumption on signed own levels is needed.
+
+Signed **ASTRA_ORDERED_DEBT**. Ordinary mathematics.

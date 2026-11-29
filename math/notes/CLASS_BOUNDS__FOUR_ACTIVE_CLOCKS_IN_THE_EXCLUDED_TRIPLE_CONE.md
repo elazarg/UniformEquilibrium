@@ -1,0 +1,108 @@
+# Four active small clocks where every triple fails
+
+For every hard W2 singleton matrix in the notation of the [two-leaf construction](ASTRA_DRIFT__RECURRENT_TRIPLE_PAYOFFS_AND_THE_LARGE_PREMIUM_BOUNDARY.md), an open cone of positive passive pair slopes excludes all four proper triple leading solutions but admits a regular proper four-clock equilibrium for all sufficiently large scales. This is ordinary mathematics pending independent review. The other rewards can vary with the same growth bounds as in the [three-clock construction](CLASS_DEGREE__THREE_SMALL_CLOCKS_IN_THE_ROUTED_OPPOSITION_GAME.md).
+
+Take scaled positive odds x. The four leading contacts are
+
+$$
+H_i(x)=(Gx)_i+\sum_{j<k,\ j,k\ne i} C_i(jk)x_jx_k=0.
+$$
+
+Physical odds are x/K. Each passive pair reward is K times its slope plus a bounded remainder. Passive triples and participating triples and grand rewards are O(K), participating pairs bounded. Multiplying the exact stationary Wait-minus-Quit residual by K gives convergence in first derivatives on bounded positive boxes to H. The reason is that both the probability of a rival quitting and the current Quit offer are of order 1/K, and a passive triple has probability of order 1/K cubed. A regular positive root persists for every sufficiently large K. Geometric rival survival gives the original fixed payoff and bounds every behavioral replacement, as in the [terminal selection interface](../../UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean).
+
+Choose x with both core odds one and both leaf odds equally large. All four coordinates of Gx are negative. Allocate the positive budget minus (Gx)_i in each row amongst its three terms C_i(jk)x_jx_k. Initially allocate the entire budget of recipient 0 to triple 012, that of 1 to 013, that of 2 to 023 and that of 3 to 123. The four contacts now hold.
+
+On a triple T the reciprocal equations are M u = -c, where the off-diagonal entry M_ij is G_ik for the third member k, and the diagonal is zero. Here c has just the budget recipient h's coordinate positive. For 012 there is a different recipient with both foreign comparisons negative (recipient 1), and for 023 likewise (recipient 3). Its equation forces the two other reciprocal coordinates zero in any nonnegative solution. The remaining homogeneous row forces the last coordinate to vanish, contradicting the nonzero right side. The same argument excludes a nonnegative kernel vector of unit norm, so passing to normalized vectors rules out loss of this exclusion under small perturbation, even for a singular matrix.
+
+On 013 and 123 the determinant is positive. It equals the original principal determinant by the two three-cycle products, hence equals the full positive determinant times the omitted leaf's positive diagonal inverse entry. The h-th diagonal entry of minus the inverse is the product of the two other entries of column h of the original G restricted to T, divided by the determinant. This product is negative for column 1 on 013 and for column 3 on 123. Hence both reciprocal systems also robustly exclude a nonnegative solution.
+
+Distribute tiny positive amounts of each budget to its two initially empty terms. All slopes become positive without losing the exclusions. Regular calibrations are dense among these fixed-x budgets. Indeed, write the three budget increments in a row as b_jk with zero sum. In log-odds coordinates the induced gradient increments are minus the three respective opposite b terms and zero at the owner. Their sum is zero, and every such transverse row occurs. The radial log-odds derivative in row i is minus (Gx)_i, strictly positive. Keep one distinguished row and give every other row a transverse direction equal to the distinguished basis coordinate minus a different nondistinguished coordinate other than its owner, using a derangement. These three directions are independent. The coefficient of degree three in the determinant when scaling the increments together is nonzero by the radial derivative of the distinguished row. Arbitrarily small perturbations thus make the root regular. The implicit function theorem gives an open neighborhood of slopes with both conclusions; rescaling every slope by the same positive factor rescales the root inversely.
+
+For witness 2, one rational example has x=(1,1,8,2). In row order, each row listing its three rival pairs lexicographically, take slopes
+
+$$
+(1/14,4/7,1/56),\quad(11/12,11/12,11/96),\quad
+(1/6,1/3,1/12),\quad(7/8,7/16,21/64).
+$$
+
+Direct substitution gives Jacobian determinant -77645/8064 in ordinary odds coordinates. The reciprocal solutions have negative coordinates -85/84 on 012, -1/7 on 013, -41/336 on 023 and -37/192 on 123.
+
+Whether every positive slope has a physical solution, possibly at a different scale or with time-dependent clocks, remains open. No Lean or Lake command was run.
+
+## Positive pair slopes with bounded joining increments
+
+Now require the participating reward against each nonempty rival set to equal the passive reward against that set plus a bounded increment. Write d_ij for the fixed increment against singleton j. Pair slopes remain strictly positive and otherwise arbitrary. The two constructions below allow arbitrary bounded increments on larger rival sets and arbitrary fixed singleton increments except where explicitly tested.
+
+If G_ab and d_ab have the same strict sign, and likewise G_ba and d_ba, give these two movers fixed odds G_ba/d_ba for a and G_ab/d_ab for b. Against one rival of hazard p, the stationary passive contribution minus rival-exit probability times the Quit offer is exactly p[G_ab-p(G_ab+d_ab)] for a. Both movers are thus indifferent. Each outsider's corresponding residual has leading term K times its rival blank probability times its positive passive pair slope times the product of the two hazards. Hence both outsiders strictly wait for sufficiently large K.
+
+A second test uses one macroscopic owner a, proper satellites b,c of odds z_b/K and z_c/K, and quiet e. Write y for a's positive odds and p=y/(1+y). For satellite i and for the quiet row, divide its physical residual by p(1-p). Uniformly on compact positive boxes it converges with its first derivatives to
+$$
+G_{ia}-y d_{ia}+\sum_{k\in\{b,c\}\setminus\{i\}} C_i(ak)z_k.
+$$
+Indeed the leading passive return is p times the singleton comparison plus p times the pair slope contributions. The leading Quit offer has precisely the same pair terms and the extra singleton joining increment. For a, multiplying its residual by K gives the earlier quadratic H_a restricted to the satellites. These formulas use the bounded difference between participating and passive higher rewards.
+
+Suppose G_ba is positive, G_ca negative, both d_ba and d_ca positive, G_ab negative, G_ea positive and d_ea negative. Set y_0=G_ba/d_ba. For y greater than y_0 take
+$$
+ z_b=(y d_{ca}-G_{ca})/C_c(ab),\qquad
+ z_c=(y d_{ba}-G_{ba})/C_b(ac).
+$$
+Both satellites increase strictly, and the quiet row stays strictly positive. At y_0 the dominant contact equals G_ab z_b<0, and at infinity its quadratic leading coefficient is positive. The quadratic has a simple interior root, so the three-contact Jacobian is nonsingular by eliminating the two invertible satellite equations. Perturbation gives exact physical equilibria at all sufficiently large K. All prescribed owners face geometric rival absorption in both constructions.
+
+For the [routed differences](ASTRA_PUNISHMENT__A_UNIQUE_COLLISION_THEN_A_BLANK_ONLY_CONTINUATION.md), list a cycle in order from owner 0 with each arrow pointing to the designated rival, and write h for the sole copier. The singleton increment d_ij is positive precisely when the truth values of “j is i's designated rival” and “i=h” agree. Enumerating the six unordered pairs with this rule, the two-mover sign test succeeds except on the following choices.
+
+| Designated cycle | Copier choices missed by two movers | Choices repaired by the one-macroscopic test |
+| --- | --- | --- |
+| 0213 | 0, 3 | 3, using (a,b,c,e)=(3,0,2,1) |
+| 0312 | 1, 2 | 1, using (a,b,c,e)=(1,2,0,3) |
+| 0321 | 1, 3 | none by this test |
+| 0123, 0132, 0231 | none | |
+
+Thus twenty of twenty-four routings work for every hard W2 magnitude and every strictly positive pair-slope direction. The four remaining routings may have equilibria by other supports. This finite count concerns specified joining incentives at large scale.
+
+For a boundedly perturbed leading complementarity equation, escape to infinity cannot have two diverging clock coordinates. Indeed order x_a≥x_b first. Outside both, a positive C_i(ab)x_ax_b eventually dominates the O(x_a) negative linear part, forcing both outsiders quiet. Then H_a=G_ab x_b diverges, contradicting the bounded active equation. At a single diverging clock the bounded satellites of any escaping sequence admit a subsequential limit. Division by the dominant odds yields the affine satellite complementarity system with y=0 used above; the unscaled dominant equation must also hold with its prescribed perturbation. This explains why one macroscopic clock is relevant at finite K, without proving an absorbing selection across every change of support.
+
+The existing checked stationary interface is `stationaryUniformPayoffWitnesses_of_terminalTargetAcceptance` in [StationaryUniformPayoffWitnessSelection.lean](../../UniformEquilibrium/Quitting/Stationary/StationaryUniformPayoffWitnessSelection.lean). The proofs above supply stationary incentives in ordinary mathematics and do not claim an implemented adapter.
+
+## Two nearly sure owners close every routed choice
+
+In fact all twenty-four routed choices have an equilibrium for all sufficiently large K, for **every** fixed singleton matrix. List the cycle a→b→c→e→a beginning at the copier a. Take failure probabilities A/√K and B/√K for a and b, quit probability Z/√K for c, and zero for e. The four increments d_a(b), d_b(a), d_c(ab), d_e(ab) have signs +,+,+,−. The designated rival is present for the copier and absent for the first two opposite-response owners b and c. It is present for the last owner e.
+
+For any row write N for the expected passive contribution, H for rival survival and J for the expectation of the joining increment, with zero increment on empty rival exit. In centered rewards the exact stationary residual is HN−(1−H)J. At a, H is asymptotic to B/√K and the only order-√K term in N is √K C_a(bc) Z. The b row exchanges a,b. At c and e, H is asymptotic to AB/K and N/K tends to the corresponding passive pair slope against ab. The J terms converge to the pair or singleton increments above. All these expansions converge also in first derivatives on compact boxes with A,B,Z positive, by finite products of the displayed probabilities. Bounded remainders and O(K) passive triples are allowed. Thus the active limiting equations are
+$$
+ BZ C_a(bc)=d_a(b),\qquad AZ C_b(ac)=d_b(a),\qquad AB C_c(ab)=d_c(ab).
+$$
+Their unique positive solution is regular since in log coordinates the coefficient rows (0,1,1),(1,0,1),(1,1,0) have determinant two. The quiet residual tends to AB C_e(ab)−d_e(ab)>0. For every sufficiently large K the exact three active equations have a positive nearby solution and the quiet owner still strictly prefers waiting. Every unilateral replacement faces geometric rival absorption. This proves existence directly in the original game, including completions where the specified artificial one-stage iteration remains blank after its first collision.
+
+This last construction does not use the routing away from the four indicated increments. Arbitrary fixed singleton rewards and arbitrary other bounded joining increments are allowed. More generally the quiet guard is just
+$$
+ C_e(ab) d_c(ab) / C_c(ab)>d_e(ab).
+$$
+The three active increments must be strictly positive. In particular, if two owners each strictly prefer joining the other's singleton and at least one outsider prefers joining that pair, choosing the outsider of maximal positive ratio d_i(ab)/C_i(ab) works whenever that maximum is strict. The equality case requires a separate boundary argument for unrestricted increments. Strict routed choices always have the required strict inequality.
+
+## Any mutually positive joining pair
+
+The ratio tie also admits a physical equilibrium. Consequently *any* mutually positive singleton joining pair a,b suffices throughout this positive-slope exterior, with all other bounded joining increments arbitrary and fixed. If both outsider increments against ab are nonpositive, the pure coalition ab is an equilibrium since each owner faces another sure quit. A strict positive maximum has already been handled. In the remaining case both outsiders c,e have the same strictly positive ratio of joining increment to passive slope against ab.
+
+Use quit probabilities (1−t)Z/√K and tZ/√K for c,e, respectively, with 0≤t≤1. Impose the exact two macroscopic contacts and the equation that the (1−t,t)-weighted average of the two outsider residuals, each divided by its own C_i(ab), vanishes. At the limit the first two pair slopes are replaced by their strictly positive convex averages over c,e. The third equation sets AB to the common positive ratio. Each t has a unique positive regular solution in A,B,Z, smoothly depending on t. Compactness gives a uniform neighborhood and a continuous branch of exact positive solutions for all sufficiently large K. More explicitly the limiting Jacobians have uniformly bounded inverses; on fixed small balls about their moving centers the Newton maps using those inverses are uniform contractions under C¹ perturbation. Uniqueness there ensures the local choices agree.
+
+At t=0 the c row vanishes, and at t=1 the e row vanishes. If either endpoint's quiet row is nonnegative, its physical profile works. Otherwise the normalized e residual minus the normalized c residual changes from negative to positive between the endpoints. At a zero both exact residuals vanish by their weighted equation, giving a physical equilibrium with both satellites proper. The two-satellite endpoint argument was also independently identified by the routed-construction reviewer. The remaining sign regime for this producer has no mutually positive joining pair.
+
+## Strict joining graph with no directed triangle
+
+Draw i→j when d_ij>0 and assume the singleton joining increments are nonzero. If a has no incoming arrow, the pure singleton a admits the signed refusal-tail construction below (a can quit surely). Suppose every vertex has an incoming arrow. With no mutual pair and no directed triangle there must be a directed four-cycle. Either orientation of a diagonal would complete a directed triangle, so all four diagonal increments are negative. The W2 mutually adverse singleton pairs are 01,02,23. If any diagonal is on this list, the exact two-mover construction works. The only remaining diagonal matching is 03,12. Orient the four-cycle as 0132 or 0231, beginning with 0 as above. In the first case set (a,b,c,e)=(3,1,2,0), in the second (1,3,0,2).
+
+In both cases G_ea>0>d_ea. The other core b has G_ba>0 and d_ba>0. The remaining leaf c has G_ca<0 and d_ca<0. Set L=G_ba/d_ba and U=G_ca/d_ca. If L<U the two satellite odds z_b,z_c are given by the same affine equations as above and both are positive on (L,U). At L only satellite b remains and G_ab>0. At U only c remains and G_ac<0. The quadratic H_a must have a simple interior zero. The quiet guard is strict throughout. This produces an exact three-owner stationary profile for all sufficiently large K.
+
+If U≤L, choose y in [U,L]. Now G_ia−y d_ia≥0 for every outsider i. With just a using constant odds y and all others waiting, an outsider's value from always waiting equals its raw payoff at singleton a. The one-step comparison reduces to exactly the displayed inequality. Every outsider therefore obeys. Owner a might refuse forever when its own singleton is negative. To protect against this choose j with G_aj<0, possible on W2. At date n cut off the solo geometric head; on survival, let a keep waiting, j choose a uniform private stopping date among the next m dates and all other players wait. Against a's every pure deadline reaching this tail, exiting before j earns its singleton, exiting after j earns strictly less, and the chance to tie is at most 1/m. Thus its gain compared with the singleton target is at most the positive part of its participating pair excess over its singleton divided by m. Never pays the hostile singleton. For every other deviator the chance the head survives n dates is (1+y) to power minus n independently of its own clock. Boundedness of rewards bounds the change in its deviation cap and in the prescribed payoff by twice a reward bound times this probability. If a is sure on the head date the same tail covers an otherwise off-path refusal, and every outsider sees zero tail probability. Every prescribed outcome is absorbed. For a's horizon approximation, j's finite deadline is fixed even against refusal. For each other deviator the possible failure to absorb is confined to the rare head-survival branch, whose signed payoff discrepancy is bounded by the same tail estimate. Sending n,m to infinity gives the fixed raw payoff vector of the singleton a in the original game. This construction on the solo branch has no restrictions on higher rewards.
+
+Hence the remaining strict-increment graph for the positive-pair-slope exterior on W2 must contain a directed triangle, with no mutually positive pair and no readily accepting sole quitter, and must have failed the two-mover sign test. The construction does not handle every such triangle.
+
+## Constraints on two periodic alternatives in the remaining strict graphs
+
+For the rotating single-macroscopic construction, suppose a fixed period has exactly one proper macroscopic mover at each date, with hazards bounded uniformly away from both endpoints, and all other hazards O(1/K). Assume the pair slopes are positive, triple passive rewards O(K) and joining increments bounded as above. A macro owner's own current Quit value tends to zero since it sees only small rivals. Its child tends to zero by its exact Wait contact, for the passive contribution also tends to zero and rival survival tends to one. If successive macroscopic owners are distinct p then a, owner a on p's date must have nonpositive limiting Quit-minus-Wait because it has Wait in support. The exact difference is J−H times the child, where J is the expected joining increment. Hence d_a(p)≤0. On a's date the previous owner p has limiting current value zero, at least its immediate Quit offer. This offer is bounded below in the limit by the hazard of a times G_pa+d_pa: the other order-one terms all come from strictly positive pair slopes, and all remaining terms tend to zero. Therefore G_pa+d_pa≤0.
+
+In the residual strict graphs having no moderate two-mover contact, choose positive increments larger than all singleton magnitudes, and negative increments sufficiently close to zero to preserve the sign of every nonzero G_pa+d_pa. An edge in either direction excludes both macroscopic transitions on its pair by the two tests. On a pair with both increments negative, a transition requires negative G_pa. The corresponding pair cannot have both singleton entries negative, as it would already supply the moderate two-mover solution. The only available transitions are along the disjoint asymmetric W2 singleton pairs 03 and 12, in at most one direction each. Consequently a periodic word of this scaling cannot switch macro owners at all. This rules out a rotating-owner method in this subclass, including words with repeated owners. It allows a single macro owner throughout.
+
+There is a separate obstruction to using several macroscopic owners together while keeping *all* hazards away from one. Restrict further to nonnegative passive triple rewards and all the positive pair slopes, so passive exit rewards are uniformly bounded below. In a bounded-period equilibrium suppose some row has two macroscopic movers a,b. Every other owner i can guarantee a payoff growing at least linearly in K by always waiting, starting at any phase. Indeed, over the next full period it reaches that row with uniformly positive probability, and exactly a,b quit there with uniformly positive conditional probability, since every hazard is bounded away from one. Its passive reward there grows linearly and its other outcomes are uniformly bounded below (including the infinite default). If i ever moved with positive probability, its exact Quit contact at that date would give its successor value J/H bounded above since J is bounded and rival survival H is bounded below. Thus both outsiders are identically quiet throughout the period for all sufficiently large K. This reasoning also excludes a third macroscopic mover in the same row.
+
+For each of a,b, waiting is in support at every phase. The other mover eventually exits with geometric cycle survival. Consequently the unique periodic always-wait value equals the passive singleton G_ab or G_ba on every date. At the joint row, the two Quit offers must equal these values, precisely the moderate stationary two-mover criterion. Therefore the strict residual lacking that criterion has no such bounded-period equilibrium with macroscopic collision while all hazards stay away from one. This argument allows arbitrary satellite scales. It leaves the single-macro regime, hazards tending to one, unbounded periods and general behavioral strategies open. These restrictions on attempted producers are not counterexamples to equilibrium existence.

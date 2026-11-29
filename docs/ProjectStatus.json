@@ -65,6 +65,15 @@
       "scope": "A counterexample must quantify over every behavioral profile."
     },
     {
+      "id": "fin-four-strict-singleton-sign-reduction",
+      "subject": "Fin4 reduction to 21 strict singleton sign classes",
+      "kind": "Equivalence theorem",
+      "declaration": "finFourUniformPayoff_iff_strictClasses",
+      "source": "Research/Quitting/FinFourCompleteSingletonReduction.lean",
+      "umbrella": "Research.lean",
+      "scope": "Existence of a uniform-equilibrium payoff for every real Fin4 reward table is equivalent to existence for every real table in the 21 strict singleton sign classes. Higher-coalition rewards are arbitrary. A dense generic perturbation covers all original tables, including singleton ties and singular singleton comparison matrices."
+    },
+    {
       "id": "fin-four-exact-scale-counterexample-semidecision",
       "subject": "Exact Fin4 scale resolution and counterexample semidecision",
       "kind": "Executable resolution and r.e. equivalence",

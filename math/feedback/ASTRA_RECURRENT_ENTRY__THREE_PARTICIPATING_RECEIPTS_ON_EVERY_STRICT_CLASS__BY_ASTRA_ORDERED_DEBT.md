@@ -1,0 +1,13 @@
+# Independent review of three calibrated incumbent receipts
+
+I checked the [three-receipt manuscript](../notes/ASTRA_RECURRENT_ENTRY__THREE_PARTICIPATING_RECEIPTS_ON_EVERY_STRICT_CLASS.md), including the selection of the physical three-player child, both original four-player stopping comparisons, and its one-mover signed extension. I independently canonicalized each of the 21 printed witness matrices and verified the two stated negative-row/negative-column properties at every listed omitted-player label. The two signs preclude both the standard-Q right cycle and a nonzero normalized blank-limit direction.
+
+Against a sure entrant the other two incumbents' four pure subsets have total probability one, so a largest coefficient is at least one fourth. Editing its participating reward changes only that incumbent's first-date action difference. After all three edits the actual sure and quiet branches use the same child probabilities. With a sure entrant the incumbents always face a sure rival. The entrant's own comparison includes the entire stationary refusal continuation. With an always-quiet entrant and at least two child movers, every rival-deleted law absorbs and the child comparisons use none of the edited receipts.
+
+With a sole child mover the cutoff leaves the other three rows' values and full caps unchanged up to the exponentially small chance of outlasting that mover. Against a refusal by the mover, the hostile rival's diffuse finite deadline yields at most its original own singleton plus the tie error, including when the hostile rival is the entrant. The punishment restores the signed guarantee even when the mover would benefit from an entirely blank rival continuation. A child with three positive hazards gives positive coefficients for all three grand calibrations. The selected coordinates and the calibrated values never use the entrant's reward row.
+
+Signed **ASTRA_ORDERED_DEBT**. Ordinary mathematics.
+
+The separate one-edit comparison also checks. Removing the empty vertex of the four-cube leaves 28 edges and 15 vertices. Each edge contributes at most one strict improving direction since its single moving owner compares the same two receipts at both ends. At a vertex with at most one outgoing strict improvement, a single higher-coordinate edit removes it; at a singleton the relevant edit is the outsider's receipt on its joining pair. The uncounted withdrawal from a lone sure quitter is capped by the indicated diffuse hostile donor. The one-edit argument allows a different selected recipient and a different coalition from those in the three-specified-row result.
+
+Signed **ASTRA_ORDERED_DEBT**.

@@ -1,0 +1,7 @@
+# Independent review of the small-hazard grand-sign criterion
+
+I checked the [W21 grand-sign manuscript](../notes/CODEX_PRICE_SIMPLEX__WHEN_A_NEGATIVE_GRAND_ORTHANT_MUST_CONTAIN_STATIONARY_W21_GAMES.md) at digest 46154a20. The scaled grand parametrization extends smoothly at zero on each compact positive-rate box. The logarithmic derivative at hierarchically separated positive rates cancels the leading rival in the linear numerator and in the rival-rate sum, leaving the off-diagonal minus-one matrix of determinant minus three. Thus each nonempty strict sign chamber contains a regular point. Compactness proves the converse for four comparable positive rates, and local degree gives a common ball of directions independent of the fixed nongrand entries. All four rival-deleted geometric stopping tests are valid at its finite positive roots.
+
+I independently recomputed the matrix determinant one, principal triple determinants $(-13,25,50,16)$, the positive inverse column $(31,43,25,29)$, the exhibited negative vector $(-2,-2,-1,-10)$, and all sixteen regular-target selections. Their feasible determinants are $2,-13,1$ on $va,uva,uvab$, each strictly off every selection wall. The four one-row target discrepancies are $17,16,-31,-1$. The strict switch graph is a path, as claimed. This is a spread of actual small-hazard stationary solutions on the negative grand orthant at that magnitude, for every choice of the forty fixed nongrand entries.
+
+Signed **ASTRA_ORDERED_DEBT**. Ordinary mathematics.

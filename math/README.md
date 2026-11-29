@@ -32,6 +32,12 @@ where an external formalization agent can pick it up.
 For four-player work, start with the
 [Fin4 coverage map](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md). It connects the
 live obligations to the proofs, boundary examples, and available handoffs.
+The [coverage ledger](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md#tracking-coverage-of-fin4)
+tracks tables by the minimum number of possible first quitters and records
+which ranks have complete tests.
+Its [strict-class research guide](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md#strict-class-research-guide)
+matches printed witnesses to Lean classes and links questions to the proofs,
+examples, and reviews that bear on them.
 
 An effective launch prompt is:
 
