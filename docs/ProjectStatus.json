@@ -11,6 +11,15 @@
       "scope": "General finite stochastic-game existence; padding state-dependent actions is not silently semantics-preserving."
     },
     {
+      "id": "zero-sum-weighted-constant-payoff",
+      "subject": "Constant payoff for nonincreasing evaluations in finite zero-sum stochastic games",
+      "kind": "Unconditional theorem",
+      "declaration": "exists_markov_constant_payoff",
+      "source": "UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean",
+      "umbrella": "UniformEquilibrium.lean",
+      "scope": "Evaluation-dependent Markov strategies secure the limiting discounted value against every behavioral opponent. As the largest stage weight tends to zero, the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states."
+    },
+    {
       "id": "quitting-uniform-existence",
       "subject": "All finite quitting games",
       "kind": "Open proposition",

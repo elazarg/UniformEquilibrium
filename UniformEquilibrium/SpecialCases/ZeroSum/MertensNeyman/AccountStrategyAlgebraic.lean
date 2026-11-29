@@ -7,6 +7,7 @@ Authors: GameTheory contributors
 import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.AccountStrategyPuiseux
 import UniformEquilibrium.ProofView.Concepts.Stochastic.ZeroSum.DiscountedShapleyAlgebraic
 import UniformEquilibrium.ProofView.Concepts.Stochastic.Transform.Payoff.AffinePayoff
+import UniformEquilibrium.VanishingDiscount.Analytic.Accounting.AnalyticBellmanExistence
 import MathUE.AlgebraicSelection
 import MathUE.WeierstrassCurve
 
@@ -14,7 +15,8 @@ import MathUE.WeierstrassCurve
 # Algebraic Shapley and selection capstones for the account controller
 
 This module assembles the algebraic discounted-value and Puiseux selection
-interfaces into the final uniform-equilibrium conclusions.
+interfaces into the final uniform-equilibrium conclusions. It also derives the
+physical stationary-kernel drift bounds for the canonical discounted value.
 -/
 
 noncomputable section
@@ -1038,5 +1040,358 @@ theorem exists_uniformEquilibriumPayoff_of_puiseuxDiscountedValueSelection
     S.isUniformEquilibriumPayoff s₀ hpayLower hpayUpper hzs⟩
 
 end MertensNeymanAccount
+
+open Set
+
+/-- The row coordinate of any analytic Bellman germ is the canonical discounted value
+after inverting the germ's exact power of the branch parameter. -/
+theorem AnalyticBellmanGerm.discountedShapleyRateValue_eq
+    {G : StochasticGame (Fin 2)} [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    [∀ i, DecidableEq (G.Act i)] [∀ i, Nonempty (G.Act i)]
+    (germ : G.AnalyticBellmanGerm) (hzs : G.IsZeroSum)
+    {l : ℝ} (hl : l ∈ Ioo 0 (min 1 (germ.radius ^ germ.ramification))) (s : G.State) :
+    G.discountedShapleyRateValue l s =
+      germ.assignment (l ^ (germ.ramification : ℝ)⁻¹) (.val s 0) := by
+  let t := l ^ (germ.ramification : ℝ)⁻¹
+  have ht : 0 < t := Real.rpow_pos_of_pos hl.1 _
+  have htn : t ^ germ.ramification = l :=
+    Real.rpow_inv_natCast_pow hl.1.le germ.ramification_pos.ne'
+  have htr : t < germ.radius := by
+    by_contra! h
+    have hpow := pow_le_pow_left₀ germ.radius_pos.le h germ.ramification
+    rw [htn] at hpow
+    exact (not_le_of_gt (hl.2.trans_le (min_le_right _ _))) hpow
+  have hβ := discountFactorOfRate_lt_one hl.1
+  have hl1 : l ≤ 1 := hl.2.le.trans (min_le_left _ _)
+  have hB := germ.isDiscountedStationaryBellmanEq (show t ∈ Ioo 0 germ.radius from ⟨ht, htr⟩)
+  have hcoe : (discountFactorOfRate l : ℝ) = 1 - t ^ germ.ramification := by
+    rw [coe_discountFactorOfRate hl1, htn]
+  rw [← hcoe] at hB
+  rw [G.discountedShapleyRateValue_eq hl.1]
+  exact (congrFun (hB.rowValue_eq_discountedShapleyValue hβ hzs) s).symm
+
+/-- All state coordinates of the finite zero-sum discounted value are analytic in one
+common positive fractional power of the current-stage discount rate. -/
+theorem exists_analytic_reparam_discountedShapleyRateValue
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    [∀ i, Nonempty (G.Act i)] (hzs : G.IsZeroSum) :
+    ∃ q ρ : ℝ, 0 < q ∧ 0 < ρ ∧ ∃ f : G.State → ℝ → ℝ,
+      (∀ s, AnalyticAt ℝ (f s) 0) ∧
+      ∀ l ∈ Ioo (0 : ℝ) ρ, ∀ s, G.discountedShapleyRateValue l s = f s (l ^ q) := by
+  classical
+  obtain ⟨germ⟩ := analyticBellmanGermExistence.forGame G
+  have hq : 0 < (germ.ramification : ℝ)⁻¹ :=
+    inv_pos.mpr (by exact_mod_cast germ.ramification_pos)
+  exact ⟨_, _, hq, lt_min zero_lt_one (pow_pos germ.radius_pos _),
+    fun s t => germ.assignment t (.val s 0), fun s => germ.analytic_coordinate (.val s 0),
+    fun _ hl s => germ.discountedShapleyRateValue_eq hzs hl s⟩
+
+/-- One power and one positive radius bound the actual Shapley value derivative at all
+states simultaneously. The payoffs may have arbitrary signs. -/
+theorem exists_deriv_bound_discountedShapleyRateValue
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    [∀ i, Nonempty (G.Act i)] (hzs : G.IsZeroSum) :
+    ∃ q ρ : ℝ, 0 < q ∧ 0 < ρ ∧ ∀ l ∈ Ioo (0 : ℝ) ρ, ∀ s,
+      DifferentiableAt ℝ (fun r => G.discountedShapleyRateValue r s) l ∧
+      |deriv (fun r => G.discountedShapleyRateValue r s) l| ≤ l ^ (q - 1) / ρ := by
+  classical
+  cases isEmpty_or_nonempty G.State with
+  | inl h => exact ⟨1, 1, zero_lt_one, zero_lt_one, fun _ _ s => isEmptyElim s⟩
+  | inr h =>
+    obtain ⟨q, η, hq, hη, f, hf, hr⟩ :=
+      G.exists_analytic_reparam_discountedShapleyRateValue hzs
+    have hb s := _root_.Math.puiseuxDerivativeEnvelope_of_analytic_rpow_reparam
+      hq hη (fun l hl => hr l hl s) (hf s)
+    choose ρ hρ hbound using hb
+    obtain ⟨s₀, _, hs₀⟩ := Finset.exists_min_image Finset.univ ρ Finset.univ_nonempty
+    refine ⟨q, ρ s₀, hq, hρ s₀, fun l hl s => ?_⟩
+    have hle := hs₀ s (Finset.mem_univ s)
+    obtain ⟨hd, hderiv⟩ := hbound s l hl.1 (hl.2.trans_le hle)
+    refine ⟨hd.differentiableAt, hd.deriv.symm ▸ hderiv.trans ?_⟩
+    exact div_le_div_of_nonneg_left (Real.rpow_nonneg hl.1.le _) (hρ s₀) hle
+
+
+open _root_.Math.Probability Math.PMFProduct Math.ProbabilityMassFunction Filter Topology
+
+/-- The row coordinate of a zero-sum Bellman solution satisfies both mixed local saddle
+inequalities. -/
+theorem IsDiscountedStationaryBellmanEq.localMatrix_saddle
+    {G : StochasticGame (Fin 2)} [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    {β : ℝ} {x : G.StationaryMixedProfile} {V : G.State → Payoff (Fin 2)}
+    (hB : G.IsDiscountedStationaryBellmanEq β x V) (hzs : G.IsZeroSum)
+    (hV : ∀ s, V s 1 = -V s 0) (s : G.State) :
+    let A := fun i j => G.discountedAuxPayoff β V s (G.pairJointAct i j) 0
+    (∀ z, MinimaxLoomis.E A z (stdSimplexEquiv (x s 1)) ≤ V s 0) ∧
+      (∀ z, V s 0 ≤ MinimaxLoomis.E A (stdSimplexEquiv (x s 0)) z) := by
+  classical
+  let A := fun i j => G.discountedAuxPayoff β V s (G.pairJointAct i j) 0
+  have hEU (r : Convexity.StdSimplex ℝ (G.Act 0)) (c : Convexity.StdSimplex ℝ (G.Act 1)) :
+      G.discountedAuxEU β V s
+        (G.pairMixedActionProfile (stdSimplexEquiv.symm r) (stdSimplexEquiv.symm c)) 0 =
+        MinimaxLoomis.E A r c :=
+    G.expect_pairSimplex_eq_wsum r c (fun a => G.discountedAuxPayoff β V s a 0)
+  constructor
+  · intro z
+    let d := (stdSimplexEquiv (α := G.Act 0)).symm z
+    have h := hB.1 s 0 d
+    rw [hB.2 s 0] at h
+    have he := hEU z (stdSimplexEquiv (x s 1))
+    rw [Equiv.symm_apply_apply] at he
+    rw [← he]
+    have hm : Function.update (x s) 0 d = G.pairMixedActionProfile d (x s 1) := by
+      funext who
+      fin_cases who <;> simp [pairMixedActionProfile]
+    rwa [hm] at h
+  · intro z
+    let d := (stdSimplexEquiv (α := G.Act 1)).symm z
+    have h := hB.row_discountedAuxEU_ge hzs hV s d
+    have he := hEU (stdSimplexEquiv (x s 0)) z
+    rw [Equiv.symm_apply_apply] at he
+    rw [← he]
+    have hm : Function.update (x s) 1 d = G.pairMixedActionProfile (x s 0) d := by
+      funext who
+      fin_cases who <;> simp [pairMixedActionProfile]
+    rwa [hm] at h
+
+/-- An analytic Bellman germ yields continuous stationary saddles for the canonical value on a
+positive interval of discount rates. -/
+theorem exists_continuous_discountedShapleyRateSaddles
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    [∀ i, Nonempty (G.Act i)] (hzs : G.IsZeroSum) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ x : ℝ → G.StationaryMixedProfile,
+      ∀ l ∈ Ioo (0 : ℝ) ρ,
+        (∀ s who a, ContinuousAt (fun t => (stdSimplexEquiv (x t s who)).weights a) l) ∧
+        ∀ s, let A := fun i j => l * G.rowStagePayoff s i j +
+                (1 - l) * expect (G.pairTransition s i j) (G.discountedShapleyRateValue l)
+             (∀ z, MinimaxLoomis.E A z (stdSimplexEquiv (x l s 1)) ≤
+                 G.discountedShapleyRateValue l s) ∧
+             (∀ z, G.discountedShapleyRateValue l s ≤
+                 MinimaxLoomis.E A (stdSimplexEquiv (x l s 0)) z) := by
+  classical
+  obtain ⟨germ⟩ := analyticBellmanGermExistence.forGame G
+  let n := germ.ramification
+  have hn : 0 < n := germ.ramification_pos
+  let p : ℝ → ℝ := fun l => l ^ (n : ℝ)⁻¹
+  have hpcont (l : ℝ) : ContinuousAt p l :=
+    Real.continuousAt_rpow_const l _ (Or.inr (inv_nonneg.mpr (Nat.cast_nonneg _)))
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp germ.analytic_assignment.eventually_analyticAt
+  let r := min ε germ.radius
+  let ρ := min 1 (r ^ n)
+  have hr : 0 < r := lt_min hε germ.radius_pos
+  have hρ : 0 < ρ := lt_min zero_lt_one (pow_pos hr _)
+  have hp (l : ℝ) (hl : l ∈ Ioo (0 : ℝ) ρ) :
+      p l ∈ Ioo (0 : ℝ) r := by
+    refine ⟨Real.rpow_pos_of_pos hl.1 _, ?_⟩
+    by_contra! h
+    have hpow := pow_le_pow_left₀ hr.le h n
+    have htn : (p l) ^ n = l := Real.rpow_inv_natCast_pow hl.1.le hn.ne'
+    rw [htn] at hpow
+    exact (not_le_of_gt (hl.2.trans_le (min_le_right _ _))) hpow
+  have hpr (l : ℝ) (hl : l ∈ Ioo (0 : ℝ) ρ) : p l ∈ Ioo (0 : ℝ) germ.radius :=
+    ⟨(hp l hl).1, (hp l hl).2.trans_le (min_le_right _ _)⟩
+  let x (l : ℝ) : G.StationaryMixedProfile :=
+    if hl : l ∈ Ioo (0 : ℝ) ρ then G.bellmanDecodeProfile (germ.solution _ (hpr l hl))
+    else fun _ _ => PMF.pure (Classical.arbitrary _)
+  refine ⟨ρ, hρ, x, ?_⟩
+  intro l hl
+  constructor
+  · intro s who a
+    have hag : AnalyticAt ℝ germ.assignment (p l) := by
+      apply hball
+      simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos (hp l hl).1] using
+        (hp l hl).2.trans_le (min_le_left _ _)
+    have hproj : Continuous (fun w : BellmanVar G → ℝ => w (.mix s who a)) :=
+      continuous_apply _
+    have hc : ContinuousAt (fun t => germ.assignment (p t) (.mix s who a)) l :=
+      hproj.continuousAt.comp (hag.continuousAt.comp (hpcont l))
+    have heq : (fun t => (stdSimplexEquiv (x t s who)).weights a) =ᶠ[𝓝 l]
+        (fun t => germ.assignment (p t) (.mix s who a)) := by
+      filter_upwards [Ioo_mem_nhds hl.1 hl.2] with t ht
+      change ((x t s who) a).toReal = _
+      simpa only [x, dite_eq_left ht] using G.bellmanDecodeProfile_apply_toReal
+        (germ.solution _ (hpr t ht)) s who a
+    exact (continuousAt_congr heq).2 hc
+  · intro s
+    let V := G.bellmanDecodeValue (germ.assignment (p l))
+    have htn : (p l) ^ n = l := Real.rpow_inv_natCast_pow hl.1.le hn.ne'
+    have hB : G.IsDiscountedStationaryBellmanEq (1 - l) (x l) V := by
+      have hb := germ.isDiscountedStationaryBellmanEq (hpr l hl)
+      change G.IsDiscountedStationaryBellmanEq (1 - (p l) ^ n)
+        (G.bellmanDecodeProfile (germ.solution _ (hpr l hl))) V at hb
+      rw [htn] at hb
+      simpa only [x, dite_eq_left hl] using hb
+    have hl1 : l ≤ 1 := hl.2.le.trans (min_le_left _ _)
+    have hβ := discountFactorOfRate_lt_one hl.1
+    have hB' : G.IsDiscountedStationaryBellmanEq (discountFactorOfRate l : ℝ) (x l) V := by
+      simpa only [coe_discountFactorOfRate hl1] using hB
+    have hv : (fun z => V z 0) = G.discountedShapleyRateValue l := by
+      rw [G.discountedShapleyRateValue_eq hl.1]
+      exact hB'.rowValue_eq_discountedShapleyValue hβ hzs
+    have hVzs := hB.value_zeroSum (by linarith : 0 ≤ 1 - l) (by linarith [hl.1] : 1 - l < 1) hzs
+    have h := hB.localMatrix_saddle hzs hVzs s
+    have hmatrix :
+        (fun i j => G.discountedAuxPayoff (1 - l) V s (G.pairJointAct i j) 0) =
+          (fun i j => l * G.rowStagePayoff s i j +
+            (1 - l) * expect (G.pairTransition s i j) (G.discountedShapleyRateValue l)) := by
+      funext i j
+      change (1 - (1 - l)) * _ + (1 - l) * expect _ (fun z => V z 0) = _
+      rw [show 1 - (1 - l) = l by ring, hv]
+      rfl
+    dsimp only at h ⊢
+    rw [hmatrix, congrFun hv s] at h
+    exact h
+
+/-- Derivative of the local discounted matrix entry for the original transition kernel. -/
+theorem hasDerivAt_discounted_local_entry
+    (G : StochasticGame (Fin 2)) [Fintype G.State]
+    {V : ℝ → G.State → ℝ} {D : G.State → ℝ} {l : ℝ}
+    (hV : ∀ z, HasDerivAt (fun t => V t z) (D z) l)
+    (s : G.State) (i : G.Act 0) (j : G.Act 1) :
+    HasDerivAt
+      (fun t => t * G.rowStagePayoff s i j +
+        (1 - t) * _root_.Math.Probability.expect (G.pairTransition s i j) (V t))
+      (G.rowStagePayoff s i j - _root_.Math.Probability.expect (G.pairTransition s i j) (V l)
+        + (1 - l) * _root_.Math.Probability.expect (G.pairTransition s i j) D) l := by
+  have he := _root_.Math.Probability.hasDerivAt_expect_finite (G.pairTransition s i j) hV
+  have h := (hasDerivAt_mul_const (x := l) (G.rowStagePayoff s i j)).add
+    (((hasDerivAt_id' l).const_sub 1).mul he)
+  convert h using 1; ring
+
+/-- A single family of discounted saddles satisfies the differentiated local Bellman identity
+at every state for all sufficiently small positive discount rates. -/
+theorem exists_selected_discounted_local_drift
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    [∀ i, Nonempty (G.Act i)] (hzs : G.IsZeroSum) :
+    let V := G.discountedShapleyRateValue
+    let D := fun l s => deriv (fun t => V t s) l
+    let K := fun (x : G.StationaryMixedProfile) (w : G.State → ℝ) s =>
+      MinimaxLoomis.E (fun i j => expect (G.pairTransition s i j) w)
+        (stdSimplexEquiv (x s 0)) (stdSimplexEquiv (x s 1))
+    ∃ x : ℝ → G.StationaryMixedProfile, ∀ᶠ l in 𝓝[>] (0 : ℝ), ∀ s,
+      (V l s - K (x l) (V l) s = l * (D l s - (1 - l) * K (x l) (D l) s)) ∧
+      let A := fun i j => l * G.rowStagePayoff s i j +
+        (1 - l) * expect (G.pairTransition s i j) (V l)
+      (∀ z, MinimaxLoomis.E A z (stdSimplexEquiv (x l s 1)) ≤ V l s) ∧
+        (∀ z, V l s ≤ MinimaxLoomis.E A (stdSimplexEquiv (x l s 0)) z) := by
+  classical
+  let V := G.discountedShapleyRateValue
+  let D := fun l s => deriv (fun t => V t s) l
+  obtain ⟨ρ, hρ, x, hs⟩ := G.exists_continuous_discountedShapleyRateSaddles hzs
+  obtain ⟨_, η, _, hη, hd⟩ := G.exists_deriv_bound_discountedShapleyRateValue hzs
+  have he (r : ℝ) (hr : 0 < r) : ∀ᶠ l in 𝓝[>] (0 : ℝ), l ∈ Ioo 0 r :=
+    Ioo_mem_nhdsGT hr
+  refine ⟨x, ?_⟩
+  filter_upwards [he ρ hρ, he η hη] with l hl hle
+  have hD (s : G.State) : HasDerivAt (fun t => V t s) (D l s) l :=
+    (hd l hle s).1.hasDerivAt
+  intro s
+  let A := fun t i j =>
+    t * G.rowStagePayoff s i j + (1-t) * expect (G.pairTransition s i j) (V t)
+  let B := fun i j => G.rowStagePayoff s i j - expect (G.pairTransition s i j) (V l) +
+    (1 - l) * expect (G.pairTransition s i j) (D l)
+  let xr := fun t => stdSimplexEquiv (x t s 0)
+  let yc := fun t => stdSimplexEquiv (x t s 1)
+  have hA (i j) : HasDerivAt (fun t => A t i j) (B i j) l :=
+    G.hasDerivAt_discounted_local_entry hD s i j
+  have hs' : ∀ᶠ t in 𝓝 l,
+      (∀ z, MinimaxLoomis.E (A t) z (yc t) ≤ V t s) ∧
+        (∀ z, V t s ≤ MinimaxLoomis.E (A t) (xr t) z) := by
+    filter_upwards [Ioo_mem_nhds hl.1 hl.2] with t ht
+    exact (hs t ht).2 s
+  have hder := MinimaxLoomis.hasDerivAt_value_of_continuous_saddles
+    hA ((hs l hl).1 s 0) ((hs l hl).1 s 1) hs'
+  have hval : V l s = MinimaxLoomis.E (A l) (xr l) (yc l) :=
+    le_antisymm (hs'.self_of_nhds.2 _) (hs'.self_of_nhds.1 _)
+  refine ⟨?_, (hs l hl).2 s⟩
+  exact MinimaxLoomis.discounted_local_expected_drift l (V l s) (D l s)
+    (G.rowStagePayoff s) (fun i j => expect (G.pairTransition s i j) (V l))
+    (fun i j => expect (G.pairTransition s i j) (D l)) (xr l) (yc l)
+    hval hder.deriv
+
+/-- The next-state law of the game under the independent actions of a stationary profile. -/
+noncomputable def stationaryStateKernel
+    (G : StochasticGame (Fin 2)) (x : G.StationaryMixedProfile) (s : G.State) : PMF G.State :=
+  (pmfPi (x s)).bind (G.transition s)
+
+/-- The physical one-step expectation equals the mixed continuation matrix payoff. -/
+theorem expect_stationaryStateKernel
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    (x : G.StationaryMixedProfile) (s : G.State) (V : G.State → ℝ) :
+    expect (G.stationaryStateKernel x s) V =
+      MinimaxLoomis.E (fun i j => expect (G.pairTransition s i j) V)
+        (stdSimplexEquiv (x s 0)) (stdSimplexEquiv (x s 1)) := by
+  have hpair : G.pairMixedActionProfile (x s 0) (x s 1) = x s := by
+    funext who
+    fin_cases who <;> rfl
+  rw [stationaryStateKernel, expect_bind]
+  simpa only [Equiv.symm_apply_apply, hpair, MinimaxLoomis.E, pairTransition] using
+    G.expect_pairSimplex_eq_wsum (stdSimplexEquiv (x s 0)) (stdSimplexEquiv (x s 1))
+      (fun a => expect (G.transition s a) V)
+
+/-- Iterating the statewise derivative identity gives a drift estimate with the sup norm of the
+derivative vector. -/
+theorem abs_stationary_expected_derivative_drift_le
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    (x : G.StationaryMixedProfile) (V D : G.State → ℝ) {l : ℝ} (hl : 0 ≤ l)
+    (hstep : ∀ s, V s - MinimaxLoomis.E (fun i j => expect (G.pairTransition s i j) V)
+      (stdSimplexEquiv (x s 0)) (stdSimplexEquiv (x s 1)) =
+      l * (D s - (1 - l) * MinimaxLoomis.E (fun i j => expect (G.pairTransition s i j) D)
+        (stdSimplexEquiv (x s 0)) (stdSimplexEquiv (x s 1))))
+    (s : G.State) (n : ℕ) :
+    |V s - expect (Math.PMFIter.iter (G.stationaryStateKernel x) n s) V| ≤
+      (2 + (n : ℝ) * l) * l * ‖D‖ := by
+  apply Math.PMFIter.abs_expect_iter_derivative_drift_le _ _ _ hl _ s n
+  intro z
+  simpa only [expect_stationaryStateKernel] using hstep z
+
+/-- For every finite zero-sum game, one family of local discounted saddles has polynomially
+small expected value drift over every bounded multiple of the inverse discount rate. The
+displayed estimates hold for every step count. Catoni, Oliu-Barton and Ziliotto derive the
+equivalent occupation formula in Section 3, p. 8 (arXiv:1811.04518). -/
+theorem exists_selected_stationary_expected_value_power
+    (G : StochasticGame (Fin 2)) [Fintype G.State] [∀ i, Fintype (G.Act i)]
+    [∀ i, Nonempty (G.Act i)] (hzs : G.IsZeroSum) :
+    ∃ (x : ℝ → G.StationaryMixedProfile) (q C : ℝ), 0 < q ∧ 0 < C ∧
+      ∀ᶠ l in 𝓝[>] (0 : ℝ), ∀ s,
+        let V := G.discountedShapleyRateValue
+        let A := fun i j => l * G.rowStagePayoff s i j +
+          (1 - l) * expect (G.pairTransition s i j) (V l)
+        ((∀ z, MinimaxLoomis.E A z (stdSimplexEquiv (x l s 1)) ≤ V l s) ∧
+          (∀ z, V l s ≤ MinimaxLoomis.E A (stdSimplexEquiv (x l s 0)) z)) ∧
+        ∀ n,
+          let drift := |V l s -
+            expect (Math.PMFIter.iter (G.stationaryStateKernel (x l)) n s) (V l)|
+          drift ≤ (2 + (n : ℝ) * l) * l * ‖fun z => deriv (fun t => V t z) l‖ ∧
+          drift ≤ (2 + (n : ℝ) * l) * (C * l ^ q) := by
+  classical
+  let V := G.discountedShapleyRateValue
+  let D := fun l s => deriv (fun t => V t s) l
+  obtain ⟨x, hx⟩ := G.exists_selected_discounted_local_drift hzs
+  obtain ⟨q, ρ, hq, hρ, hbound⟩ := G.exists_deriv_bound_discountedShapleyRateValue hzs
+  let C := ρ⁻¹
+  have hC : 0 < C := inv_pos.mpr hρ
+  refine ⟨x, q, C, hq, hC, ?_⟩
+  filter_upwards [hx, Ioo_mem_nhdsGT hρ] with l hstep hl
+  have hDn : ‖D l‖ ≤ C * l ^ (q - 1) :=
+    (pi_norm_le_iff_of_nonneg (mul_nonneg hC.le (Real.rpow_nonneg hl.1.le _))).mpr
+      fun s => by
+        simpa only [D, V, C, Real.norm_eq_abs, div_eq_mul_inv, mul_comm] using
+          (hbound l hl s).2
+  have hp : l * l ^ (q - 1) = l ^ q := by
+    calc
+      l * l ^ (q - 1) = l ^ (1 : ℝ) * l ^ (q - 1) := by rw [Real.rpow_one]
+      _ = l ^ (1 + (q - 1)) := (Real.rpow_add hl.1 _ _).symm
+      _ = l ^ q := by rw [show (1 : ℝ) + (q - 1) = q by ring]
+  intro s
+  refine ⟨(hstep s).2, ?_⟩
+  intro n
+  have hr := G.abs_stationary_expected_derivative_drift_le (x l) (V l) (D l)
+    hl.1.le (fun z => (hstep z).1) s n
+  refine ⟨hr, hr.trans ?_⟩
+  calc
+    _ ≤ (2 + (n : ℝ) * l) * l * (C * l ^ (q - 1)) :=
+      mul_le_mul_of_nonneg_left hDn (by have hlpos := hl.1; positivity)
+    _ = (2 + (n : ℝ) * l) * (C * l ^ q) := by rw [← hp]; ring
+
 end StochasticGame
 end GameTheory

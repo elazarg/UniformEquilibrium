@@ -169,6 +169,7 @@ import MathUE.CyclicChildJointPhasePivot
 import MathUE.CyclicChildNegativePremiumRates
 import MathUE.CyclicContraction
 import MathUE.CyclicExposure
+import MathUE.DecreasingEvaluation
 import MathUE.DirectedTransport.FiniteInequality.Nonnegative
 import MathUE.DirectedTransport.FiniteInequality.Perturbation
 import MathUE.DirectedTransport.SimpleCycleBalance
@@ -3650,6 +3651,7 @@ import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.AccountStrategyBell
 import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.AccountStrategyMemory
 import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.AccountStrategyPuiseux
 import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.Criterion
+import UniformEquilibrium.SpecialCases.ZeroSum.WeightedConstantPayoff
 import UniformEquilibrium.VanishingDiscount.Analytic.Accounting.AnalyticActionFrequencyActivation
 import UniformEquilibrium.VanishingDiscount.Analytic.Accounting.AnalyticBellmanExistence
 import UniformEquilibrium.VanishingDiscount.Analytic.Accounting.AnalyticBellmanHierarchy

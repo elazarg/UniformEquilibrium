@@ -686,6 +686,7 @@ import MathUE.RenewedChargedPathPotentialRecharge
 import MathUE.PathFamilyPotentialRecharge
 import MathUE.SchauderFixedPoint
 import MathUE.SequenceVariation
+import MathUE.DecreasingEvaluation
 import MathUE.ShapleyOperator
 import MathUE.Simplex
 import MathUE.SimplexApproximation

@@ -898,6 +898,7 @@ import UniformEquilibrium.Examples.BigMatch.Fink
 import UniformEquilibrium.Examples.BigMatch.DeficitIndexNoGo
 import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.Account
 import UniformEquilibrium.SpecialCases.ZeroSum.MertensNeyman.AccountStrategy
+import UniformEquilibrium.SpecialCases.ZeroSum.WeightedConstantPayoff
 import UniformEquilibrium.Examples.BigMatch.FinkEndpoint
 import UniformEquilibrium.VanishingDiscount.Fink.BoundaryCalendar
 import UniformEquilibrium.Quitting.Root.FirstBranch
