@@ -7,6 +7,7 @@ Authors: UniformEquilibrium contributors
 import UniformEquilibrium.Quitting.Classification.FinitePlayer.PotentialExclusion
 import UniformEquilibrium.Quitting.Classification.PlayerReindex
 import UniformEquilibrium.Quitting.Conjecture.Basic
+import UniformEquilibrium.Quitting.Projective.EndpointLimit
 import UniformEquilibrium.Quitting.Projective.FiniteFailurePotential
 import UniformEquilibrium.Quitting.RewardBound
 
@@ -18,6 +19,41 @@ namespace GameTheory
 
 open StochasticGame
 
+namespace RestrictedPath
+
+open scoped ContDiff
+
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+    (r : {S : Finset ι // S.Nonempty} → Payoff ι) (M ρ : ℝ)
+
+/-- Bounded weights at one tolerance give smooth descent on the inner box. -/
+theorem smooth (hr : ∀ S i, |r S i| ≤ M) (hρ : 0 < ρ)
+    (h : ∃ L : ℝ, ∀ x y, ∀ p : (steps r M ρ).Path x y, p.chargeSum ≤ L) :
+    ∃ H : Payoff ι → ℝ, ContDiff ℝ ∞ H ∧
+      ∀ x ∈ quittingRestrictedBox r (M + 1), ∀ q, IsεQuittingRootNash r x 0 q →
+        H (quittingRootSuccessorPayoff r x q) + quittingRootAbsorptionMass q ≤ H x := by
+  apply RestrictedPath.exists_smoothPotential_of_finiteBudget (floor := pathFloor r M ρ)
+    (fun S i => (hr S i).trans (lt_add_one M).le) hρ
+  · intro x hx i
+    exact ((def_path_state r M ρ x).mpr
+      ⟨fun j => (hx.1 j).trans (lt_add_one _).le, hx.2⟩ i).2
+  · obtain ⟨L, hL⟩ := h
+    refine ⟨L, ?_⟩
+    rintro _ ⟨x, y, p, rfl⟩
+    exact hL x y p
+
+/-- A positive solo reward forces unbounded path weights at every tolerance. -/
+theorem unbounded_paths {n : ℕ} [NeZero n]
+    (reward : {S : Finset (Fin n) // S.Nonempty} → Payoff (Fin n))
+    (hr : ∀ S i, |reward S i| ≤ M) (hpos : ∃ j, 0 < QuittingNormal.solo reward j)
+    (hρ : 0 < ρ) (L : ℝ) :
+    ∃ x y, ∃ p : (steps reward M ρ).Path x y, L < p.chargeSum := by
+  by_contra! hb
+  obtain ⟨H, hH, hd⟩ := smooth reward M ρ hr hρ ⟨L, hb⟩
+  exact QuittingFinite.no_exactRootPotential reward hr hpos (hH.of_le (by norm_num)) hd
+
+end RestrictedPath
+
 private theorem quittingGame_exists_uniformEquilibriumPayoff_fin {n : ℕ} [NeZero n]
     (reward : {S : Finset (Fin n) // S.Nonempty} → Payoff (Fin n)) :
     quittingUniformEquilibriumPayoffConjecture reward := by
@@ -26,11 +62,11 @@ private theorem quittingGame_exists_uniformEquilibriumPayoff_fin {n : ℕ} [NeZe
   · exact exists_uniformEquilibriumPayoff_of_zeroSolo reward hzero
   have hpos : ∃ j, 0 < QuittingNormal.solo reward j := by
     simpa only [IsQuittingZeroSolo, not_forall, not_le, QuittingNormal.solo] using hzero
-  by_contra hfail
-  have hr := abs_reward_le_quittingRewardBound reward
-  obtain ⟨H, hH, hpotential⟩ :=
-    exists_restrictedExactRootPotential_of_failure reward (quittingRewardBound reward) hr hfail
-  exact QuittingFinite.no_exactRootPotential reward hr hpos hH hpotential
+  let M := max 1 (quittingRewardBound reward)
+  have hr : ∀ t i, |reward t i| ≤ M :=
+    fun t i => (abs_reward_le_quittingRewardBound reward t i).trans (le_max_right _ _)
+  exact RestrictedPath.exists_uniformEquilibriumPayoff_of_paths (le_max_left _ _) hr
+    (fun ρ => RestrictedPath.unbounded_paths M ρ reward hr hpos)
 
 /-- Every finite quitting game has a uniform-equilibrium payoff. -/
 theorem quittingGame_exists_uniformEquilibriumPayoff

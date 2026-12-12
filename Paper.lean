@@ -9,11 +9,9 @@ import Lean.Util.CollectAxioms
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Order.ExtrClosure
 import UniformEquilibrium.Quitting.Classification.FinitePlayer.Existence
-import UniformEquilibrium.Quitting.Projective.SummablePathWord
+import UniformEquilibrium.Quitting.Projective.EndpointLimit
 import UniformEquilibrium.Quitting.Punishment.ContinueFloor
 import UniformEquilibrium.Quitting.Punishment.OwnerSoloCertification
-import UniformEquilibrium.Quitting.Punishment.SoloCycleCompletion
-import UniformEquilibrium.Quitting.Punishment.SoloFloorCompletion
 import UniformEquilibrium.Quitting.Punishment.SoloQuitterEquilibrium
 
 /-!
@@ -27,9 +25,9 @@ payoff conventions. The remaining statements follow the paper's section order.
 
 ## Reading guide
 
-* Section 2. `uniform_equilibrium`, `terminal`, `one_possible_quitter`.
+* Section 2. `uniform_equilibrium`, `terminal`.
 * Section 3. `offers`, `box_output`, `box_singleton`, `box_normal`.
-* Section 4. `paths`, `word`, `Remark8.waiting_gain`.
+* Section 4. `finite_endpoint`, `endpoints`, `endpoint_limit`, `paths`, `Remark6.waiting_gain`.
 * Section 5. `smooth`, `unbounded_paths`.
 * Section 6. `impossible`, `local_derivative`, `local_separation`, `degree`,
   `component_minimum`, `minimum_degree`, `passage`.
@@ -129,12 +127,14 @@ theorem def_abnormal (i : ι) :
   Iff.rfl
 
 /-- Lemma 2 (`lem:terminal`). Every behavioral deviation is tested in terminal payoff. -/
-theorem terminal :
-    (∃ v : ι → ℝ, (quittingGame r).IsUniformEquilibriumPayoff none v) ↔
+theorem terminal (v : Payoff ι) :
+    (quittingGame r).IsUniformEquilibriumPayoff none v ↔
       ∀ ε : ℝ, 0 < ε → ∃ σ : (quittingGame r).BehaviorProfile,
-        ∀ i (τ : (quittingGame r).BehaviorStrategy i),
-          quittingTerminalPayoff r (Function.update σ i τ) i ≤ quittingTerminalPayoff r σ i + ε :=
-  quittingGame_exists_uniformEquilibriumPayoff_iff_terminalNash_all_errors r
+        (∀ i (τ : (quittingGame r).BehaviorStrategy i),
+          quittingTerminalPayoff r (Function.update σ i τ) i ≤
+            quittingTerminalPayoff r σ i + ε) ∧
+        ‖quittingTerminalPayoff r σ - v‖ ≤ ε :=
+  RestrictedPath.terminal_iff r v
 
 /-! ### One-stage games
 
@@ -167,25 +167,6 @@ theorem nash_iff_regret_le (ε : ℝ) :
     isεQuittingRootEndpointNash_iff_purePayoff_le]
   simp only [sub_le_iff_le_add', max_le_iff]
 
-/-- Lemma 3 (`lem:solo`, `eq:solo`). One possible quitter, including the zero-rate case. -/
-theorem one_possible_quitter (p : ι) (hp : IsQuittingNormalPlayer r p)
-    (α : ℝ) (hα : α ∈ Set.Icc (0 : ℝ) 1)
-    (h : ∀ i, i ≠ p → (1 - α) * quittingSoloReward r i i +
-      α * r ⟨{p, i}, by simp⟩ i ≤ quittingSoloReward r p i) :
-    (quittingGame r).IsUniformEquilibriumPayoff none (quittingSoloReward r p) := by
-  rcases hα.1.eq_or_lt with hzero | hpos
-  · refine isUniformEquilibriumPayoff_soloReward_of_soloFloor_of_punishmentIR r p ?_ hp
-    intro i
-    by_cases hi : i = p
-    · exact hi ▸ le_rfl
-    · simpa [← hzero] using h i hi
-  · refine isUniformEquilibriumPayoff_soloReward_of_endpointNash_of_punishmentIR r p
-      (quittingHazardCoin α hpos.le hα.2) ?_ ?_ hp
-    · rwa [quittingHazardCoin_true_toReal]
-    · apply isεQuittingRootEndpointNash_soloStationaryRoot
-      rw [quittingHazardCoin_false_toReal, quittingHazardCoin_true_toReal]
-      exact h
-
 /-! ## Lower bounds on continuation payoffs (`sec:bounds`) -/
 
 theorem zero_solo (h : ∀ i, quittingSoloReward r i i ≤ 0) :
@@ -208,7 +189,7 @@ theorem box_properties (B : ℝ) (hr : ∀ S i, |r S i| ≤ B) :
   ⟨quittingPunishmentValue_mem_restrictedBox hr, isCompact_quittingRestrictedBox r B,
     convex_quittingRestrictedBox r B⟩
 
-/-- Lemma 4 (`lem:offers`, `eq:floor`). At least one offer meets the minmax value. -/
+/-- Lemma 3 (`lem:offers`, `eq:floor`). At least one offer meets the minmax value. -/
 theorem offers (i : ι) :
     quittingPunishmentValue r i ≤
       max (quittingRootQuitPayoff r (quittingPunishmentValue r) q i)
@@ -216,18 +197,18 @@ theorem offers (i : ι) :
   simpa only [sub_zero] using quittingPunishmentValue_sub_le_rootEndpointMax r
     (quittingPunishmentValue r) q i 0 le_rfl (sub_zero _).le
 
-/-- Lemma 5(i) (`lem:box`). Equilibrium outputs preserve the box. -/
+/-- Lemma 4(i) (`lem:box`). Equilibrium outputs preserve the box. -/
 theorem box_output (B : ℝ) (hr : ∀ S i, |r S i| ≤ B)
     (hx : x ∈ quittingRestrictedBox r B) (hq : IsεQuittingRootNash r x 0 q) :
     quittingRootSuccessorPayoff r x q ∈ quittingRestrictedBox r B :=
   quittingRootSuccessorPayoff_mem_restrictedBox hr hx hq
 
-/-- Lemma 5(ii) (`lem:box`). Simon's singleton bound. -/
+/-- Lemma 4(ii) (`lem:box`). Simon's singleton bound. -/
 theorem box_singleton (i j : ι) (hi : IsQuittingAbnormalPlayer r i) (hne : i ≠ j) :
     quittingPunishmentValue r i ≤ quittingSoloReward r j i :=
   quittingPunishmentValue_le_soloReward_of_abnormal r hi hne
 
-/-- Lemma 5(ii) (`lem:box`), consequence for normal quitters. -/
+/-- Lemma 4(ii) (`lem:box`), consequence for normal quitters. -/
 theorem box_normal (B : ℝ) (hr : ∀ S i, |r S i| ≤ B) (j : ι) (hj : IsQuittingNormalPlayer r j) :
     quittingSoloReward r j ∈ quittingRestrictedBox r B :=
   quittingSolo_mem_restrictedBox hr hj
@@ -248,21 +229,13 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
     (r : {S : Finset ι // S.Nonempty} → Payoff ι) (M ρ : ℝ)
 
 /-- Parameter giving exactly the coordinate floors of the outer box. -/
-def pathFloor (i : ι) : ℝ :=
-  (if IsQuittingAbnormalPlayer r i then quittingPunishmentValue r i else -(M + 1 + 1)) + ρ
+abbrev pathFloor := RestrictedPath.pathFloor r M ρ
 
 /-- Each state in the relation is a payoff vector satisfying these constraints. -/
 theorem def_path_state (x : Payoff ι) :
     (∀ i, |x i| ≤ M + 1 + 1 ∧ pathFloor r M ρ i - ρ ≤ x i) ↔
-      x ∈ quittingRestrictedBox r (M + 1 + 1) := by
-  simp only [pathFloor, add_sub_cancel_right]
-  constructor
-  · exact fun hx => ⟨fun i => (hx i).1, fun i hi => by simpa [hi] using (hx i).2⟩
-  · intro hx i
-    refine ⟨hx.1 i, ?_⟩
-    split
-    · exact hx.2 i ‹_›
-    · exact neg_le_of_abs_le (hx.1 i)
+      x ∈ quittingRestrictedBox r (M + 1 + 1) :=
+  RestrictedPath.def_path_state r M ρ x
 
 /-- Equation (4.1), `eq:step`. The edge stores a pair of boxed vectors and the product
 of Boolean distributions in simplex coordinates. It also carries the floor
@@ -277,7 +250,7 @@ theorem def_step (x y : QuittingRobustChargedState ι (M + 1 + 1))
   Iff.rfl
 
 /-- A path is either empty at any state or a step followed by a path from its target. -/
-abbrev steps := quittingFloorRobustChargedRelation r (pathFloor r M ρ) ρ (M + 1 + 1)
+abbrev steps := RestrictedPath.steps r M ρ
 
 /-- The empty path has zero weight. -/
 theorem def_weight_nil (x) :
@@ -288,46 +261,61 @@ theorem def_weight_cons (e) {y} (p : (steps r M ρ).Path ((steps r M ρ).tgt e) 
     (ChargedRelation.Path.cons e p).chargeSum =
       quittingRootAbsorptionMass (quittingRootOfSimplex e.val.val.1.2) + p.chargeSum := rfl
 
-/-- Proposition 6 (`prop:paths`). After discarding an initial segment, the library repairs
-the remaining finite sequences and applies
-`quittingGame_exists_uniformEquilibriumPayoff_of_absorptionWeightedPackets`.
-The infinite sequence in Lemma 7 is checked independently below. -/
+/-- The terminal best response ranges over all behavioral strategies, including ones
+that reach the punishment date with positive probability when prescribed play cannot. -/
+theorem def_best_response (σ : (quittingGame r).BehaviorProfile) (i : ι) :
+    quittingContinuationBestResponseValue r σ i =
+      sSup (Set.range fun τ : (quittingGame r).BehaviorStrategy i =>
+        quittingTerminalPayoff r (Function.update σ i τ) i) := rfl
+
+/-- The estimate in the proof of Proposition 5. The error is
+`2ρ(2m+1) + (2M+2)/m`. The second bound is on the supremum over all deviations. -/
+theorem finite_endpoint [Nonempty ι] (hM : 1 ≤ M) (hr : ∀ S i, |r S i| ≤ M)
+    (hρ : 0 < ρ) {m : ℕ} (hm : 2 ≤ m) {x y} (p : (steps r M ρ).Path x y)
+    (hp : 2 * (m : ℝ) ≤ p.chargeSum) :
+    let E := 2 * ρ * (2 * (m : ℝ) + 1) + (M + (M + 1 + 1)) * (1 / (m : ℝ))
+    ∃ σ : (quittingGame r).BehaviorProfile, ∀ i,
+      |quittingTerminalPayoff r σ i - y.val i| ≤ E ∧
+      quittingContinuationBestResponseValue r σ i ≤ y.val i + E :=
+  RestrictedPath.finite_endpoint hM hr hρ hm p hp
+
+/-- Proposition 5 (`prop:paths`). For any accuracy and weight threshold, there is
+a path at most that far from the target at its final output, with tolerance at most
+that accuracy and weight above the threshold. A convergent subsequence of outputs
+as in the paper supplies all these witnesses. -/
+theorem endpoints [Nonempty ι] (hM : 1 ≤ M) (hr : ∀ S i, |r S i| ≤ M)
+    (v : Payoff ι)
+    (h : ∀ ε : ℝ, 0 < ε → ∀ L : ℝ, ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ ε ∧
+      ∃ x y, ∃ p : (steps r M ρ).Path x y, L < p.chargeSum ∧ ‖y.val - v‖ ≤ ε) :
+    (quittingGame r).IsUniformEquilibriumPayoff none v :=
+  RestrictedPath.uniformEquilibriumPayoff_of_endpoints hM hr v h
+
+/-- Proposition 5 in sequential form. Apply to any convergent subsequence of outputs.
+The path is read backwards in play, so the target is the limit of the `y` coordinates. -/
+theorem endpoint_limit [Nonempty ι] (hM : 1 ≤ M) (hr : ∀ S i, |r S i| ≤ M)
+    (v : Payoff ι) (δ : ℕ → ℝ) (hδ : ∀ n, 0 < δ n)
+    (htol : Filter.Tendsto δ Filter.atTop (nhds 0))
+    {x y : ∀ n : ℕ, QuittingFloorRobustChargedState (pathFloor r M (δ n)) (δ n) (M + 1 + 1)}
+    (p : ∀ n, (steps r M (δ n)).Path (x n) (y n))
+    (hw : Filter.Tendsto (fun n => (p n).chargeSum) Filter.atTop Filter.atTop)
+    (hv : Filter.Tendsto (fun n => (y n).val) Filter.atTop (nhds v)) :
+    (quittingGame r).IsUniformEquilibriumPayoff none v :=
+  RestrictedPath.uniformEquilibriumPayoff_of_tendsto hM hr v δ hδ htol p hw hv
+
+/-- Proposition 5, existence by compactness of the box of endpoints. -/
 theorem paths [Nonempty ι] (hM : 1 ≤ M) (hr : ∀ S i, |r S i| ≤ M)
     (h : ∀ ε : ℝ, 0 < ε → ∀ L : ℝ, ∃ x y, ∃ p : (steps r M ε).Path x y,
       L < p.chargeSum) :
-    ∃ v, (quittingGame r).IsUniformEquilibriumPayoff none v := by
-  apply RestrictedPath.exists_uniformEquilibriumPayoff_of_unbounded_varyingFloorPaths
-    (B := M + 1 + 1) (pathFloor r M) (by linarith) (fun S i => by linarith [hr S i])
-  · intro ε hε i hi
-    simpa [pathFloor, hi] using hε.le
-  · intro ε hε _ hb
-    obtain ⟨L, hL⟩ := hb
-    obtain ⟨x, y, p, hp⟩ := h ε hε L
-    exact hp.not_ge (hL ⟨x, y, p, rfl⟩)
-
-/-- Lemma 7 (`lem:word`), equations `eq:divergence` and `eq:summable`.
-Date zero denotes the first date. Joining blocks changes a current payoff, so the
-continuation used to compute each player's deviation gain is preserved. -/
-theorem word [Nonempty ι]
-    (h : ∀ ε : ℝ, 0 < ε → ∀ L : ℝ, ∃ x y, ∃ p : (steps r M ε).Path x y,
-      L < p.chargeSum) :
-    ∃ (u : ℕ → Payoff ι) (q : ℕ → ι → PMF Bool),
-      (∀ t, u t ∈ quittingRestrictedBox r (M + 1 + 1)) ∧
-      Filter.Tendsto (fun n => ∑ t ∈ Finset.range n, quittingRootAbsorptionMass (q t))
-        Filter.atTop Filter.atTop ∧
-      Summable (fun t => ‖u t - quittingRootSuccessorPayoff r (u (t + 1)) (q t)‖ +
-        Finset.univ.sup' Finset.univ_nonempty
-          (quittingRootCoordinateNashDefect r (u (t + 1)) (q t))) :=
-  RestrictedPath.exists_summable_word (pathFloor r M)
-    (fun ε _ s => (def_path_state r M ε s.val).mp s.property) h
+    ∃ v, (quittingGame r).IsUniformEquilibriumPayoff none v :=
+  RestrictedPath.exists_uniformEquilibriumPayoff_of_paths hM hr h
 
 end Paths
 
-namespace Remark8
+namespace Remark6
 
 open QuittingSureSetOwnerRepair
 
-/-! ### Remark 8. Why the lower bound matters
+/-! ### Remark 6. Why the lower bound matters
 
 Players 1 and 2 have indices 0 and 1. The first player quits with probability one half
 and the second waits. The continuation is the first player's solo vector. -/
@@ -432,7 +420,7 @@ theorem immediate_exit :
       show ({1, 0} : Finset (Fin 2)) ≠ {1} by decide]
   · exact (hi rfl).elim
 
-end Remark8
+end Remark6
 
 /-! ## A smooth function from bounded path weights (`sec:smoothing`) -/
 
@@ -443,35 +431,25 @@ open scoped ContDiff
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
     (r : {S : Finset ι // S.Nonempty} → Payoff ι) (M ρ : ℝ)
 
-/-- Proposition 9 (`prop:smooth`), including the full absorption decrease of
+/-- Proposition 7 (`prop:smooth`), including the full absorption decrease of
 (5.1), `eq:potential`, for every equilibrium on the closed inner box. The kernel uses
 radius `min ρ 1 / 4`, so the bound `ρ ≤ 1` is unnecessary. -/
 theorem smooth (hr : ∀ S i, |r S i| ≤ M) (hρ : 0 < ρ)
     (h : ∃ L : ℝ, ∀ x y, ∀ p : (steps r M ρ).Path x y, p.chargeSum ≤ L) :
     ∃ H : Payoff ι → ℝ, ContDiff ℝ ∞ H ∧
       ∀ x ∈ quittingRestrictedBox r (M + 1), ∀ q, IsεQuittingRootNash r x 0 q →
-        H (quittingRootSuccessorPayoff r x q) + quittingRootAbsorptionMass q ≤ H x := by
-  apply RestrictedPath.exists_smoothPotential_of_finiteBudget (floor := pathFloor r M ρ)
-    (fun S i => (hr S i).trans (lt_add_one M).le) hρ
-  · intro x hx i
-    exact ((def_path_state r M ρ x).mpr
-      ⟨fun j => (hx.1 j).trans (lt_add_one _).le, hx.2⟩ i).2
-  · obtain ⟨L, hL⟩ := h
-    refine ⟨L, ?_⟩
-    rintro _ ⟨x, y, p, rfl⟩
-    exact hL x y p
+        H (quittingRootSuccessorPayoff r x q) + quittingRootAbsorptionMass q ≤ H x :=
+  RestrictedPath.smooth r M ρ hr hρ h
 
 /-- The abstract's unbounded path conclusion in the positive solo case.
-Number the players by `Fin n` as in the degree argument. Propositions 9 and 10
-supply exactly the hypothesis of Proposition 6. -/
+Number the players by `Fin n` as in the degree argument. Propositions 7 and 8
+supply exactly the hypothesis of Proposition 5. -/
 theorem unbounded_paths {n : ℕ} [NeZero n]
     (reward : {S : Finset (Fin n) // S.Nonempty} → Payoff (Fin n))
     (hr : ∀ S i, |reward S i| ≤ M) (hpos : ∃ j, 0 < QuittingNormal.solo reward j)
     (hρ : 0 < ρ) (L : ℝ) :
-    ∃ x y, ∃ p : (steps reward M ρ).Path x y, L < p.chargeSum := by
-  by_contra! hb
-  obtain ⟨H, hH, hd⟩ := smooth reward M ρ hr hρ ⟨L, hb⟩
-  exact QuittingFinite.no_exactRootPotential reward hr hpos (hH.of_le (by norm_num)) hd
+    ∃ x y, ∃ p : (steps reward M ρ).Path x y, L < p.chargeSum :=
+  RestrictedPath.unbounded_paths M ρ reward hr hpos hρ L
 
 end Smoothing
 
@@ -488,7 +466,7 @@ open QuittingNormal Math.Topology Math.Topology.CriticalLevel Filter Topology
 
 variable {n : ℕ} (r : Table n) {M : ℝ} {H : State n → ℝ}
 
-/-- Proposition 10 (`prop:impossible`). Multiply the potential by a smooth cutoff
+/-- Proposition 8 (`prop:impossible`). Multiply the potential by a smooth cutoff
 equal to one on the box. Closure under root outputs preserves the inequality.
 The remaining lemmas use the resulting global C¹ formulation directly. -/
 theorem impossible [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hpos : ∃ j, 0 < solo r j) :
@@ -521,7 +499,7 @@ theorem impossible [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hpos : ∃ j, 0 < s
 theorem def_soloMargin [NeZero n] (x : State n) :
     soloMargin r x = Finset.univ.inf' Finset.univ_nonempty (fun i => x i - solo r i) := rfl
 
-/-- Lemma 11 (`lem:local`), first assertion (`eq:derivative`). -/
+/-- Lemma 9 (`lem:local`), first assertion (`eq:derivative`). -/
 theorem local_derivative (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)
     (hpot : IsQuittingRestrictedExactRootPotential r (M + 1) H)
     {x : State n} (hx : x ∈ quittingRestrictedBox r (M + 1))
@@ -560,7 +538,7 @@ theorem residual_zero_iff (x q : State n) :
   · rintro ⟨hq, he⟩
     exact (hazardResidual_eq_zero_iff_isZeroNash r x q hq).mpr he
 
-/-- Lemma 11 (`lem:local`), second assertion. The bound holds on the whole signed box. -/
+/-- Lemma 9 (`lem:local`), second assertion. The bound holds on the whole signed box. -/
 theorem local_separation [NeZero n] (M ξ : ℝ) (hξ : 0 < ξ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ signedBox M, ξ ≤ soloMargin r x →
       ∀ q, hazardResidual r x q = 0 → q ≠ 0 → δ ≤ hazardCharge q :=
@@ -625,7 +603,7 @@ private theorem continuous_along_path (F : State n → State n → State n)
   have hc : Continuous (fun p : unitInterval × State n => (x p.1, p.2)) := by fun_prop
   exact hF.comp hc
 
-/-- Lemma 12 (`lem:degree`). Membership in the selection is locally constant on
+/-- Lemma 10 (`lem:degree`). Membership in the selection is locally constant on
 the zero graph. The path can revisit the same input with a different selection.
 The proof uses one coordinate of a vector parameter as time, clipped to [0,1]. -/
 theorem degree [NeZero n] (x : unitInterval → State n) (hx : Continuous x)
@@ -640,7 +618,7 @@ theorem degree [NeZero n] (x : unitInterval → State n) (hx : Continuous x)
   · intro t q h
     exact hazardResidual_zero_mem_cube r (x := x t) (q := q) h
 
-/-- Lemma 13 (`lem:min`), attainment. Lean works with path components of strict sublevels. -/
+/-- Lemma 11 (`lem:min`), attainment. Lean works with path components of strict sublevels. -/
 theorem component_minimum (K : Set (State n)) (hK : IsCompact K) (hc : Convex ℝ K)
     (hH : Continuous H) (h : ℝ) (b : State n) (hb : b ∈ sublevel K H h) :
     ∃ z ∈ pathComponentIn (sublevel K H h) b,
@@ -648,8 +626,8 @@ theorem component_minimum (K : Set (State n)) (hK : IsCompact K) (hc : Convex �
   obtain ⟨z, hz, hmin⟩ := exists_component_minimum hK hc hH hb
   exact ⟨z, hz, hmin.closure hH.continuousOn⟩
 
-/-- Lemma 13 (`lem:min`), degree at a minimum in the component. The proof
-excludes zero margin using the local minimum bound of Lemma 14. Lean's
+/-- Lemma 11 (`lem:min`), degree at a minimum in the component. The proof
+excludes zero margin using the local minimum bound of Lemma 12. Lean's
 critical-level argument transports all returns and nonzero returns separately. -/
 theorem minimum_degree [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)
     (hpot : IsQuittingRestrictedExactRootPotential r (M + 1) H)
@@ -707,7 +685,7 @@ theorem minimum_degree [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff �
       rw [hazardOutput_blank]
       exact hzmem
 
-/-- Lemma 14 (`lem:passage`). Local minima on the box include component minima by
+/-- Lemma 12 (`lem:passage`). Local minima on the box include component minima by
 `localMin_of_component`. The first path ends at the marked point. We truncate the
 second path at a zero of the margin by the intermediate value theorem. -/
 theorem passage [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)

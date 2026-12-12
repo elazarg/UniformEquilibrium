@@ -39,10 +39,13 @@ behavioral strategy. In Theorem 1, the target must be fixed before the
 accuracy, and the profile and threshold must work for all later horizons
 and all deviations.
 
-The rest of the file maps the numbered results to Lean and points out
-differences in the proofs. For example, Lean proves Proposition 6 using
-finite sequences and checks Lemma 7 separately. The paper's argument
-from Lemma 7 to Proposition 6 therefore needs independent review.
+For Proposition 5, compare `finite_endpoint` with the error estimate for
+one finite path and `endpoint_limit` with the limiting statement. The
+path runs backwards in chronological play. Its final output must be the
+first promised payoff. The proof chooses a deadline and a single player
+whose opponents switch to a punishment if play survives that long.
+Check that the bound covers deviations that make this date reachable
+even when prescribed play would have ended earlier.
 
 The general existence question for finite stochastic games remains open.
 

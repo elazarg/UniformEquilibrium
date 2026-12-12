@@ -47,14 +47,15 @@ Otherwise the proof reindexes the players by a nonempty `Fin n`.
    strictly below their minmax. [Exact one-stage equilibria](../UniformEquilibrium/Quitting/Classification/FinitePlayer/Bounds.lean)
    preserve the box. It also contains the reward vector for each normal
    player quitting alone.
-2. [Finite paths](../UniformEquilibrium/Quitting/Projective/FiniteFailurePotential.lean)
+2. [Finite paths](../UniformEquilibrium/Quitting/Projective/ChronologicalPath.lean)
    carry weight equal to the sum of the conditional absorption probabilities.
-   At sufficiently small tolerance, a normal player's large shortfall from
-   minmax [decreases at each step](../UniformEquilibrium/Quitting/Bellman/Finite/FiniteEndpointErrorPunishmentFloor.lean).
-   Discarding a bounded initial segment leaves approximate minmax bounds
-   for every player. If path weights are unbounded at every positive
-   tolerance, the remaining paths give the [finite packets](../UniformEquilibrium/Quitting/Projective/AbsorptionWeightedForwardPacketProducer.lean)
-   sufficient for a uniform-equilibrium payoff.
+   Read a path backwards, starting at its final output. After enough
+   weight, at most one player can keep play alive with substantial
+   probability by deviating. A [deadline](../UniformEquilibrium/Quitting/Projective/EndpointPath.lean)
+   permits the opponents to [punish that player](../UniformEquilibrium/Quitting/Projective/EndpointStrategy.lean)
+   at small cost. As the tolerance tends to zero and weight tends to
+   infinity, [every limit point of the outputs](../UniformEquilibrium/Quitting/Projective/EndpointLimit.lean)
+   is a uniform-equilibrium payoff. Compactness gives at least one.
 3. Thus failure of existence would bound the weights at some positive
    tolerance. Smoothing the supremum of attainable path weights from each
    point by [positive translations](../UniformEquilibrium/Quitting/Projective/FloorRobustCapacitySmoothing.lean)

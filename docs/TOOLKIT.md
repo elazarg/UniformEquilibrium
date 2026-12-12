@@ -1430,8 +1430,18 @@ additionally derives full R0 itself from nonexistence in four players.
 The unrestricted theorem
 `quittingGame_exists_uniformEquilibriumPayoff`
 (`UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean`)
-takes only a reward table. Its two main interfaces are
-`exists_restrictedExactRootPotential_of_failure`
+uses only a reward table. The endpoint estimate
+`finite_endpoint` (`UniformEquilibrium/Quitting/Projective/EndpointLimit.lean`)
+controls both payoff delivery and every unilateral deviation relative to
+the final output of the supplied path. For a path in the restricted
+outer box of tolerance `ρ > 0` and weight at least `2m`, where `m ≥ 2` is
+an integer, the error is
+`2ρ(2m + 1) + (2M + 2)/m` with reward bound `M ≥ 1`.
+The theorem `uniformEquilibriumPayoff_of_tendsto` in the same file
+retains the limit of any convergent sequence of such outputs as the
+tolerance vanishes and weight tends to infinity. When some player has a
+positive solo reward, unbounded weights follow from
+`exists_smoothPotential_of_finiteBudget`
 (`UniformEquilibrium/Quitting/Projective/FiniteFailurePotential.lean`)
 and `GameTheory.QuittingFinite.no_exactRootPotential`
 (`UniformEquilibrium/Quitting/Classification/FinitePlayer/PotentialExclusion.lean`).
