@@ -47,6 +47,15 @@
       "scope": "All reward tables on the concrete player type `Fin 3`; reindexing is recorded separately."
     },
     {
+      "id": "quitting-four-player",
+      "subject": "Four-player finite quitting games (`Fin 4`)",
+      "kind": "Unconditional theorem",
+      "declaration": "quittingGame_exists_uniformEquilibriumPayoff_fourPlayer",
+      "source": "UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean",
+      "umbrella": "UniformEquilibrium.lean",
+      "scope": "Every real reward table on `Fin 4` admits one uniform-equilibrium payoff. For each accuracy a single profile and threshold work for every larger horizon and every unilateral behavioral deviation."
+    },
+    {
       "id": "quitting-terminal-equivalence",
       "subject": "Terminal approximate Nash existence and uniform-payoff existence",
       "kind": "Equivalence theorem",
@@ -170,7 +179,7 @@
       "declaration": "uniformPayoff_or_nonempty_finFourQuantitativeFullSupportHardResidual",
       "source": "UniformEquilibrium/Diagnostics/Quitting/Collision/SingletonPacket/FullSupportProjectiveQBarResidual.lean",
       "umbrella": "UniformEquilibrium/Diagnostics/Quitting/All.lean",
-      "scope": "For every supplied finite coordinate bound, a Fin 4 reward table has a uniform-equilibrium payoff or, on the same table, a terminal exploitability witness, full recursive normal core, all-player punishment normality, a normalized singleton packet with full support and an explicit positive coordinate floor, and ResidualHardClass. Thus the projective-Q-bar chamber is solved; the hard residual is not."
+      "scope": "For every supplied finite coordinate bound, a Fin 4 reward table has a uniform-equilibrium payoff or, on the same table, a terminal exploitability witness, full recursive normal core, all-player punishment normality, a normalized singleton packet with full support and an explicit positive coordinate floor, and ResidualHardClass. The unconditional four-player theorem rules out the counterexample alternative."
     },
     {
       "id": "fin-four-robust-join-background-reversal",
@@ -179,7 +188,7 @@
       "declaration": "finFour_exists_uniformPayoff_of_noStrictBackgroundReversal",
       "source": "UniformEquilibrium/Diagnostics/Quitting/Collision/Toggles/RobustJoinStrictBackgroundReversal.lean",
       "umbrella": "UniformEquilibrium/Diagnostics/Quitting/All.lean",
-      "scope": "Every Fin 4 table in which each strictly favorable singleton join remains weakly favorable on every disjoint background has a uniform-equilibrium payoff. Consequently every hypothetical Fin 4 counterexample has a positive singleton join which reverses strictly on a nonempty background. More generally, any supplied positive selected cycle on an arbitrary finite player type has such a strict reversal under nonexistence. This removes a finite reward-table chamber; it does not solve the remaining hard residual."
+      "scope": "Every Fin 4 table in which each strictly favorable singleton join remains weakly favorable on every disjoint background has a uniform-equilibrium payoff. Consequently every hypothetical Fin 4 counterexample has a positive singleton join which reverses strictly on a nonempty background. More generally, any supplied positive selected cycle on an arbitrary finite player type has such a strict reversal under nonexistence. The four-player existence theorem also covers tables outside this chamber."
     },
     {
       "id": "fin-four-hard-principal-dispatch",
@@ -661,6 +670,6 @@
   ],
   "quitting_frontier": {
     "ledger": "docs/QuittingProofFrontier.json",
-    "summary": "The quitting dependency DAG has two open producer arrows: the chronological arrow requires both an actual reached-port packet kernel and an external low-debt candidate adapter. The paid arrow has a full-gap cap port at every literal profile, quantitative excess-debt contraction, and actual ports approaching the inert minimum-fiber boundary; it still needs a consumer or regeneration theorem for quantitative descent, or a consumer for the literal inert stall. Separately, exact Fin4 scale search makes existence of a positive-gap reward recursively enumerable, but produces no positive instance and gives no conclusion on nontermination. The general and all-quitting conjectures remain open independently of any one certificate grammar."
+    "summary": "The quitting dependency DAG has two open producer arrows: the chronological arrow requires both an actual reached-port packet kernel and an external low-debt candidate adapter. The paid arrow has a full-gap cap port at every literal profile, quantitative excess-debt contraction, and actual ports approaching the inert minimum-fiber boundary; it still needs a consumer or regeneration theorem for quantitative descent, or a consumer for the literal inert stall. The independent four-player degree argument proves uniform-payoff existence for every real table on Fin 4. The general and all-quitting conjectures remain open independently of any one certificate grammar."
   }
 }
