@@ -10,8 +10,11 @@ fixed payoff target that satisfies the uniform finite-horizon equilibrium
 contract. The target is fixed before the accuracy; the profile and horizon
 threshold may depend on the accuracy.
 
-The proposition is open. Solving quitting games would not by itself solve the
-general finite-stochastic-game proposition.
+The proposition for arbitrary finite player counts is open.
+The [four-player case](exports/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+has a reviewed mathematical proof awaiting Lean formalization.
+Solving quitting games would not by itself solve the general
+finite-stochastic-game proposition.
 
 ## Start from the mathematics
 
