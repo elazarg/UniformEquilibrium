@@ -731,3 +731,209 @@ has at most one player with a choice and each supported pure move
 has a certain successor. Can one transport the degree across changes
 of these deterministic successors without assuming a common return
 time? General signed rewards also remain open.
+
+## Reduction of the entire nonnegative recursive problem
+
+The obstruction gives a reduction of **games**, beyond a necessary
+condition on their graphs. Here live rewards must be zero. In a game
+of the following form all transitions are deterministic.
+
+* At each live state specify a nonempty rectangle of continuing actions.
+  At most one player has more than one action in the rectangle.
+  Its profiles lead to live states. Every other profile terminates
+  play with a strictly positive reward vector.
+* The continuing edges form a strongly connected graph. At some state
+  the player with a choice can select two different destinations.
+* There is a common strictly positive vector $Y$ such that in the
+  one-stage games with every live continuation replaced by $Y$, the
+  Nash products at each state are exactly the products on its rectangle.
+  Every unilateral action outside the rectangle against such a product
+  is strictly inferior.
+
+**Reduction.** Universal uniform equilibrium payoff existence for
+nonnegative recursive games is equivalent to existence for just the
+games in this list. A counterexample with $n$ live states would give
+one in this list with at most $n$ live states and the same players.
+The common vector in the third condition is an auxiliary datum. There
+is no requirement that the equilibrium payoff sought be $Y$.
+
+One implication is immediate. For the other, take a counterexample
+with a minimum number of live states, keeping the players fixed.
+No live state can individually have a uniform equilibrium payoff.
+Otherwise make it terminal at that payoff, which is nonnegative,
+solve the smaller game, then start the original profile for the
+removed state on first reaching it. Conditional on each such history
+with $k$ dates left, accuracy $\lambda$ and threshold $N$ cost at most
+$\lambda k+2MN$ in prescribed total and $2\lambda k+2MN$ in the
+deviation upper bound relative to the terminal replacement. This
+proves the assertion by choosing $\lambda$ small and then the horizon
+large. In particular every live state has a path to a terminal.
+
+Use (1) through the construction of $C$ and its unique rectangles
+$Q_s$. Use the **original** $u_t$, so $u_t=y$ on $D$ and all
+outside heights are strictly below $m$. For $\xi<k<2\xi$ define
+a game on $C$ with exactly the original menus. The profiles in $Q_s$
+advance as before. All other profiles $a$ at $s$ terminate with
+deterministic payment
+$$
+ R^k(s,a)=k\mathbf1+\sum_t p(t\mid s,a)u_t .
+$$
+Its coordinates are at least $k-\xi>0$. At $Y=y+k\mathbf1$ its
+stage games are precisely the original assigned one-stage games on
+$C$ shifted by the same constant at every profile. Thus all three
+conditions hold. We show that these games cannot have uniform
+equilibrium payoffs for $k$ arbitrarily close to $\xi$ from above.
+
+### Survival in the reduced game
+
+For a fixed $k$, evaluate the reduced game by the reward at the first
+cut, zero on infinite survival. For each profile and replacement this
+is the limit of expected averages by bounded convergence. Therefore a
+uniform equilibrium payoff supplies profiles with arbitrarily small
+regret for this terminal evaluation, by taking limits for each
+replacement in the uniform inequalities. Only this implication is
+needed.
+
+Fix an initial state in $C$. Along any such sequence of vanishing
+regrets the probability of infinite survival must tend to zero.
+Otherwise pass to a subsequence with this probability at least $c>0$.
+In each profile take a large deterministic date with probability of
+a later finite cut tending to zero. Average over still live histories
+there. The total prescribed mass of these histories is at least $c$.
+The probability-weighted sum of their conditional expected cut
+payments tends to zero. For any one player the weighted sum of their
+conditional best reply values is at most the corresponding prescribed
+sum plus the initial regret. Indeed the player can follow the prescription
+up to the date and switch separately at each of the finitely many
+histories. Thus some live history has the sum of all the conditional
+best reply values tending to zero. Pass to a fixed current state.
+
+Follow the continuation there in the original game until the first
+cut, then play arbitrarily. Prior to a cut the two games have the
+same public histories and deterministic transitions. For every
+replacement by $i$ the probability of ever cutting is bounded by the
+conditional best reply value divided by $k-\xi$, which is fixed
+positive for this argument. All original expected averages from
+that state, prescribed or deviating, are between zero and $M$ times
+the corresponding cut probability, since live rewards vanish. This
+gives a uniform equilibrium payoff of zero, which minimality excluded.
+
+### Pulling the caps back
+
+Suppose a sequence $k\downarrow\xi$ of the reduced games has uniform
+equilibrium payoffs. At a fixed starting state $s\in C$ choose a
+profile for each with terminal regret at most $\eta\downarrow0$
+and infinite survival probability at most $\eta$. This uses the
+preceding argument separately at each fixed $k$. Choose a deadline
+$N$ so that the prescribed probability of no cut by $N$ is at
+most $2\eta$. Write $B_i$ for the initial supremum terminal reply
+value and $x^k=B-k\mathbf1$.
+
+For the same reduced opponents at **any** live history with current
+state $d$, let $B_i^{\rm rem}$ be the remaining supremum reply value.
+Then
+$$
+ P_i(d)\le B_i^{\rm rem}. \tag{9}
+$$
+In the original game these opponents can follow the reduced strategies
+until a cut, then punish $i$ from the realized successor. Every
+unilateral continuation has the same law up to the cutting action
+in the two games. Since $P_i(t)\le u_{t,i}+\xi$, its expected subsequent
+payment on a cut is at most the reduced reward up to arbitrarily small
+punishment error. Infinite survival gives zero. This proves (9).
+In particular $x^k\ge P(s)-k\mathbf1$ and any limit of $x^k$ lies
+in $K_s$, the upper bound following from bounded assigned payments.
+
+For each translation $h$ construct a finite experiment. Follow
+the reduced profile until a cut or $N$. On a cut take the original
+transition and append an experiment of cap $u_t+h$ at the actual
+live successor, within $\eta$ of its infimum. On a terminal successor
+take the real payment. On no cut by $N$ fail at the current state.
+This is feasible for (1) at $x^k+h$. Indeed on a cut the conditional
+upper payment given the cutting action is at most
+$R_i^k(s',a)+h_i-k$ at the cutting state $s'$. At an unfinished
+history it is at most $B_i^{\rm rem}$ by (9). Since $h_i>k$,
+averaging under any replacement gives the claimed bound by following
+that replacement to the deadline and optimizing thereafter in the
+reduced game.
+
+Write $\pi^k_t$ for the prescribed probability of a cut by $N$ with
+original successor $t$. Use $A_t^h$ as in (5), including the artificial
+translation cost at terminals. Then
+$$
+ A_s(x^k+h)\le \sum_t\pi^k_t A_t^h+O(\eta).
+$$
+Indeed $B$ differs from the prescribed full terminal expectation by
+at most $\eta$ per coordinate. The total mass missing from the cut
+sum is at most $2\eta$ with bounded payments, so
+$x^k=\sum_t\pi^k_t u_t+O(\eta)$. Substituting the branch promises
+in (1) proves the estimate. The constants are uniform in $k,h$.
+Integrate and pass to a subsequence with $x^k\to x$ and
+$\pi^k\to\pi$. Smoothing is valid at $x^k$ even just outside $K_s$
+because $x^k+h\ge P(s)$ and the limiting box has translation slack.
+Thus
+$$
+ m\le H_s(x)\le\sum_t\pi_t H_t(u_t)\le m .
+$$
+It follows that the probability of ever cutting with a successor
+outside $D$ tends to zero, adding back at most $2\eta$ after $N$.
+This probability uses the original successor kernel on the cutting
+action, even though the reduced game pays its expectation.
+
+### Why almost all cuts cannot lead back to $D$
+
+For a product $q$ at a state $d\in C$ let $p(q)$ be its cut
+probability and $\ell(q)$ the probability of a successor outside $D$
+under the original kernel. If exactly one player acts outside $Q_d$,
+the probability of leaving $D$ is bounded below by a fixed positive
+constant by adjacency and finiteness. If $p(q)$ is small, the
+probability of exactly one outside action is at least
+$(1-p(q))p(q)$ by independence. Indeed each player's outside
+probability is multiplied by at least $1-p(q)$ when requiring the
+others to stay inside, and the sum of outside probabilities is at
+least $p(q)$.
+
+At a product with $p(q)>0$ and $\ell(q)=0$, at least two players
+must be outside their menus with probability one. Otherwise an
+exactly-one event would have positive probability. Thus every
+unilateral change still causes a cut surely. The product pays $y$
+in the unshifted assigned game, yet it is outside the Nash rectangle.
+Some player has a pure change yielding strictly more than $y_i$.
+That change also guarantees strictly more than $Y_i$ in the reduced
+game even if future survival is valued at zero.
+
+It follows by compactness that for constants $c_0,\delta>0$, at
+every state and product with
+$$
+ p(q)>0,\qquad \ell(q)<c_0 p(q),
+$$
+some player has a pure move whose expected **immediate cut reward**,
+counting zero on no cut, is at least $Y_i+\delta$. Otherwise take
+a sequence with $\ell/p\to0$, maximal such gain tending to at most
+zero, and convergent products and shifts $k\in[\xi,2\xi]$. The
+exactly-one estimate forces $p\to1$, contradicting the preceding
+strict gain at the limit. The statement may be vacuous if there
+are no such products.
+
+The prescribed probability of a cut at other products is bounded
+by $1/c_0$ times the probability of a cut leaving $D$, hence tends
+to zero by summation over live histories. Since cuts occur with
+probability tending to one, a live history of the displayed kind
+is reached with probability tending to one. At the first such history
+assign one witnessing player, using a fixed order. Along a subsequence
+one fixed player receives the assignment with probability bounded
+away from zero. That player follows the prescription and changes
+action there if assigned. Nonnegative subsequent rewards give the
+full immediate lower bound. The prescribed total payment on the
+assigned histories, weighted by their probabilities, is at most
+$Y_i$ times their mass plus $o(1)$. Indeed the unshifted payment
+equals $y_i$ on destinations in $D$, and the unconditional probability
+of other destinations tends to zero. This gives a positive regret
+bounded away from zero, a contradiction. The reduction follows.
+
+The reduction concerns the zero-live, nonnegative class only. It
+preserves the player set and needs no observation of private mixing.
+The smaller games can depend on the original game and the proof
+does not prescribe a computable choice of the common promise.
+The remaining question even in this class is whether the deterministic
+games in the list always have a uniform equilibrium payoff.

@@ -324,3 +324,122 @@ The fixed-menu quantifiers match
 (`UniformEquilibrium/ProofView/Concepts/Stochastic/Models/RecursiveAbsorption/Game.lean`)
 indeed has player type `Bool`. The proof works directly with the stated
 state-dependent menus and does not rely on padding.
+
+## Review of the reduction to deterministic games
+
+I verified the full SHA-256
+`22bc3ee34d90ad1e1e6dc749aa94b305e25326dc8cfc227ffb167eda4d9983e2`
+and the SHA-256 of the first 38,269 bytes,
+`82ee524bfe6938037f6efb50b12799b2292cbe8adc8beec035a711c1515617ca`.
+I reviewed all 206 appended lines and their dependence on the common
+minimizer, the original assignments and the selected rectangles.
+
+**Verdict.** The reduction is sound in ordinary mathematics. I find no
+unresolved objection or missing strategic input. For zero live rewards
+and nonnegative terminal payments the universal existence assertion is
+equivalent to its restriction to the specified deterministic games.
+The argument preserves the player set and does not increase the number
+of live states. It does not solve the restricted class or claim that
+the auxiliary vector $Y$ is a uniform payoff.
+
+### Minimality and the fixed-shift survival argument
+
+The reverse implication uses a smallest counterexample for fixed players.
+If one state had a uniform target, making it terminal at that target
+would give a smaller nonnegative recursive game. Resetting to the
+state's profile at its first visit is valid also after histories made
+likely by a deviation. For any remaining length the two conditional
+total-payoff bounds in the manuscript hold, including short remainders.
+Thus the original states would all have fixed targets. This proves the
+individual-state exclusion. At a state without a path to a terminal
+the payoff is identically zero, so terminal reachability follows.
+
+The original assignments are essential. Each uncut successor is in
+$C$ and has value $y$. The shifted one-stage table therefore adds
+$k$ to each coordinate of every entry. This preserves the exact Nash
+products and outside-action gaps. One can use a separate deterministic
+terminal state for each cutting state and action profile. The branching,
+connectivity and single-player choice conditions are supplied by the
+obstruction proved above. All cut rewards and $Y$ are at least $k-\xi$
+coordinatewise.
+
+For a fixed shift, bounded convergence for each full replacement gives
+the terminal regret inequality with the same error for every replacement.
+At a late deterministic date let $p_h$ be prescribed mass on a still-live
+history, $U_i(h)$ its prescribed residual terminal value and $B_i(h)$
+its best reply value. Pasting near-best replies simultaneously on the
+finitely many histories gives
+$\sum_h p_h(B_i(h)-U_i(h))\le\eta$ for initial regret $\eta$.
+Absorptions before that date cancel. The prescribed residual sum is
+bounded by the reward bound times the probability of a later finite
+cut. Summing over players and dividing by the positive lower bound on
+live mass yields one history at which every reply value is small.
+The deterministic uncut transitions allow replay from its current
+state. The same bound divided by $k-\xi$ controls cutting under all
+replacements, and hence controls every original average. Passing to
+a fixed starting state contradicts minimality. The argument takes
+the regret limit at **fixed** $k$ before selecting profiles as $k$
+decreases. No uniform rate in $k-\xi$ is used.
+
+For a stress test, at state $d$ let only player one choose between
+holding and moving to $e$. At $e$ let only player two choose between
+returning to $d$ and exiting for $(1,1)$. All live payments vanish.
+This is a listed deterministic game with $Y=(2,2)$. From $d$, holding
+and always returning at $e$ give infinite survival and exact zero regret.
+Neither unilateral replacement can force a cut. This illustrates why
+strict positivity of cut payments alone would not prove the survival
+claim. The zero payoff from $d$ is precisely what minimality excludes.
+
+### Pulling back deviations and prescribed costs
+
+At any uncut history the fixed prefix can be built into the opponents'
+continuation plans. In the original game every reply agrees in law with
+a reduced reply until the cutting action. Punishing at its actual
+successor costs at most $\xi$ plus arbitrarily small slack above the
+expected original assignment, while the reduced cut pays the assignment
+plus $k$. No cut pays zero. This proves (9), including on histories
+of zero prescribed probability.
+
+For a replacement followed through $N$, the expected reduced reward
+from cuts by $N$ plus the weighted remaining best replies on unfinished
+histories is at most the initial $B_i$, by the same finite-history
+pasting argument. Each early cut adds at most $h_i-k$ to that comparison
+in the original experiment, and unfinished histories add nothing by
+(9). Since $h_i-k>0$, the cap is at most $B_i+h_i-k$ under **any**
+replacement. The small deadline probability is needed only for the
+prescribed cost. Under prescribed play the full terminal payoff differs
+from $B$ by at most the regret. Omitting the late cut mass and correcting
+the total shift cost $O(\eta)$, since the assigned payments are bounded.
+This gives $x^k=\sum_t\pi^k_tu_t+O(\eta)$ and the asserted cost bound,
+including the translation charged at terminal successors. The translated
+inputs stay feasible, and their limit lies in the original box. Smoothing
+and the linear term therefore give the height comparison in the limit.
+Along that subsequence all mass outside $D$ vanishes by the strict
+height gap. Restoring cuts after the deadline costs at most $2\eta$.
+
+### Last contradiction
+
+Independence gives the lower bound $(1-p)p$ on exactly one outside
+action, and adjacency gives a positive uniform escape probability on
+each such pure profile. Thus a sequence with $\ell/p$ tending to zero
+has $p$ tending to one. At its limit some player is surely outside,
+and there must be a second such player or the exactly-one event would
+have positive mass. A unilateral change still cuts surely. The original
+assigned payment is $y$ and the product is outside the unique Nash
+face, so a pure improvement gives a strict immediate gain over $Y_i$.
+This argument persists at either endpoint of the compact shift interval.
+Compactness supplies the common positive gain for sufficiently small
+$\ell/p$.
+
+For the first qualifying history the assigned player depends only on
+the public prefix and the given profile, before the current actions.
+The player can follow the prescription until assignment. For the
+prescribed comparison one may sample the original successor at each
+cut solely to evaluate its expectation, including on the assignment
+event. Its unconditional mass outside $D$ is vanishing. Nonarrival
+pays zero and $Y_i$ is positive. Thus the prescribed contribution on
+histories assigned to a fixed player is at most $Y_i$ times their mass
+plus a vanishing error, while the pure change adds the common strict
+gain times that mass. One player has mass bounded away from zero along
+a subsequence. This contradicts terminal regret without requiring any
+observation of private mixing.
