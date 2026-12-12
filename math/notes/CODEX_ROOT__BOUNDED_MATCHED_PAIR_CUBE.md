@@ -13,6 +13,125 @@ Let the players be i modulo four, let m(i)=i+2, and let O(i)={i−1,i+1}. For ar
 
 All 24 nonsingleton rewards outside these conditions may be arbitrary finite numbers. Every equilibrium constructed below has a positive proper rival hazard during each cycle for each player. Therefore absorption has a geometric tail uniformly over a single player's replacement policy, including Never. The Bellman comparisons iterate to exact terminal Nash against every such policy. Replacing a normalized terminal value V_i by s_i+ℓ_i V_i preserves all comparisons because stopping occurs almost surely under every replacement. Truncating at N dates and paying the terminal coalition reward for the remaining fraction of the horizon introduces an error bounded uniformly over replacements by a reward bound times the expected truncated waiting time divided by N. This yields one fixed original uniform-equilibrium payoff.
 
+The two-date argument also covers cases with one mean above $-2/3$.
+Write the group means as $\mu_A,\mu_B$. With every entry at most $-1/3$
+and both within-group spreads at most $2/3$, it suffices to have
+$\mu_A=-2/3+e$ and $\mu_B\le-2/3-(8/5)e$ for $0\le e\le1/10$,
+up to exchanging groups. For other points of the cube, the proper
+two-date equilibrium equations reduce to two survival variables and
+explicit inequalities for the players who wait.
+[Compensated means and two-survival test](CODEX_ROOT__COMPENSATED_MEANS_AND_TWO_SURVIVALS_ON_THE_MATCHED_CUBE.md)
+
+A four-date schedule also covers eight closed rectangles for the two
+receipts of the players who take solo turns. Those rectangles, together
+with the earlier two-observer region, cover $[-0.573,1/3]^2$ for that
+pair while the other pair's receipts vary freely in the cube. At
+$T=(-1,-1,-1/5,1/4)$ with saturated caps, the two-date schedule and
+this four-date support both fail. An eight-date schedule supplies a
+uniform payoff throughout the closed box with first two coordinates in
+$[-1,-49/50]$, third in $[-9/40,-7/40]$, and fourth in $[9/40,11/40]$,
+which contains that point. A separate four-date schedule uses three solo
+dates and one matched-pair date. Its sufficient test depends only on
+the two receipts of the players who take separate solo turns, so the
+other pair's two passive receipts can vary over all real values.
+Neither corresponding triple cap is needed. The remaining used entries
+must satisfy the calibration and caps given in the proof. In the
+eight-date box all four passive receipts range independently over their
+stated intervals under the canonical caps.
+[Earlier four-date proof and domains](GLOBAL_FIN4_ATTACK__FOUR_DATES_FOR_SPLIT_MATCHED_OBSERVERS.md) ·
+[Slab checker](../experiments/FIN4_W9_SPLIT_OBSERVER_SLAB.py) ·
+[Eight-date box, four-date receipts and exact checks](FABLE_RETURN__PERIODIC_RETURN_CALENDARS_ON_THE_W9_MATCHED_CUBE.md) ·
+[Independent review and replay dependencies](../feedback/FABLE_RETURN__PERIODIC_RETURN_CALENDARS_ON_THE_W9_MATCHED_CUBE__BY_ASTRA_MATCHED_CALENDAR.md).
+
+The review computes the exact incremental four-date and seam volume
+against the explicitly coded baseline. The reported 16.7% complement is
+sampled for that baseline plus those regions. The full union also
+includes certified neighborhoods and boxes outside the volume comparison.
+The eight-date benchmark is solved. Covering the rest of the independent
+cube and computing an explicit tolerance for heterogeneous singleton and
+matched-participation receipts in the four-date region are open.
+[Exact volume and baseline scope](../feedback/FABLE_RETURN__PERIODIC_RETURN_CALENDARS_ON_THE_W9_MATCHED_CUBE__BY_ASTRA_MATCHED_CALENDAR.md#exact-incremental-volume-against-the-recorded-predicates)
+
+When the two matched pairs have the same sorted levels $(L,H)$, **the entire triangle $-1≤L≤H≤2/3$ admits an original uniform-equilibrium payoff.** A single positive tolerance allows independent perturbations of all four observer prices throughout the triangle, relative to the bounded cube. Its size has not been computed. The physical certificates consist of 335 near-return sections and 1,194 exterior cells, together with the two-date pair-means theorem, 6,498 upper mean-band cells and the near-diagonal strip. [Full triangle and endpoint proof](GLOBAL_FIN4_ATTACK__THE_WHOLE_SORTED_TWO_LEVEL_W9_TRIANGLE.md) · [Near and exterior replay](GLOBAL_FIN4_ATTACK__COMPENSATED_EXTERIOR_CALENDARS_ON_THE_W9_TRIANGLE.md)
+
+There is also a four-dimensional product with no matching restriction on the other pair. If one pair's low lies in $[-1,-0.99]$ and its high in $[2/3-0.01,2/3]$, the opposite pair can take any two entries in the full cube interval. [Product and exact physical certificates](GLOBAL_FIN4_ATTACK__ONE_MATCHED_PAIR_AT_BOTH_EXTREMES_IN_W9.md)
+
+The entire boundary $H=S(L)$ of the two-date schedules is covered,
+including both endpoints. For every $-1\le L\le-2/3$, UE holds all
+the way up to $H=S(L)+0.000006$. On the upper side, where the proper
+two-date schedules fail, the proof checks longer schedules on 200
+adjoining intervals of $L$. The explicit width concerns the two-level
+chart. The proof also gives a positive tolerance for four independent
+observer rewards.
+[Complete boundary proof](GLOBAL_FIN4_ATTACK__A_UNIFORM_RETURN_THROUGH_THE_ENTIRE_W9_TWO_LEVEL_FOLD.md) ·
+[200-interval checker](../experiments/FIN4_W9_COMPLETE_INTERIOR_FOLD_ARC.py)
+
+The symmetric boundary point $T=(-2/3,-2/3,-2/3,-2/3)$ also has a
+covered open neighborhood, allowing all four receipts to vary
+independently. The construction either stays near the symmetric
+two-date solution and converges to a periodic profile, or returns
+to the same values after two solo dates and a longer sequence of
+joint visits. The neighborhood includes points inside the remaining
+two-level band. Its radius has no certified numerical lower bound
+in the proof, so it gives no additional numerical area credit.
+[Ordered return at the symmetric boundary](GLOBAL_FIN4_ATTACK__AN_ORDERED_RETURN_NEAR_THE_SYMMETRIC_MATCHED_FOLD.md) ·
+[Independent review](../feedback/GLOBAL_FIN4_ATTACK__AN_ORDERED_RETURN_NEAR_THE_SYMMETRIC_MATCHED_FOLD__BY_HEXAGON_INDEPENDENT.md)
+
+The same strategy works through an interior portion of the two-date
+boundary. For $|L+5/6|\le 10^{-5}$, every $H$ in
+$[-0.500015,-0.499950]$ is covered. Each vertical slice crosses the
+actual boundary $H=S(L)$. The proof checks 4,400 reset boxes, keeps
+the 24 independent higher rewards free, and extends to sufficiently
+small independent changes in the four passive receipts.
+[Interior return and exact parameter rectangle](GLOBAL_FIN4_ATTACK__AN_ORDERED_RETURN_THROUGH_AN_INTERIOR_W9_FOLD.md) ·
+[Interval replay](../experiments/FIN4_W9_INTERIOR_ORDERED_FOLD.py)
+
+Allowing the coordinates of the return to move with $L$ covers a
+connected interval 0.02 wide. For $|L+5/6|\le 0.01$, the full strip
+$|H+0.49999112+(L+5/6)|\le 0.000012$ is covered, including the
+two-date boundary in every slice. Its 50 interval certificates account
+for 6% of the range of $L$ along that boundary. This percentage has
+a different denominator from the triangle-area estimate.
+[Moving return proof](GLOBAL_FIN4_ATTACK__AN_ORDERED_RETURN_THROUGH_AN_INTERIOR_W9_FOLD.md#a-connected-six-percent-segment-of-the-full-fold-arc) ·
+[50-interval replay](../experiments/FIN4_W9_MOVING_INTERIOR_FOLD.py)
+
+At $L=-5/6$ every $H$ from $-5/6$ through $2/3$ is covered. A
+51-interval return across the boundary and 326 exterior interval
+certificates connect the two-date and mean-band regions on this whole
+line. [Complete central line](GLOBAL_FIN4_ATTACK__AN_ORDERED_RETURN_THROUGH_AN_INTERIOR_W9_FOLD.md#the-complete-central-low-price-fiber)
+
+For larger $L$, **the entire strip
+$-5/8\le L\le H\le2/3$ is covered**. There are 1,491 rational boxes for
+the triangle and two rectangles left by earlier results. The two-date
+criterion excludes every nonblank proper two-date matched schedule there.
+The proof also gives a positive tolerance for independent perturbations
+of the four receipts within the cube.
+[Strip proof and certificate counts](CODEX_ROOT__COMPENSATED_MEANS_AND_TWO_SURVIVALS_ON_THE_MATCHED_CUBE.md) ·
+[Triangle and rectangles checker](../experiments/FIN4_W9_NEAR_DIAGONAL_SPLIT_LEVELS.py)
+
+For $L=-3/5$, a shorter, separate check gives an explicit tolerance
+on part of the strip. For $H\le-1/10$, 48 rational
+certificates use six, eight or ten joint dates followed by two solo
+dates. The four-date rectangles and high-observer theorem cover the
+rest. The earlier line $L=-1$ has a separate proof that also treats the
+two-date fold. [Proof for $L=-3/5$](GLOBAL_FIN4_ATTACK__FOUR_DATES_FOR_SPLIT_MATCHED_OBSERVERS.md#an-entire-second-split-line-with-a-numerical-independent-tolerance) ·
+[Exact line checker](../experiments/FIN4_W9_SPLIT_LINE_AT_NEGATIVE_THREE_FIFTHS.py) ·
+[Proof for $L=-1$](CODEX_CLASS_ATTACK__ORDERED_RETURN_THROUGH_THE_MATCHED_FOLD.md)
+
+There is also an explicit four-dimensional region with independent
+highs. Take $T_0,T_1\in[-0.6,-0.5999]$. Each of $T_2,T_3$ can range
+independently over the entire interval $[-0.6,2/3]$. The two mixed
+rectangles were checked in both orientations with the original directed
+caps. The result includes cyclic rotations of these labels.
+[Product region and replay commands](GLOBAL_FIN4_ATTACK__FOUR_DATES_FOR_SPLIT_MATCHED_OBSERVERS.md#two-independently-variable-receipts-on-the-entire-upper-square)
+
+For $-1\le L\le-2/3$, the exact two-date boundary $H=S(L)$ is a
+quadratic fold. At every point on this arc the map that adds one date
+backwards has one eigenvalue equal to one and three of modulus below
+$0.9$. These local estimates identify the boundary crossed by the
+complete return proof above.
+[Fold proof and interval check](GLOBAL_FIN4_ATTACK__THE_TWO_DATE_FRONTIER_FOR_TWO_MATCHED_OBSERVER_LEVELS.md#the-quadratic-fold-and-its-three-contracting-directions-at-every-low-level)
+
 ## One tied matched pair
 
 Write A={0,2} and B={1,3}. Suppose T_0=T_2=T_A with the other two rewards independent. If max(T_1,T_3)≤2/3 it suffices that 0≤d≤1/10 and d|T_1−T_3|≤64/27. This allows d=1/10 for every spread up to 640/27 without any lower bound on either reward. Thus it covers every T_A throughout the bounded cube. If max(T_1,T_3)>2/3 the earlier exterior theorem applies for sufficiently small positive d depending on the rewards. Taken together, these statements cover the entire real three-dimensional one-tied-pair locus for sufficiently small d at each fixed game. The same holds with the groups interchanged. [Earlier matched-pair plane and exterior theorem](../exports/INDEPENDENT_PASSIVE_REWARDS_ON_MATCHED_PAIRS.md)

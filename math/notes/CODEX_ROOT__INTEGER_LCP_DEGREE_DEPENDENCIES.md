@@ -1,8 +1,19 @@
 # Integer LCP degree: shared formalization route
 
-Author: CODEX_ROOT. Bounded implementation audit, 2026-09-08.
-`INTEGER_LCP_DEGREE_CRITERION_FOR_FOUR_PLAYER_QUITTING_GAMES.md` was read
-in full. This plan is not a Lean coverage seal.
+Author: CODEX_ROOT. The dependency analysis below records the mathematical
+route of the [reviewed Fin4 manuscript](INTEGER_LCP_DEGREE_CRITERION_FOR_FOUR_PLAYER_QUITTING_GAMES.md).
+
+## Lean entry points
+
+- `exists_uniformEquilibriumPayoff_of_r0Degree_ne_one` gives an original
+  uniform-equilibrium payoff for `Fin n` with a full R0 singleton matrix
+  of integer degree different from one. It is reachable from
+  `UniformEquilibrium`.
+  [Full degree criterion](../../UniformEquilibrium/Quitting/Classification/LCP/SingletonDegreeCriterion.lean).
+- `finFour_singleton_r0Degree_eq_one_of_no_uniformPayoff` supplies both
+  full R0 and degree one from original-game nonexistence in Fin4. It is
+  reachable from `UniformEquilibrium.Diagnostics`.
+  [Four-player necessity](../../UniformEquilibrium/Diagnostics/Quitting/FinFourSingletonDegreeCriterion.lean).
 
 ## Target and reuse
 
@@ -61,13 +72,7 @@ approximation lemma in the earlier packet remains useful stated content.
 
 ## Scheduling and current boundary
 
-No implementation of the new degree theorem is claimed. An endpoint-curve
-and integer-degree library audit should guide the shared route before large
-game-specific proofs. The generic reward-closedness branch of the earlier
-packet is already integrated and pushed in `d9c5cd9`; it also serves the
-membership-stretch source packet even though this shorter corollary does
-not require it.
-
-The active implementation lanes remain algebraic calendar witnesses and
-executable rational finite-word selection. Astra's proof-mining pass includes
-the new degree packet and its overlap with the inverse-positive packet.
+The original R0, degree-one class remains for other existence arguments.
+Use the [inverse criterion's entry points](CODEX_ROOT__INVERSE_POSITIVE_DISCOUNTED_INDEX_DEPENDENCIES.md#lean-entry-points)
+for the separate matrix-approximation result and the direct
+nonnegative-inverse sufficient condition.

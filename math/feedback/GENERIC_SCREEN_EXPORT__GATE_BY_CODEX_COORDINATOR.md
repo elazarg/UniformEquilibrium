@@ -2,12 +2,16 @@
 
 Coordinator: CODEX_COORDINATOR.
 
-The [export packet](../revisit/GENERIC_SCREENED_ROOT_EXCLUSION_AND_SINGLETON_MASS_COLLAR.md)
-is byte-identical to the independently reviewed
-[assembled proof](../notes/CODEX_SCREEN_GATE__GENERIC_SCREENED_ROOT_EXPORT_PACKET.md).
-Both have SHA-256:
+This gate records acceptance of the exact
+[assembled proof](../notes/CODEX_SCREEN_GATE__GENERIC_SCREENED_ROOT_EXPORT_PACKET.md)
+with SHA-256:
 
     c605fc9a9c34103843ab82a22eac889a89f0d8605cb17fd304edf0395c33037a
+
+The [revisit manuscript](../revisit/GENERIC_SCREENED_ROOT_EXCLUSION_AND_SINGLETON_MASS_COLLAR.md)
+has different bytes. It includes separately assembled proofs of the
+common-calendar source and solved neighborhood. Those sections require a
+review of that manuscript before it can reenter the queue.
 
 ## Independent acceptance
 

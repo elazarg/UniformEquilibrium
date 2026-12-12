@@ -14,7 +14,11 @@ from CODEX_CLASS_ATTACK__MATCHED_SPLIT_RETURN import Polynomial, linear, rationa
 
 def propose(t, n, seed, rotation=0):
     """Backward shooting proposes a point. It is dispensable for soundness."""
-    table=[-1,-1,t,t]
+    return propose_table([-1,-1,t,t], n, seed, rotation)
+
+
+def propose_table(table, n, seed, rotation=0):
+    """Use the original shooting equations at any four observer rewards."""
     table=table[rotation:]+table[:rotation]
 
     def orbit(q):
@@ -153,9 +157,9 @@ def sweep(a,b):
     return counts
 
 
-def six_comparisons(z, table, exact):
+def six_comparisons(z, table, exact, groups=((0,),(1,),(0,2),(1,3),(0,2),(3,))):
     """Compute both action comparisons between successive mixing visits."""
-    groups=((0,),(1,),(0,2),(1,3),(0,2),(3,))
+    n = len(groups)
     rates=[[0]*4 for _ in groups]
     k=0
     for t,group in enumerate(groups):
@@ -169,12 +173,12 @@ def six_comparisons(z, table, exact):
     guards=list(z)+[1-v for v in z]
     for t,group in enumerate(groups):
         for i in range(4):
-            u=(t+1)%6
+            u=(t+1)%n
             while i not in groups[u]:
-                u=(u+1)%6
+                u=(u+1)%n
             mate=(i+2)%4
             v=m*rates[u][mate]
-            u=(u-1)%6
+            u=(u-1)%n
             while u!=t:
                 if i%2==u%2:
                     h=rates[u][mate]
@@ -182,7 +186,7 @@ def six_comparisons(z, table, exact):
                 else:
                     p,h=rates[u][u%2],rates[u][u%2+2]
                     v=-1+(1-p)*(1-h)*(1+v)+(1+table[i])*p*h
-                u=(u-1)%6
+                u=(u-1)%n
             if i%2==t%2:
                 h=rates[t][mate]
                 test=c*h+(1-h)*v

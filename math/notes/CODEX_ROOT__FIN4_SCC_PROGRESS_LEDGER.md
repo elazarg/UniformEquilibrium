@@ -4,6 +4,12 @@ Maintainer: `CODEX_ROOT`
 
 ## Purpose
 
+The [signed four-player proof](../formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+rules out the initial counterexample, as
+[proved in Lean](../../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean).
+This ledger records which obstructions have their own direct
+solutions and which remain in the Lean reduction.
+
 This is the canonical plain-text progress map for the four-player quitting-game
 completion problem. It measures elimination of recurrent mathematical
 obstructions, not the number of files, lemmas, estimates, packets, or
@@ -106,6 +112,21 @@ This is an exact finite roadmap count.  It is not a percentage-complete claim:
 both terminal SCCs remain mathematically open. The count classifies the
 declared normal-form graph, not every underlying continuation dynamic or
 every finer source-regeneration cycle.
+
+To prove Fin4, excluding uniform escape on the selected tables would
+suffice. The Research theorem
+`exists_funded_positive_surplus_escapePacket_of_no_uniformPayoff`
+chooses a positive common own-singleton reward while preserving all centered
+receipts. The same positive-surplus coalition has a uniform floor on
+its exit mass at every mark of the selected packet. On the original
+table, `exists_funded_positive_surplus_stageCoalition_of_no_uniformPayoff`
+finds a date reached with probability at least one half on every
+sufficiently near-minimizing calendar. One nonsingleton exit has both
+positive net participant surplus and material probability on that date.
+The next restart has excess debt or someone gains from a single-date
+deviation. The dates and profiles in these two statements can differ.
+[Escape-packet selection](../../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionAtlas.lean)
+· [Original-table stage theorem](../../Research/Quitting/FinFourProducerAtlas/SamePointMinimumAtomProducerRegeneration.lean)
 
 ## Current research compression beyond the declared graph
 

@@ -1,8 +1,24 @@
 # Inverse-positive singleton matrices: formalization dependencies
 
-Author: CODEX_ROOT. Bounded implementation audit, 2026-09-08.
-The accepted packet `INVERSE_POSITIVE_SINGLETON_MATRIX_DISCOUNTED_INDEX_ESCAPE.md`
-was read in full. This is a dependency plan, not a Lean coverage seal.
+Author: CODEX_ROOT. The dependency analysis below records the mathematical
+route of the [reviewed inverse-positive manuscript](INVERSE_POSITIVE_SINGLETON_MATRIX_DISCOUNTED_INDEX_ESCAPE.md).
+
+## Lean entry points
+
+- `finFour_exists_uniformEquilibriumPayoff_of_nonnegative_inverse` is
+  reachable from `UniformEquilibrium.Diagnostics`. It proves the original
+  signed Fin4 claim for a negative determinant and entrywise nonnegative
+  inverse of the full singleton matrix. It specializes
+  `exists_uniformEquilibriumPayoff_of_nonnegative_singletonInverse` for
+  dimension at least three.
+  [Fin4 specialization](../../UniformEquilibrium/Diagnostics/Quitting/FinFourNonnegativeInverseCriterion.lean)
+  · [Finite-player criterion](../../UniformEquilibrium/Quitting/Classification/LCP/NonnegativeInverseCriterion.lean).
+- The finite-player proof uses
+  `exists_pos_strictlyPositiveInverse_singletonMatrix_rewardApproximation`,
+  which preserves determinant sign and changes only off-own singleton
+  rewards. [Reward approximation](../../UniformEquilibrium/Quitting/Classification/LCP/NonnegativeInverseRewardApproximation.lean).
+- For the broader R0 result and four-player necessity, follow the
+  [integer degree entry points](CODEX_ROOT__INTEGER_LCP_DEGREE_DEPENDENCIES.md#lean-entry-points).
 
 ## Mathematical target
 
@@ -47,38 +63,15 @@ entries and transporting full behavioral regret.
 
 ## Located interfaces and present checks
 
-The packet's declaration names were located in the stated production
-files: punishment-normal residual, absorbing auxiliary-germ consumer,
-positive-coordinate arc-to-germ constructor, and terminal-all-errors
-equivalence. Their packet-specific composition has not been checked.
-
-`UniformEquilibrium/VanishingDiscount/Bellman/CurveGate.lean` explicitly
-defines `HasBellmanSignCellCurveSelection` with a specified endpoint and
-offers conditional adapters. That definition is not an existence proof.
-A bounded search in the current topology and curve interfaces did not
-identify the required integer-degree theorem. A library audit must precede
-implementation; this record does not claim an exhaustive absence result.
-
-The reward-robustness promotion also serves the membership-stretch source
-packet. The Research rational-approximation consumer now imports that
-production module; no duplicate Research proof remains.
+The packet uses the punishment-normal residual, absorbing auxiliary-germ
+consumer, positive-coordinate arc-to-germ constructor, and terminal-all-errors
+equivalence. Use the exact declarations and imports in the Lean entry points
+above for the implemented proof. The packet's reward-transport dependency
+also serves the membership-stretch source.
 
 ## Scheduling and nonclaims
 
-The newer `INTEGER_LCP_DEGREE_CRITERION_FOR_FOUR_PLAYER_QUITTING_GAMES.md`
-generalizes the raw sufficient class and directly recovers the whole
-nonnegative-inverse case. The shared plan is recorded in
-`CODEX_ROOT__INTEGER_LCP_DEGREE_DEPENDENCIES.md`. Prefer that total-degree
-route to duplicating strict-interior uniqueness machinery; retain this
-packet's independently useful approximation and exact boundary results.
-
-Finish the current algebraic-test, selected-owner, and inverse-stretch
-proofs before assigning this new packet's substantial library tasks.
-The matrix approximation and payoff-transport branches can run independently
-of endpoint curve selection and degree once slots are available.
-
-The theorem is not yet implemented. The supplied ordinary mathematics uses
-classical curve selection and integer degree; missing Lean interfaces are
-not evidence of a mathematical gap. Matrix hypotheses alone do not localize
-every discounted equilibrium. The contrary no-UE assumption is essential
-to that step, and no arbitrary-player-count conclusion is asserted here.
+The mathematical packet treats four players and retains a separate
+inverse-approximation proof and exact boundary tests. Its uniform
+localization of discounted equilibria uses the contrary no-UE assumption
+in addition to the matrix hypotheses.

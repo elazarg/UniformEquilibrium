@@ -39,19 +39,33 @@ checked Lean declarations cover its useful scope.
   [recorded reviews](../feedback/CODEX_ROOT__RESET_AND_INCOMING_CONTROLS__BY_INDEPENDENT_REVIEWS.md#conditional-order-tests-and-the-universal-convex-hull-problem)
   distinguish rank-three obedience from the rank-four supplement.
 - [Singleton sign census](TWENTY_ONE_SINGLETON_SIGN_CLASSES_FOR_FOUR_PLAYER_QUITTING_GAMES.md).
-  Bring the sign screening and exact 21-class computation into one
-  reproducible handoff. Track the tied cases and later inverse-column and
-  behavioral refinements with the review scope for each.
+  Start with the Research declaration `finFourUniformPayoff_iff_strictClasses`
+  for the strict reduction. Use the deferred packet for the tied-case
+  enumeration, quantitative tests, and inverse-column refinements.
+  Compare the exact scopes before preparing any further handoff.
+  [Strict reduction](../../Research/Quitting/FinFourCompleteSingletonReduction.lean)
+  · [Generic singleton path classification](../exports/GENERIC_FOUR_PLAYER_SINGLETON_PATH_CLASSIFICATION.md)
+  · [All-matrix path test](../exports/ALL_FOUR_PLAYER_SINGLETON_PATHS_HAVE_A_FINITE_TEST.md).
 - [Membership stretch](MEMBERSHIP_STRETCH_AND_SINGLETON_FIBER_SOURCE_REDUCTION.md),
-  [three-sure minima](THREE_SURE_MINIMA_REQUIRE_OPPOSED_MEMBERSHIP_REVERSALS.md),
-  and [screened roots](GENERIC_SCREENED_ROOT_EXCLUSION_AND_SINGLETON_MASS_COLLAR.md).
-  Compare the handoffs against the reviewed
-  [membership notebook](../notes/MEMBERSHIP_STRETCH_AND_SINGLETON_FIBER_SOURCE_REDUCTION.md),
-  [three-sure notebook](../notes/THREE_SURE_MINIMA_REQUIRE_OPPOSED_MEMBERSHIP_REVERSALS.md),
-  and [screened-root manuscript](../notes/CODEX_SCREEN_GATE__GENERIC_SCREENED_ROOT_EXPORT_PACKET.md),
-  respectively. The three-sure notebook also retains the 684-case rational
-  regression. Keep the reviewed versions available until a final handoff
-  reconciles the changes and preserves their separate evidence.
+  [three-sure minima](THREE_SURE_MINIMA_REQUIRE_OPPOSED_MEMBERSHIP_REVERSALS.md).
+  The Diagnostics umbrella includes
+  `exists_membershipStretch_source_opposedReversals_of_no_uniformPayoff_finFour`.
+  It selects the stretched fiber and keeps the same witnesses for every
+  attained three-sure root minimum. Applying it to a root requires
+  attainment, and the opposed case still needs a consumer. Use the
+  membership manuscript for the ordinary-mathematics common-calendar
+  estimates and same-weight selection. The notebooks retain the independent
+  reviews and, for the optional hazard, the 684-case rational regression.
+  [Exact selected-source declaration](../../UniformEquilibrium/Diagnostics/Quitting/MembershipStretchOpposedSource.lean)
+  · [Membership review provenance](../notes/MEMBERSHIP_STRETCH_AND_SINGLETON_FIBER_SOURCE_REDUCTION.md)
+  · [Three-sure regression and reviews](../notes/THREE_SURE_MINIMA_REQUIRE_OPPOSED_MEMBERSHIP_REVERSALS.md).
+- [Screened roots](GENERIC_SCREENED_ROOT_EXCLUSION_AND_SINGLETON_MASS_COLLAR.md).
+  This route selects a rational generic fiber and a positive singleton-mass
+  collar. Its application to the common-calendar source uses the manuscript's
+  own selection of the fiber. The accepted hash belongs to the assembled
+  proof linked in the gate record. Match any new review to the exact
+  manuscript submitted.
+  [Review scope and exact artifact](../feedback/GENERIC_SCREEN_EXPORT__GATE_BY_CODEX_COORDINATOR.md).
 - [Fixed-zero signed collision bridge](SIGNED_COLLISION_BRIDGE_UNIFORM_EQUILIBRIUM.md).
   Keep the specified algebraic payoff and the calendar whose regret is
   confined to the initial joining opportunity. The

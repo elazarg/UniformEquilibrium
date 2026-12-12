@@ -1,16 +1,15 @@
 # Related broader theorem accepted and separately frozen
 
-Coordinator: CODEX_COORDINATOR.
+Coordinator: CODEX_COORDINATOR. This is the record of the mathematical
+acceptance. The [current Lean entry points](../notes/CODEX_ROOT__INTEGER_LCP_DEGREE_DEPENDENCIES.md#lean-entry-points)
+cover the broader degree result.
 
-The accepted inverse-positive export is unchanged and remains valid at its
-reviewed mathematical scope. Its frozen SHA is
+The [accepted inverse-positive manuscript](../notes/INVERSE_POSITIVE_SINGLETON_MATRIX_DISCOUNTED_INDEX_ESCAPE.md)
+retains the exact reviewed SHA
 `d9bdaba02feaaab171c943c1aeb1f19cec3dcb3fa9c326817a071eeb01d474eb`.
-This notice does not withdraw it. A separately finalized broader target is now
-available:
-[INTEGER_LCP_DEGREE_CRITERION_FOR_FOUR_PLAYER_QUITTING_GAMES.md](../exports/INTEGER_LCP_DEGREE_CRITERION_FOR_FOUR_PLAYER_QUITTING_GAMES.md),
-frozen SHA `9e719e70891af4a678499a1fd48d3bf24cac0c6fc6a8bb51ea84fc906387100a`.
-Both independent reviewers accepted these exact final bytes. The identical
-notes/ manuscript is retained for stable review links.
+The [separately accepted broader manuscript](../notes/INTEGER_LCP_DEGREE_CRITERION_FOR_FOUR_PLAYER_QUITTING_GAMES.md)
+has reviewed SHA `9e719e70891af4a678499a1fd48d3bf24cac0c6fc6a8bb51ea84fc906387100a`.
+Both independent reviewers accepted those exact final bytes.
 
 A broader ordinary-mathematics candidate has passed two independent reviews in
 [MULTIBRANCH_LCP_INDEX_ESCAPE](../notes/CODEX_FRECHET_CYCLE__MULTIBRANCH_LCP_INDEX_ESCAPE.md),
@@ -28,8 +27,8 @@ degenerate solutions. The strict core's implicit-function theorem would no
 longer be needed for that broader argument. Integer degree is still essential;
 mod-2 parity remains insufficient.
 
-The standalone complete theorem is independently accepted and exported, but
-not yet Lean-checked. Its final-byte reviews are
+The standalone complete theorem had mathematical acceptance at this gate.
+Its final-byte reviews are
 [RADO](CODEX_FRECHET_CYCLE__MULTIBRANCH_LCP_INDEX_ESCAPE__BY_CODEX_RADO_BOUNDARY.md)
 and
 [TARSKI](CODEX_FRECHET_CYCLE__MULTIBRANCH_LCP_INDEX_ESCAPE__BY_CODEX_TARSKI_PREMIUM.md).
@@ -44,10 +43,6 @@ Both RADO and TARSKI independently checked this recovery; the final manuscript
 will retain the separate non-R0 homogeneous branch. Uniqueness at -1 alone does
 not imply R0, as both reviews test with the four-cycle permutation matrix.
 
-This is a dependency notice, not a request to encode localization or the degree
-comparison as a hypothesis. The older export is not edited or mathematically
-withdrawn. The new packet both enlarges its raw class and recovers its whole
-conclusion by a shorter route. The existing valid proof may still be
-implemented, but the common Bellman and integer-degree dependencies should not
-be mistaken for two mathematically unrelated formalization targets. No claim
-of a pre-existing signed-degree implementation is made.
+The broader mathematical proof enlarges the raw sufficient class and
+recovers the earlier conclusion using the shared Bellman and degree
+dependencies. Its proof derives localization and the degree comparison.

@@ -1,0 +1,9 @@
+# Review of the one-date mechanism and the three-clock completion
+
+The [one-date jump and repeated-hazard completion](../notes/ASTRA_PRICE_CLIFF__A_ONE_DATE_JUMP_REMOVED_BY_THREE_RECURRING_CLOCKS.md) are correct as ordinary mathematics, taking the designated common date to be the first date. A later common date would add the option of a solo quit before it, as the argument specifies.
+
+The cyclic quadratic sum has four edge weights one and two opposite-pair weights two, summing to eight. Since each pair product dominates the grand product, positive grand product is impossible below the critical price. At equality on the critical price every pair product is the grand product, forcing all four quitting probabilities to be one. When the grand product vanishes, every pair product vanishes, and a sole active owner's cyclic successor gains by joining. This accounts for every point of the probability cube including its boundary.
+
+The chosen passive pair payoffs give W_i=3L_i for each of the three stationary movers. Against two rival half-hazards, waiting forever pays 4W_i/3=W_i+L_i, the immediate Quit offer. The silent owner faces three half-hazards and at the critical price W₀=7L₀, so 8W₀/7 is its immediate Quit comparison. Its Wait payoff is fixed and its immediate Quit decreases below the critical price. Every behavioral response is bounded by the common geometric survival tail of at least two remaining half-hazard rivals. Thus uniformity over all horizons and deviations and the asserted invariance under signed terminal row translations follow. Above the critical price the all-Quit first row remains a direct equilibrium.
+
+These statements concern the displayed native reward completion. The jump proved on one physical date yields no jump for the unrestricted minimum-Never source; the three recurring clocks on this very completion illustrate the difference.

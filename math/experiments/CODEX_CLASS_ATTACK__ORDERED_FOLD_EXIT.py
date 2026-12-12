@@ -48,12 +48,12 @@ def numerical(t):
     return (np.array(x), z, V)
 base_q = list(map(Q, ['1.43127', '1.21343', '-.38618', '-.27833']))
 
-def exitpol(x, T):
+def exitpol(x, T, *, origin=base_q, basis=Pq, lower_increment=0, reset=None):
     """Build the forty active contact equations, endpoint equality, and physical guards."""
     z = T[:3]
     t = T[3]
     U = x[0]
-    X = [b + sum((a * w for a, w in zip(row, [U, *z]))) for b, row in zip(base_q, Pq)]
+    X = [b + sum((a * w for a, w in zip(row, [U, *z]))) for b, row in zip(origin, basis)]
     lo, hi, wl, wh = X
     F = []
     G = []
@@ -63,26 +63,29 @@ def exitpol(x, T):
         dif = Q((-1) ** j, 10) * (p - h)
         F.extend([(1 - p) * wl + p * Q(1, 3), (1 - h) * wh + h * Q(1, 3)])
         G.extend([p, 1 - p, h, 1 - h, C * lo - dif, C * hi + dif])
-        wl, wh = (-1 + C * (1 + lo), -1 + C * (1 + hi) + (1 + t) * p * h)
+        wl, wh = (-1 + C * (1 + lo) + lower_increment * p * h, -1 + C * (1 + hi) + (1 + t) * p * h)
         lo, hi = (p * Q(8, 3), h * Q(8, 3))
     F.append(wl)
     r0, r1 = (Q('1.2945'), Q('1.2960'))
     s0, s1 = (Q('.0655'), Q('.0673'))
+    if reset is not None:
+        r0, r1, s0, s1 = reset
     G.extend([3 * hi + wh - r0 * (1 + hi), r1 * (1 + hi) - 3 * hi - wh, lo - hi - s0 * (1 + hi), s1 * (1 + hi) - lo + hi, Q(1, 3) * hi + wh, lo + hi * Q(1, 10), hi * Q(9, 10)])
     return (F, G)
 
-def check(t, dt, stable, pr=False):
+def check(t, dt, stable, pr=False, *, seed=numerical, equations=exitpol, extra_parameters=(), axis_allowance=Q('.0007')):
     """Enclose a section for an entire parameter slab, including its implicit derivative."""
-    x, zc, V = numerical(float(t))
+    x, zc, V = seed(float(t))
     h = len(x)
     x = list(map(rational, x))
     zc = list(map(rational, zc))
-    T = [*zc, t]
-    theta = [stable] * 3 + [dt]
+    T = [*zc, t, *(value for value, _ in extra_parameters)]
+    theta = [stable] * 3 + [dt, *(width for _, width in extra_parameters)]
+    parameter_count = len(theta)
     poly = [Poly({(): c, (j,): 1}) for j, c in enumerate(x + T)]
-    F, G = exitpol(poly[:h], poly[h:])
+    F, G = equations(poly[:h], poly[h:])
     J = linear(F, range(h))
-    L = linear(F, range(h, h + 4))
+    L = linear(F, range(h, h + parameter_count))
     ra = np.vectorize(rational, otypes=[object])
     B = ra(np.linalg.inv(np.array(J, dtype=float)))
     S = ra(-B @ L)
@@ -113,14 +116,14 @@ def check(t, dt, stable, pr=False):
 
     def guardmargin(g):
         a = np.array([g.get((j,), 0) for j in range(h)], dtype=object)
-        b = np.array([g.get((j,), 0) for j in range(h, h + 4)], dtype=object)
+        b = np.array([g.get((j,), 0) for j in range(h, h + parameter_count)], dtype=object)
         return g[()] - abs(a @ S + b) @ theta - abs(a) @ rad - sum((abs(v) * prod((width[j] for j in k)) for k, v in g.items() if len(k) > 1))
     m = min(map(guardmargin, G))
     if pr:
         print('guard:', float(m), 'u width', float(width[0]), 'radMax', float(max(rad)), flush=True)
-    if m <= 0 or width[0] > Q('.0007'):
+    if m <= 0 or width[0] > axis_allowance:
         return False
-    der = np.zeros((h, h + 4), dtype=object)
+    der = np.zeros((h, h + parameter_count), dtype=object)
     for i, row in enumerate(terms):
         for k, v in row:
             for pos, j in enumerate(k):

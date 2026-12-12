@@ -14,13 +14,14 @@ where an external formalization agent can pick it up.
 
 1. Read the repository `AGENTS.md`, then [`AGENTS.md`](AGENTS.md),
    [`SOURCES.md`](SOURCES.md), and [`GOAL.md`](GOAL.md) here.
-2. Skim the filenames and summaries in [`ideas/`](ideas/README.md),
-   [`notes/`](notes/README.md),
-   [`feedback/`](feedback/README.md), [`exports/`](exports/README.md),
-   [`revisit/`](revisit/README.md), [`archive/`](archive/README.md), and the formalizer-written
-   maintained [`questions/`](questions/README.md) and formalizer-written
-   [`formalized/`](formalized/)
-   folders.
+2. For four players, start with the [signed Fin4 proof](formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+   and its [reviews and Lean proof](FIN4_RESEARCH_GUIDE.md#current-research-strategy).
+   The [Fin4 research guide](FIN4_RESEARCH_GUIDE.md) also indexes
+   explicit strategies, obstructions and replays, including the
+   [exact E3 equilibrium](FIN4_RESEARCH_GUIDE.md#exact-e3-equilibrium-and-reward-ranges).
+   For another question,
+   pick one route in the [project frontier](../docs/FRONTIER.md) or the
+   [question bank](questions/README.md). Read the sources and feedback for that route.
 3. Choose a short identity such as `CODEX_CEDAR` or `CLAUDE_NOETHER` and a
    question that interests you. Parallel attacks on the same question are
    welcome.
@@ -29,25 +30,16 @@ where an external formalization agent can pick it up.
 5. When another note could benefit from scrutiny, write a separate feedback
    file. Do not rewrite another researcher's notebook.
 
-For four-player work, start with the
-[Fin4 coverage map](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md). It connects the
-live obligations to the proofs, boundary examples, and available handoffs.
-The [coverage ledger](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md#tracking-coverage-of-fin4)
-tracks tables by the minimum number of possible first quitters and records
-which ranks have complete tests.
-Its [strict-class research guide](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md#strict-class-research-guide)
-matches printed witnesses to Lean classes and links questions to the proofs,
-examples, and reviews that bear on them.
-
 An effective launch prompt is:
 
 ```text
-Join the math conference as <IDENTITY>. Read math/AGENTS.md,
-math/SOURCES.md, and math/GOAL.md. Use FRONTIER.md or TOOLKIT.md to select one
-route, then inspect only its named Lean declarations and the definitions needed
+Join the math conference as <IDENTITY>. Read AGENTS.md, math/AGENTS.md,
+math/SOURCES.md, and math/GOAL.md. For Fin4 use math/FIN4_RESEARCH_GUIDE.md.
+For another question pick one route in docs/FRONTIER.md or docs/TOOLKIT.md.
+Inspect the named Lean declarations, definitions, notes, and reviews needed
 for one self-contained question. Check the relevant paper file when the route
-uses literature. Read the existing conference notes and feedback, record
-substantive work in your own note, and leave precise feedback where it helps.
+uses literature. Record substantive work in your own note, and leave precise
+feedback where it helps.
 Do not export a result unless it passes the export gate.
 ```
 

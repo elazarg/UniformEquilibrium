@@ -1,0 +1,43 @@
+# Both observers must change their opening probabilities on witness fourteen
+
+**Ordinary mathematical construction, [independently reviewed](../feedback/ASTRA_CLOCK_RETUNING__BOTH_OBSERVERS_MUST_CHANGE_ON_WITNESS_FOURTEEN__BY_CODEX_CADENCE.md).** At every hard W14 singleton magnitude there is a completion with no sure opening, an exact stationary uniform equilibrium, and a marked-price equilibrium from which changing the full private calendars of any three players cannot give small original regret if the retained player is either observer. In fact retaining just that observer's opening probability suffices for a positive floor. There is no conclusion for all completions.
+
+Use the printed W14 labels. Core players 0 and 1 each dislike the other. Core 0 dislikes observer 2 and likes 3; core 1 dislikes 3 and likes 2. The observers dislike each other and like both core players. Write $b(h)$ for the observer disliked by core $h$; call the other observer $g$ and the other core $k$. Use finite payoffs centered at each owner's own singleton; $G$ is the hollow singleton matrix. The live and literal Never rewards before centering are zero. All equilibrium calendars used below absorb against every unilateral replacement, so signed own levels may be restored freely. In the sure-opening exclusion after refusal we only need the cap of the refusing core bounded below by a constant independent of the construction parameter. Waiting through date $n$ then quitting gives a limiting lower bound by the minimum of zero and all its passive finite receipts, even without assuming rival absorption.
+
+The relevant sign bridge is `finFourUniformPayoff_iff_strictClasses` ([FinFourCompleteSingletonReduction.lean](../../Research/Quitting/FinFourCompleteSingletonReduction.lean)). The earlier [two-price result](ASTRA_UNRESTRICTED_FIN4__WHICH_PRICES_ONE_W14_CALENDAR_CAN_SOLVE.md) gives actual recurring 23 exits and optimal Never offers at a solved price of a hypothetical failed table. This note tests the proposed repair on a solved price with those features. It does not identify the first price at which arbitrary clocks solve a failed table. For the unrestricted terminal selection and pure deadline tests see `quittingGame_exists_uniformEquilibriumPayoff_iff_terminalNash_all_errors` ([TerminalUniformPayoffSelection.lean](../../UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean)) and `sSup_range_quittingTerminalPayoff_update_eq_pureTime` ([BehaviorPureTimeExtremality.lean](../../UniformEquilibrium/Quitting/Cycles/BehaviorPureTimeExtremality.lean)). No Lean commands were run.
+
+## A completion and its four-player return
+
+Choose $L>1+\max |G_{ij}|$ and a large $K$. In each core row give every passive nonsingleton the centered reward $-L$. Give $01$ receipt $-K$. Give every other nonsingleton containing the recipient receipt zero, except for the grand coalition.
+
+For each observer $b=b(h)$, prescribe passive payoff one on all nonsingleton rival sets containing a core. On every coalition containing both $b$ and $h$ give $b$ its passive receipt on deletion of $b$ minus $K^2$. If the only rival is the other core $k$, give $b$ its passive receipt plus one. Its remaining own-participating higher entries are the pair of observers, and the triple with $k$ and the other observer. On the pair set its receipt to $G_{bg}/q$, for $q\in[1/2,1)$ to be chosen near one.
+
+Calibrate the four unused entries at the all-half stationary product. For any row, let $W$ be the mean passive reward conditional on a nonblank rival outcome, here the unweighted average over the seven nonempty rival sets. Let $Q$ be the immediate Quit expectation, the mean over all eight rival sets. Set each core's grand receipt and each observer's receipt on the triple with $k,g$ to the unique value making $Q=W$, since each enters one term with coefficient $1/8$. Every pure deadline, including Never, now earns $W$: against stationary independent rivals its value is a convex combination of $Q,W$. This is an exact equilibrium against unrestricted behavioral replacements. The two grand core receipts are $K+8W_h$, and therefore positive for sufficiently large $K$. The two calibrated observer triple receipts will not enter any comparison below where their sign could matter.
+
+## Why no sure opening is available
+
+If observer $b$ is sure, core $h$ strictly prefers Quit irrespective of the other two actions. On rival sets containing $b$, its participating receipt is zero or the nonnegative grand receipt, and the passive receipt is $G_{hb}<0$ or $-L$. But if $h$ is sure, $b$ strictly prefers Wait by its increment $-K^2$. This excludes every opening with a sure observer, including several simultaneous sure players.
+
+Suppose instead that $h$ is sure. Then $b$ waits, leaving a two-action game between $k$ and $g=b(k)$. The gain of $k$ from joining $h$ is $-K-G_{kh}<0$ when $g$ waits and $L>0$ when $g$ quits. The gain of $g$ is one when $k$ waits and $-K^2$ when $k$ quits. The game has just one equilibrium. Its hazards are
+$$
+ y_g=(K+G_{kh})/(K+G_{kh}+L),\qquad y_k=1/(1+K^2).
+$$
+In particular $y_g\to1, y_k\to0$. The payoff of $h$ if it quits is nonpositive (the grand is impossible). With refusal, $g$ alone becomes overwhelmingly likely, yielding $G_{hg}>0$. The passive finite payoffs and the lower bound on the refusal continuation are bounded independently of $K,q$ by the choice of $L$. Hence refusal pays strictly positively for large $K$, uniformly in $q$. The argument allows every physical refusal continuation and extends by strictness and compactness to sequences of first hazards tending to sure in low-regret calendars (for fixed $K,q$).
+
+## A restriction on the opening of every low-regret calendar
+
+With $K$ fixed, each core's finite receipts have a common absolute bound $B$ independent of $q$, enlarged if needed to bound the centered Never reward. If $b$ quits surely, $h$'s one-date gain of Quit over Wait is at least $d=\min(-G_{hb},L)>0$ for every realization of the other rivals. If $b$ waits, that gain is at least $-2B$ even with an arbitrary physical continuation. The bound also compares Quit now to any full policy beginning with Wait. Choose $q<1$ large enough that $q d-2B(1-q)>0$ for both cores. Thus whenever $b$'s first hazard is at least $q$, the full regret of $h$ is bounded below by a fixed positive number times the probability that $h$ waits initially.
+
+If full regret tended to zero along these calendars, $h$ would therefore quit initially with probability tending to one. On that event $b$'s one-date gain by Wait over Quit is exactly $K^2$, uniformly over the other two rivals. The exceptional event has vanishing probability and every payoff on this fixed completion is bounded. Since $b$'s prescribed Quit probability is at least $q$, this gives a positive limiting gain by replacing just its first action with Wait. This contradiction gives a positive infimum of maximum regret on the whole restricted set, with the other three clocks and all later play completely arbitrary. The same exclusion applies after any restart of fixed positive reach in a vanishing-regret sequence by making the deviation just after survival to the restart.
+
+## The two common-price clocks
+
+Take both observers geometric of rate $q$ and both cores Never. The observers are exactly indifferent between all deadlines and Never: against the sole other observer the immediate native Quit offer is $q(G_{bg}/q)=G_{bg}$, also its passive Never offer. Each core's unpriced immediate Quit offer is zero. Its native Never payoff is
+$$
+ W_h(q)=\frac{q(1-q)(G_{h2}+G_{h3})-q^2L}{q(2-q)}.
+$$
+Increasing $q$ further if necessary gives $W_h(q)<0$ for both. Add $p_h$ to the two core receipts on $23,23h$. On the geometric pair, Never's price coefficient is $q/(2-q)$; immediate Quit has coefficient $q^2$. At the finite positive prices
+$$
+ p_h=\frac{-W_h(q)}{q/(2-q)-q^2}
+$$
+all four players are indifferent to Never, both core players are indifferent to their immediate advance, and the calendar is an exact equilibrium. Exact $23$ occurs at every surviving date with conditional probability $q^2$. At the original table both cores strictly profit by advancing to the initial date. No repair preserving even one of the two observer opening probabilities can attain arbitrarily small regret, although retuning both as in the all-half construction gives an actual original equilibrium. The calibration leaves open the necessary alternative on an arbitrary W14 completion when no sure opening is available and the four stationary indifference equations have no feasible solution.

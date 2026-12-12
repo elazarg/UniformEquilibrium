@@ -80,6 +80,9 @@ def inv(P):
     """Invert the four-dimensional chart over the rationals."""
     a = [list(row) + [Q(i == j) for j in range(4)] for i, row in enumerate(P)]
     for j in range(4):
+        if not a[j][j]:
+            pivot = next(i for i in range(j + 1, 4) if a[i][j])
+            a[j], a[pivot] = a[pivot], a[j]
         d = a[j][j]
         a[j] = [v / d for v in a[j]]
         for i in range(4):
@@ -102,13 +105,13 @@ def physical(x):
 def chart(x):
     return matvec(PI, [v - w for v, w in zip(x, base)])
 
-def step(x, t):
+def step(x, t, lower_increment=0):
     q = [1 + c / (v - c) for v in x[2:]]
     C = (1 - q[0]) * (1 - q[1])
     D = q[0] * q[1]
-    return [M * q[0], M * q[1], -1 + C * (1 + x[0]), -1 + C * (1 + x[1]) + (1 + t) * D]
+    return [M * q[0], M * q[1], -1 + C * (1 + x[0]) + lower_increment * D, -1 + C * (1 + x[1]) + (1 + t) * D]
 
-def jacobian(x, t):
+def jacobian(x, t, lower_increment=0):
     """Enclose the Jacobian of the conjugated full-date operation."""
     Y = x[2:]
     q = [1 + c / (v - c) for v in Y]
@@ -119,7 +122,7 @@ def jacobian(x, t):
         dx = [P[i][j] for i in range(4)]
         dp, dz = (dq[0] * dx[2], dq[1] * dx[3])
         dC = -(1 - q[1]) * dp - (1 - q[0]) * dz
-        cols.append(matvec(PI, [M * dp, M * dz, C * dx[0] + (1 + x[0]) * dC, C * dx[1] + (1 + x[1]) * dC + (1 + t) * (q[1] * dp + q[0] * dz)]))
+        cols.append(matvec(PI, [M * dp, M * dz, C * dx[0] + (1 + x[0]) * dC + lower_increment * (q[1] * dp + q[0] * dz), C * dx[1] + (1 + x[1]) * dC + (1 + t) * (q[1] * dp + q[0] * dz)]))
     return list(zip(*cols))
 
 def guard(x, phase):
@@ -180,7 +183,7 @@ def cone_margin(v, t, k=0.3):
             m = min(m, np.min(margin))
     return m
 
-def enter(r, s, y, t, n=26):
+def enter(r, s, y, t, n=26, lower_increment=0):
     """Carry four affine noise directions and interval remainder through the entrance."""
     val = [3 * Interval(y.mid) + (1 - Interval(y.mid)) * Interval(s.mid), Interval(0), Interval(-y.mid), (1 - Interval(y.mid)) * Interval(r.mid) - Interval(y.mid)]
     dv = chart(val)
@@ -197,9 +200,9 @@ def enter(r, s, y, t, n=26):
         B = box()
         X = physical(B)
         ok = ok & guard(X, j)
-        J = jacobian(X, t)
+        J = jacobian(X, t, lower_increment)
         p = [1 + c / (w - c) for w in X[2:]]
-        D = chart(step(physical([Interval(w) for w in v]), Interval(t.mid)))
+        D = chart(step(physical([Interval(w) for w in v]), Interval(t.mid), lower_increment))
         AA = [matvec(J, col) for col in A]
         AA[3] = [u + t.radius * w[3] * p[0] * p[1] for u, w in zip(AA[3], PI)]
         eps = [(u.radius + sum((col[i].radius for col in AA)) + sum((q.mag() * z for q, z in zip(row, eps))) + E) * (1 + E) for i, (u, row) in enumerate(zip(D, J))]

@@ -6,12 +6,8 @@ another theorem-status document.
 
 ## Bounded lookup protocol
 
-For progress on Fin4, the [coverage ledger](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md#tracking-coverage-of-fin4)
-links the first-quitter tests, reward-support counts, and counterexample reductions.
-
-For a Fin4 sign-class question, the [strict-class research guide](notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md#strict-class-research-guide)
-matches the witness label to the Lean census and points to the relevant proofs,
-known counterexamples to intermediate steps, and open questions.
+For a four-player question, use the [Fin4 research guide](FIN4_RESEARCH_GUIDE.md)
+to find the owning proof, ledger, or check before following the dependencies.
 
 1. Choose one route or deficit in `docs/FRONTIER.md` or one compiler/producer
    family in `docs/TOOLKIT.md`.
