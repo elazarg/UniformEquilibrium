@@ -3,10 +3,11 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.Order.LocalExtr
 
-/-! # Two sublevels on opposite sides of a change of minimizer sign
+/-! # Uniform descent through nested sublevel components
 
-The level used for the lower component is strictly below the infimum of witnessing
-levels. This avoids needing a component at the infimum to realize a limiting path.
+Starting at a point of large margin, follow a path to the first threshold crossing.
+The uniform passage there reaches a component one fixed step lower. On a compact
+domain no nonempty family of marked sublevels can persist under such a step.
 -/
 
 namespace Math.Topology.CriticalLevel
@@ -87,68 +88,55 @@ private theorem first_margin (hm : Continuous m) {S : Set E} {y : E} {η : ℝ}
   rw [le_antisymm hr hle]
   exact hs
 
-/-- The two paths share a point of positive margin. The upper path starts at a point
-whose value bounds the entire lower component from below. The lower path ends at a
-negative-margin minimizer of that component. -/
-theorem exists_crossing (hK : IsCompact K) (hc : Convex ℝ K)
-    (hH : Continuous H) (hm : Continuous m) (hne : ∃ x ∈ K, m x ≤ 0)
-    {η γ δ : ℝ} (hη : 0 < η) (hγ : 0 < γ) (hδ : 0 < δ)
-    (hmin : ∀ z ∈ K, IsLocalMinOn H K z → 0 ≤ m z → η < m z)
+omit [NormedSpace ℝ E] in
+/-- The high-margin path reaches a nested component one fixed step below the
+original level. This lower component again contains a point of nonpositive margin. -/
+theorem lower_component (hm : Continuous m) {η γ δ : ℝ}
+    (hη : 0 < η) (hγ : 0 < γ) (hδ : 0 < δ)
     (hpass : ∀ x ∈ K, m x = η → ∃ b y,
       JoinedIn {w | w ∈ K ∧ η / 2 ≤ m w ∧ H w ≤ H x} x b ∧
       JoinedIn {w | w ∈ K ∧ H w ≤ H x - γ} b y ∧ m y ≤ 0)
-    (hglobal : ∀ z ∈ K, IsMinOn H K z → 0 ≤ m z) :
-    ∃ (t : ℝ) (z b w : E),
-      JoinedIn {x | x ∈ K ∧ η / 2 ≤ m x ∧ H x < t + δ} z b ∧
-      JoinedIn (sublevel K H t) b w ∧ m w < 0 ∧
-      IsMinOn H (pathComponentIn (sublevel K H t) b) w ∧
-      IsMinOn H (pathComponentIn (sublevel K H t) b) z := by
-  let levels := {h : ℝ | ∃ z y, JoinedIn (sublevel K H h) z y ∧
-    IsMinOn H (pathComponentIn (sublevel K H h) z) z ∧ 0 ≤ m z ∧ m y ≤ 0}
-  obtain ⟨p, hp, hp0⟩ := hne
-  obtain ⟨u, hu, hminu⟩ := hK.exists_isMinOn ⟨p, hp⟩ hH.continuousOn
-  obtain ⟨v, _, hmaxv⟩ := hK.exists_isMaxOn ⟨p, hp⟩ hH.continuousOn
-  have hneL : levels.Nonempty := by
-    refine ⟨H v + 1, u, p, ?_, ?_, hglobal u hu hminu, hp0⟩
-    · exact (JoinedIn.of_segment_subset (hc.segment_subset hu hp)).mono
-        fun _ hx => ⟨hx, (hmaxv hx).trans_lt (lt_add_one _)⟩
-    · exact hminu.of_subset fun _ hx => (pathComponentIn_subset hx).1
-  have hbd : BddBelow levels := by
-    refine ⟨H u, ?_⟩
-    rintro _ ⟨z, _, hpz, _⟩
-    exact (hminu hpz.source_mem.1).trans hpz.source_mem.2.le
-  obtain ⟨h, ⟨z, y, hzy, hzmin, hz, hy⟩, hh⟩ := exists_lt_of_csInf_lt hneL
-    (lt_add_of_pos_right _ (lt_min hγ hδ))
+    {h : ℝ} {p z y : E} (hz : z ∈ pathComponentIn (sublevel K H h) p)
+    (hzη : η < m z) (hy : y ∈ pathComponentIn (sublevel K H h) p) (hy0 : m y ≤ 0) :
+    ∃ b a, JoinedIn {x | x ∈ K ∧ η / 2 ≤ m x ∧ H x < (h - min γ δ) + δ} z b ∧
+      JoinedIn (sublevel K H (h - min γ δ)) b a ∧ m a ≤ 0 ∧
+      pathComponentIn (sublevel K H (h - min γ δ)) b ⊆ pathComponentIn (sublevel K H h) p := by
+  change JoinedIn _ p z at hz
   let t := h - min γ δ
-  have ht : t < sInf levels := sub_lt_iff_lt_add.mpr hh
   have hth : t < h := sub_lt_self _ (lt_min hγ hδ)
   have hhδ : h ≤ t + δ := sub_le_iff_le_add.mp
     (show h - δ ≤ t from sub_le_sub_left (min_le_right γ δ) h)
-  have hzη := hmin z hzy.source_mem.1 (localMin_of_component hc hH hzy.source_mem hzmin) hz
-  obtain ⟨x, hx, hzx⟩ := first_margin hm hzy hzη.le (hy.trans hη.le)
+  obtain ⟨x, hx, hzx⟩ := first_margin hm (hz.symm.trans hy) hzη.le (hy0.trans hη.le)
   obtain ⟨b, a, hxb, hba, ha⟩ := hpass x hzx.target_mem.1.1 hx
   have hxh : H x < h := hzx.target_mem.1.2
-  have hba' : JoinedIn (sublevel K H t) b a := by
-    apply hba.mono
-    exact fun _ hr => ⟨hr.1, hr.2.trans_lt
-      ((sub_lt_sub_right hxh γ).trans_le (sub_le_sub_left (min_le_left γ δ) h))⟩
-  obtain ⟨w, hw, hwmin⟩ := exists_component_minimum hK hc hH hba'.source_mem
-  change JoinedIn _ b w at hw
   have hzb : JoinedIn {r | r ∈ sublevel K H h ∧ η / 2 ≤ m r} z b := by
     exact (hzx.mono (V := {r | r ∈ sublevel K H h ∧ η / 2 ≤ m r})
       fun _ hr => ⟨hr.1, (half_le_self hη.le).trans hr.2⟩).trans
       (hxb.mono fun _ hr => ⟨⟨hr.1, hr.2.2.trans_lt hxh⟩, hr.2.1⟩)
-  refine ⟨t, z, b, w, hzb.mono fun _ hr => ⟨hr.1.1, hr.2, hr.1.2.trans_le hhδ⟩,
-    hw, ?_, hwmin, ?_⟩
-  · by_contra! hmw
-    have htL : t ∈ levels := by
-      refine ⟨w, a, hw.symm.trans hba', ?_, hmw, ha⟩
-      rw [pathComponentIn_congr (show w ∈ pathComponentIn (sublevel K H t) b from hw)]
-      exact hwmin
-    exact ht.not_ge (csInf_le hbd htL)
-  · apply hzmin.of_subset
-    intro r hr
+  refine ⟨b, a, hzb.mono fun _ hr => ⟨hr.1.1, hr.2, hr.1.2.trans_le hhδ⟩, ?_, ha, ?_⟩
+  · exact hba.mono fun _ hr => ⟨hr.1, hr.2.trans_lt
+      ((sub_lt_sub_right hxh γ).trans_le (sub_le_sub_left (min_le_left γ δ) h))⟩
+  · intro r hr
     change JoinedIn (sublevel K H t) b r at hr
-    exact (hzb.mono fun _ hs => hs.1).trans (hr.mono fun _ hs => ⟨hs.1, hs.2.trans hth⟩)
+    exact (hz.trans (hzb.mono fun _ hs => hs.1)).trans
+      (hr.mono fun _ hs => ⟨hs.1, hs.2.trans hth⟩)
+
+omit [NormedSpace ℝ E] in
+/-- Iterating a fixed positive drop eventually puts the marked point below the minimum. -/
+theorem descent_false (hK : IsCompact K) (hH : Continuous H) {Δ : ℝ} (hΔ : 0 < Δ)
+    (P : ℝ → E → Prop) (hmem : ∀ h p, P h p → p ∈ sublevel K H h)
+    (hstep : ∀ h p, P h p → ∃ b, P (h - Δ) b) {h : ℝ} {p : E} (hp : P h p) : False := by
+  obtain ⟨u, _, hmin⟩ := hK.exists_isMinOn ⟨p, (hmem h p hp).1⟩ hH.continuousOn
+  have descend (n : ℕ) : ∃ b, P (h - n * Δ) b := by
+    induction n with
+    | zero => simpa using (show ∃ b, P h b from ⟨p, hp⟩)
+    | succ n ih =>
+      obtain ⟨b, hb⟩ := ih
+      rw [Nat.cast_succ, add_mul, one_mul, ← sub_sub]
+      exact hstep _ b hb
+  obtain ⟨n, hn⟩ := exists_nat_gt ((h - H u) / Δ)
+  obtain ⟨b, hb⟩ := descend n
+  have hb' := hmem _ b hb
+  exact (sub_lt_comm.mp ((div_lt_iff₀ hΔ).mp hn)).not_ge ((hmin hb'.1).trans hb'.2.le)
 
 end Math.Topology.CriticalLevel

@@ -62,10 +62,12 @@ Otherwise the proof reindexes the players by a nonempty `Fin n`.
    gives a differentiable function decreasing by at least the absorption
    probability at each exact equilibrium.
 4. [The degree argument](../UniformEquilibrium/Quitting/Classification/FinitePlayer/PotentialExclusion.lean)
-   excludes that function. Only normal players can have zero margin over
-   their solo rewards on this box. A player with a positive solo reward
-   is normal, and their solo-exit vector already has nonpositive minimum
-   margin. This supplies the starting point for the degree argument.
+   excludes that function. Start above its maximum, where the whole box
+   has degree one. A player with a positive solo reward is normal, so
+   the box contains their solo-exit vector and meets the region of
+   nonpositive minimum margin. Both properties persist in a nested
+   component as the level drops by a fixed positive amount. Iteration
+   would eventually give a nonempty sublevel below the minimum.
 
 The specialized proofs below share parts of the degree argument. The
 remaining open questions in the ledger concern alternative constructions.
@@ -107,16 +109,19 @@ step uses no normality assumption.
   has precisely the one-stage Nash products as zeros. When all continuation
   payoffs are strictly above the corresponding singleton rewards, the
   all-Continue root is isolated with local degree one.
-- [`exists_uniform_passage`](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Passage.lean)
-  turns descent near a singleton face into a path with a uniform drop
-  in the potential.
-- [`exists_crossing`](../MathUE/Topology/CriticalLevel.lean) gives two paths
-  meeting at a common point. [`selectedDegree_eq_of_joinedIn`](../MathUE/Topology/SelectedDegree.lean)
-  transports the degree of all roots returning to one lower component
-  on one path and the degree of the nonblank returning roots on the other.
-  Both degrees vanish at the common point, contradicting the contribution
-  of all-Continue. [`no_potential`](../MathUE/Topology/CriticalLevelDegree.lean)
-  formalizes this contradiction.
+- [`exists_uniform_passage_on`](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Passage.lean)
+  tilts the direction toward a solo-exit vector by lowering the quitter's
+  coordinate slightly. The resulting segment achieves a uniform drop
+  before reaching the zero-margin boundary.
+- [`lower_component`](../MathUE/Topology/CriticalLevel.lean) identifies a
+  nested component meeting that boundary. Along a path from the upper
+  minimizer to the marked point, [`selectedDegree_eq_of_joinedIn`](../MathUE/Topology/SelectedDegree.lean)
+  transports the degree of nonzero roots with outputs in the lower
+  component. At the minimizer the selection is empty. At the marked
+  point it still has degree zero, and all-Continue contributes one.
+- [`lower_degree_one_component`](../MathUE/Topology/CriticalLevelDegree.lean)
+  therefore preserves degree one. [`descent_false`](../MathUE/Topology/CriticalLevel.lean)
+  iterates this step in [`no_potential`](../MathUE/Topology/CriticalLevelDegree.lean).
 
 The following reductions remain useful for more explicit constructions
 and for testing the scope of individual methods. None is needed to

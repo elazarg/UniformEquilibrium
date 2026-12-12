@@ -30,7 +30,11 @@ payoff conventions. The remaining statements follow the paper's section order.
 * Section 4. `finite_endpoint`, `endpoints`, `endpoint_limit`, `paths`, `Remark6.waiting_gain`.
 * Section 5. `smooth`, `unbounded_paths`.
 * Section 6. `impossible`, `local_derivative`, `local_separation`, `degree`,
-  `component_minimum`, `minimum_degree`, `passage`.
+  `component_minimum`, `minimum_degree`, `passage`, `lower_component_step`.
+
+For the final contradiction, `Math.Topology.CriticalLevel.no_potential` starts
+above the maximum of the potential. It uses `lower_degree_one_component` with
+the same decrement at every level. The induction is in `descent_false`.
 
 The proof of Theorem 1 is in `UniformEquilibrium.Quitting.Classification.FinitePlayer.Existence`.
 Statements below identify changes of coordinates, variants and alternative proof steps.
@@ -627,8 +631,8 @@ theorem component_minimum (K : Set (State n)) (hK : IsCompact K) (hc : Convex �
   exact ⟨z, hz, hmin.closure hH.continuousOn⟩
 
 /-- Lemma 11 (`lem:min`), degree at a minimum in the component. The proof
-excludes zero margin using the local minimum bound of Lemma 12. Lean's
-critical-level argument transports all returns and nonzero returns separately. -/
+excludes zero margin using the local minimum bound of Lemma 12. The descent
+step transports the degree of the nonzero roots returning to the lower component. -/
 theorem minimum_degree [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)
     (hpot : IsQuittingRestrictedExactRootPotential r (M + 1) H)
     (h : ℝ) (b z : State n) (hb : b ∈ sublevel (quittingRestrictedBox r (M + 1)) H h)
@@ -686,8 +690,9 @@ theorem minimum_degree [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff �
       exact hzmem
 
 /-- Lemma 12 (`lem:passage`). Local minima on the box include component minima by
-`localMin_of_component`. The first path ends at the marked point. We truncate the
-second path at a zero of the margin by the intermediate value theorem. -/
+`localMin_of_component`. Tilt the solo reward vector by lowering its owner's
+coordinate. The marked point separates the high-margin part of the segment from
+the part with a guaranteed drop, ending at zero margin. -/
 theorem passage [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)
     (hpot : IsQuittingRestrictedExactRootPotential r (M + 1) H) :
     let K := quittingRestrictedBox r (M + 1)
@@ -695,21 +700,36 @@ theorem passage [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)
       (∀ z ∈ K, IsLocalMinOn H K z → 0 ≤ soloMargin r z → η < soloMargin r z) ∧
       ∀ x ∈ K, soloMargin r x = η → ∃ b y,
         JoinedIn {w | w ∈ K ∧ η / 2 ≤ soloMargin r w ∧ H w ≤ H x} x b ∧
-        JoinedIn {w | w ∈ K ∧ H w ≤ H x - γ} b y ∧ soloMargin r y = 0 := by
-  obtain ⟨η, γ, hη, hγ, hmin, hp⟩ :=
-    exists_uniform_passage_on r hr (QuittingFinite.restricted_passageBox r hr) hH hpot
-  refine ⟨η, γ, hη, hγ, hmin, ?_⟩
-  intro x hx he
-  obtain ⟨b, y, hxb, hby, hy⟩ := hp x hx he
-  have hb := (half_pos hη).le.trans hxb.target_mem.2.1
-  obtain ⟨p, hp⟩ := hby
-  obtain ⟨u, hu⟩ := intermediate_value_univ 1 0 ((continuous_soloMargin r).comp p.continuous)
-    (show (0 : ℝ) ∈ Set.Icc ((soloMargin r ∘ p) 1) ((soloMargin r ∘ p) 0) by
-      simpa using And.intro hy hb)
-  refine ⟨b, p u, hxb, ⟨pathInitialSegment p u, ?_⟩, hu⟩
-  intro a
-  rw [pathInitialSegment_apply]
-  exact hp _
+        JoinedIn {w | w ∈ K ∧ H w ≤ H x - γ} b y ∧ soloMargin r y = 0 :=
+  exists_uniform_passage_on r hr (QuittingFinite.restricted_passageBox r hr) hH hpot
+
+/-- Section 6.4, the induction step of Proposition 8. One positive decrement works for
+every level and every component of degree one meeting the nonpositive margin. The point
+marking a component is where we compute its degree. -/
+theorem lower_component_step [NeZero n] (hr : ∀ t i, |r t i| ≤ M) (hH : ContDiff ℝ 1 H)
+    (hpot : IsQuittingRestrictedExactRootPotential r (M + 1) H) :
+    let K := quittingRestrictedBox r (M + 1)
+    let P := DegreeOneComponent K H (soloMargin r) (hazardResidual r) (hazardOutput r)
+    ∃ Δ : ℝ, 0 < Δ ∧ ∀ h p, P h p → ∃ b, P (h - Δ) b ∧
+      pathComponentIn (sublevel K H (h - Δ)) b ⊆ pathComponentIn (sublevel K H h) p := by
+  intro K P
+  have hK := QuittingFinite.restricted_passageBox r hr
+  obtain ⟨η, γ, hη, hγ, hmin, hpass⟩ := passage r hr hH hpot
+  obtain ⟨δ, hδ, hsep⟩ := local_separation r M (η / 2) (half_pos hη)
+  refine ⟨min γ δ, lt_min hγ hδ, ?_⟩
+  intro h p hp
+  refine lower_degree_one_component K H (soloMargin r) (hazardResidual r) (hazardOutput r)
+    hazardCharge η γ hK.compact hK.convex hH.continuous (continuous_soloMargin r)
+    (continuous_hazardResidual r) (continuous_hazardOutput r)
+    (sub_hazardResidual_mem_cube r) (fun _ _ => hazardResidual_blank_ne_of_neg r)
+    (fun _ _ => hazardResidual_eq_snd_of_pos r) (fun x _ => hazardOutput_blank r x)
+    (fun _ _ _ hq => hazardCharge_pos r hq)
+    (fun _ hx _ hq => ⟨QuittingFinite.hazardOutput_mem_restrictedBox r hr hx hq,
+      HasExactRootDrift.hazard hpot hx hq⟩) hη hγ hmin ?_ hδ
+    (fun x hx => hsep x (hK.subset hx)) hp
+  intro x hx hm
+  obtain ⟨b, y, hxb, hby, hy⟩ := hpass x hx hm
+  exact ⟨b, y, hxb, hby, hy.le⟩
 
 end Degree
 

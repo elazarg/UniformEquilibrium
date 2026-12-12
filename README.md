@@ -47,6 +47,11 @@ whose opponents switch to a punishment if play survives that long.
 Check that the bound covers deviations that make this date reachable
 even when prescribed play would have ended earlier.
 
+For Proposition 8, follow the [descent in the level](MathUE/Topology/CriticalLevelDegree.lean).
+The lower component must again have degree one and meet the region
+where the minimum margin is nonpositive. The same positive drop must
+work at every step, so iteration eventually passes below the minimum.
+
 The general existence question for finite stochastic games remains open.
 
 ### Four-player proof

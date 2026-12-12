@@ -37,12 +37,12 @@ theorem restricted_passageBox (r : Table n) {M : ℝ} (hr : ∀ t i, |r t i| ≤
     refine ⟨ε, hε, fun x hx i hi => ?_⟩
     have hnormal := hn x hx i hi
     have hb := fun t j => (hr t j).trans (lt_add_one M).le
-    refine ⟨quittingSolo_mem_restrictedBox hb hnormal, fun z hz => ⟨?_, ?_⟩⟩
+    refine ⟨quittingSolo_mem_restrictedBox hb hnormal, fun z hz τ hτ => ⟨?_, ?_⟩⟩
     · intro j
       by_cases hj : j = i
       · subst j
         rw [Function.update_self]
-        exact hb (quittingSingletonTerminal i) i
+        exact abs_solo_sub_le r hr i hτ
       · rw [Function.update_of_ne hj]
         exact hz.1 j
     · intro j hj
@@ -51,6 +51,16 @@ theorem restricted_passageBox (r : Table n) {M : ℝ} (hr : ∀ t i, |r t i| ≤
         exact (not_lt_of_ge hnormal) hj
       rw [Function.update_of_ne hne]
       exact hz.2 j hj
+
+theorem hazardOutput_mem_restrictedBox (r : Table n) {M : ℝ} (hr : ∀ t i, |r t i| ≤ M)
+    {x q : State n} (hx : x ∈ quittingRestrictedBox r (M + 1)) (hq : hazardResidual r x q = 0) :
+    hazardOutput r x q ∈ quittingRestrictedBox r (M + 1) := by
+  have hc := hazardResidual_zero_mem_cube r hq
+  unfold hazardOutput
+  rw [quittingHazardBellmanPayoff_eq_rootSuccessorPayoff r q x hc.1 hc.2]
+  exact quittingRootSuccessorPayoff_mem_restrictedBox
+    (fun t j => (hr t j).trans (lt_add_one M).le) hx
+    ((hazardResidual_eq_zero_iff_isZeroNash r x q hc).mp hq)
 
 /-- With a positive solo payoff, no continuously differentiable potential can
 decrease by the absorption mass at every exact root of the restricted box. -/
@@ -65,11 +75,6 @@ theorem no_exactRootPotential [NeZero n] (r : Table n) {M : ℝ}
     refine ⟨quittingSoloReward r j, quittingSolo_mem_restrictedBox hb hn, ?_⟩
     have h := (le_soloMargin_iff r (x := quittingSoloReward r j)).mp le_rfl j
     exact h.trans (sub_self (solo r j)).le
-  · intro x hx q hq
-    have hc := hazardResidual_zero_mem_cube r hq
-    unfold hazardOutput
-    rw [quittingHazardBellmanPayoff_eq_rootSuccessorPayoff r q x hc.1 hc.2]
-    exact quittingRootSuccessorPayoff_mem_restrictedBox hb hx
-      ((hazardResidual_eq_zero_iff_isZeroNash r x q hc).mp hq)
+  · exact fun _ hx _ hq => hazardOutput_mem_restrictedBox r hr hx hq
 
 end GameTheory.QuittingFinite

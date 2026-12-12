@@ -14,7 +14,38 @@ noncomputable section
 
 namespace GameTheory.QuittingNormal
 
-variable {n : ℕ} [NeZero n]
+open Filter Topology
+
+variable {n : ℕ}
+
+theorem sub_hazardResidual_mem_cube (r : Table n) (x q : State n) :
+    q - hazardResidual r x q ∈ hazardCube := by
+  rw [hazardResidual, sub_sub_cancel]
+  exact hazardSelfMap_mem_cube r x q
+
+theorem HasExactRootDrift.hazard {r : Table n} {K : Set (State n)} {H : State n → ℝ}
+    (hpotential : HasExactRootDrift r K H) {x q : State n} (hx : x ∈ K)
+    (hq : hazardResidual r x q = 0) : H (hazardOutput r x q) + hazardCharge q ≤ H x := by
+  have hc := hazardResidual_zero_mem_cube r hq
+  unfold hazardOutput
+  rw [quittingHazardBellmanPayoff_eq_rootSuccessorPayoff r q x hc.1 hc.2,
+    hazardCharge_eq_absorptionMass q hc]
+  exact hpotential x hx _ ((hazardResidual_eq_zero_iff_isZeroNash r x q hc).mp hq)
+
+variable [NeZero n]
+
+theorem hazardResidual_blank_ne_of_neg (r : Table n) {x : State n}
+    (hmargin : soloMargin r x < 0) : hazardResidual r x 0 ≠ 0 := by
+  intro hblank
+  have hsolo := (hazardResidual_blank_iff r x).mp hblank
+  exact hmargin.not_ge ((le_soloMargin_iff r).mpr fun i => sub_nonneg.mpr (hsolo i))
+
+theorem hazardResidual_eq_snd_of_pos (r : Table n) {x : State n}
+    (hmargin : 0 < soloMargin r x) :
+    ∀ᶠ p : State n × State n in 𝓝 (x, 0), hazardResidual r p.1 p.2 = p.2 := by
+  apply hazardResidual_eventually_eq_snd r
+  intro i
+  exact sub_pos.mp (hmargin.trans_le ((le_soloMargin_iff r).mp le_rfl i))
 
 /-- The degree argument only needs a box admitting uniform passage, closed under
 Nash outputs and containing a point of nonpositive solo margin. -/
@@ -29,27 +60,13 @@ theorem no_exactRootPotential_on (r : Table n) {M : ℝ} (hr : ∀ t i, |r t i| 
     (hazardResidual r) (hazardOutput r) hazardCharge η γ
     hK.compact hK.convex hH.continuous (continuous_soloMargin r)
     (continuous_hazardResidual r) (continuous_hazardOutput r)
-    hanchor ?_ ?_ ?_ (fun x _ => hazardOutput_blank r x) ?_ ?_ hη hγ hmin hpass ?_
-  · intro x q
-    change q - hazardResidual r x q ∈ hazardCube
-    rw [hazardResidual, sub_sub_cancel]
-    exact hazardSelfMap_mem_cube r x q
-  · intro x _ hmargin hblank
-    have hsolo := (hazardResidual_blank_iff r x).mp hblank
-    exact hmargin.not_ge ((le_soloMargin_iff r).mpr fun i => sub_nonneg.mpr (hsolo i))
-  · intro x _ hmargin
-    apply hazardResidual_eventually_eq_snd r
-    intro i
-    exact sub_pos.mp (hmargin.trans_le ((le_soloMargin_iff r).mp le_rfl i))
-  · intro x _ q hq hnonzero
-    exact hazardCharge_pos r hq hnonzero
-  · intro x hx q hq
-    refine ⟨hclosed x hx q hq, ?_⟩
-    have hc := hazardResidual_zero_mem_cube r hq
-    unfold hazardOutput
-    rw [quittingHazardBellmanPayoff_eq_rootSuccessorPayoff r q x hc.1 hc.2,
-      hazardCharge_eq_absorptionMass q hc]
-    exact hpotential x hx _ ((hazardResidual_eq_zero_iff_isZeroNash r x q hc).mp hq)
+    hanchor (sub_hazardResidual_mem_cube r) (fun _ _ => hazardResidual_blank_ne_of_neg r)
+    (fun _ _ => hazardResidual_eq_snd_of_pos r) (fun x _ => hazardOutput_blank r x)
+    (fun _ _ _ hq => hazardCharge_pos r hq)
+    (fun x hx q hq => ⟨hclosed x hx q hq, hpotential.hazard hx hq⟩) hη hγ hmin ?_ ?_
+  · intro x hx hm
+    obtain ⟨b, y, hxb, hby, hy⟩ := hpass x hx hm
+    exact ⟨b, y, hxb, hby, hy.le⟩
   · intro ξ hξ
     obtain ⟨δ, hδ, hd⟩ := hazardCharge_uniform_lower_bound r M ξ hξ
     exact ⟨δ, hδ, fun x hx => hd x (hK.subset hx)⟩
