@@ -16,6 +16,7 @@ class TargetTests(unittest.TestCase):
             "Experiments/Base/Probe.lean": "+Experiments.Base.Probe",
             "Literature/Paper.lean": "+Literature.Paper",
             "MathUE/Tool.lean": "+MathUE.Tool",
+            "Paper.lean": "+Paper",
             "Research/Probe.lean": "+Research.Probe",
             "Theorems/Result.lean": "+Theorems.Result",
             "UniformEquilibrium/Game.lean": "+UniformEquilibrium.Game",

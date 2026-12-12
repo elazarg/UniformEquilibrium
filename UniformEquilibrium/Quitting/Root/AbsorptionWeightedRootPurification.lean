@@ -201,12 +201,11 @@ theorem abs_quittingRootAbsorptionMass_sub_le_sum_quitProbability
           -((first who true).toReal - (second who true).toReal) := by linarith
       rw [heq, abs_neg]
 
-/-- For four players and `ρ ≤ 1/8`, weighted support purification retains at
-least half of the original row absorption. -/
-theorem finFour_half_absorption_le_supportPurifiedRoot
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
-    (tail : Payoff (Fin 4)) (root : Fin 4 → PMF Bool) {B ρ : ℝ}
-    (hB : 0 < B) (hρ : 0 < ρ) (hρmax : ρ ≤ 1 / 8)
+/-- The sum of the coordinate perturbations costs at most half the absorption. -/
+theorem half_absorption_le_supportPurifiedRoot
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
+    (tail : Payoff ι) (root : ι → PMF Bool) {B ρ : ℝ}
+    (hB : 0 < B) (hρ : 0 < ρ) (hρmax : Fintype.card ι * ρ ≤ 1 / 2)
     (hregret : ∀ who, quittingRootCoordinateNashDefect reward tail root who ≤
       B * ρ ^ 2 * quittingRootAbsorptionMass root) :
     quittingRootAbsorptionMass root / 2 ≤
@@ -216,30 +215,28 @@ theorem finFour_half_absorption_le_supportPurifiedRoot
     reward tail root hB hρ hregret
   have habs := abs_quittingRootAbsorptionMass_sub_le_sum_quitProbability
     root (quittingSupportPurifiedRoot reward tail (B * ρ) root)
-  have hsum : (∑ who : Fin 4,
+  have hsum : (∑ who : ι,
       |(root who true).toReal -
         (quittingSupportPurifiedRoot reward tail (B * ρ) root who true).toReal|) ≤
-      4 * (ρ * quittingRootAbsorptionMass root) := by
+      Fintype.card ι * (ρ * quittingRootAbsorptionMass root) := by
     calc
-      _ ≤ ∑ _who : Fin 4, ρ * quittingRootAbsorptionMass root :=
+      _ ≤ ∑ _who : ι, ρ * quittingRootAbsorptionMass root :=
         Finset.sum_le_sum fun who _ ↦ by simpa [abs_sub_comm] using hclose who
       _ = _ := by simp
   have ha := quittingRootAbsorptionMass_nonneg root
   rw [abs_le] at habs
-  nlinarith
+  linarith [mul_le_mul_of_nonneg_right hρmax ha]
 
-/-- For four players, simultaneous weighted purification is support-local
-`13Bρ` Nash at the original annotation. The constant uses only the three
-opponents of the tested player. -/
-theorem finFour_isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
-    (tail : Payoff (Fin 4)) (root : Fin 4 → PMF Bool) {B ρ : ℝ}
+/-- Weighted purification incurs a support error linear in the number of opponents. -/
+theorem isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
+    (tail : Payoff ι) (root : ι → PMF Bool) {B ρ : ℝ}
     (hB : 0 < B) (hρ : 0 < ρ)
     (hreward : ∀ terminal player, |reward terminal player| ≤ B)
     (htail : ∀ player, |tail player| ≤ B)
     (hregret : ∀ who, quittingRootCoordinateNashDefect reward tail root who ≤
       B * ρ ^ 2 * quittingRootAbsorptionMass root) :
-    IsQuittingRootSupportApproxNash reward tail (13 * B * ρ)
+    IsQuittingRootSupportApproxNash reward tail ((4 * (Fintype.card ι : ℝ) - 3) * B * ρ)
       (quittingSupportPurifiedRoot reward tail (B * ρ) root) := by
   let purified := quittingSupportPurifiedRoot reward tail (B * ρ) root
   have hclose := supportPurifiedRoot_coordinate_close_of_weighted_regret
@@ -249,7 +246,7 @@ theorem finFour_isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
     linarith [quittingStationaryContinueMass_nonneg root]
   intro who
   have htv : quittingRootOpponentTVSum purified root who ≤
-      3 * (ρ * quittingRootAbsorptionMass root) := by
+      ((Fintype.card ι : ℝ) - 1) * (ρ * quittingRootAbsorptionMass root) := by
     unfold quittingRootOpponentTVSum
     calc
       _ ≤ ∑ _other ∈ Finset.univ.erase who,
@@ -258,21 +255,27 @@ theorem finFour_isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
         intro other _
         rw [Math.Probability.pmfTV_bool_eq_abs_apply_true]
         simpa [purified] using hclose other
-      _ = _ := by simp
+      _ = _ := by
+        have hpos : 1 ≤ Fintype.card ι := Fintype.card_pos_iff.mpr ⟨who⟩
+        simp [Nat.cast_sub hpos]
   have hdiff := abs_quittingRootEndpointDifference_sub_le_opponentTVSum
     reward tail purified root who hreward htail
   have hdiffBound :
       |quittingRootEndpointDifference reward tail purified who -
-        quittingRootEndpointDifference reward tail root who| ≤ 12 * B * ρ := by
+        quittingRootEndpointDifference reward tail root who| ≤
+      (4 * (Fintype.card ι : ℝ) - 4) * B * ρ := by
     refine hdiff.trans ?_
     have hrhoa : ρ * quittingRootAbsorptionMass root ≤ ρ :=
       mul_le_of_le_one_right hρ.le habsUpper
     calc
       4 * B * quittingRootOpponentTVSum purified root who ≤
-          4 * B * (3 * (ρ * quittingRootAbsorptionMass root)) :=
+          4 * B * (((Fintype.card ι : ℝ) - 1) * (ρ * quittingRootAbsorptionMass root)) :=
         mul_le_mul_of_nonneg_left htv (by positivity)
-      _ = 12 * B * (ρ * quittingRootAbsorptionMass root) := by ring
-      _ ≤ 12 * B * ρ := mul_le_mul_of_nonneg_left hrhoa (by positivity)
+      _ = (4 * (Fintype.card ι : ℝ) - 4) * B * (ρ * quittingRootAbsorptionMass root) := by ring
+      _ ≤ (4 * (Fintype.card ι : ℝ) - 4) * B * ρ := by
+        have hpos : 1 ≤ (Fintype.card ι : ℝ) := by
+          exact_mod_cast (show 1 ≤ Fintype.card ι from Fintype.card_pos_iff.mpr ⟨who⟩)
+        exact mul_le_mul_of_nonneg_left hrhoa (mul_nonneg (by linarith) hB.le)
   constructor
   · intro hquit
     have hnotBad : ¬IsQuittingRootBadQuitAt reward tail (B * ρ) root who := by
@@ -308,5 +311,32 @@ theorem finFour_isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
       linarith
     rw [abs_le] at hdiffBound
     nlinarith [hrootBound]
+
+theorem finFour_half_absorption_le_supportPurifiedRoot
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (tail : Payoff (Fin 4)) (root : Fin 4 → PMF Bool) {B ρ : ℝ}
+    (hB : 0 < B) (hρ : 0 < ρ) (hρmax : ρ ≤ 1 / 8)
+    (hregret : ∀ who, quittingRootCoordinateNashDefect reward tail root who ≤
+      B * ρ ^ 2 * quittingRootAbsorptionMass root) :
+    quittingRootAbsorptionMass root / 2 ≤
+      quittingRootAbsorptionMass
+        (quittingSupportPurifiedRoot reward tail (B * ρ) root) := by
+  exact half_absorption_le_supportPurifiedRoot reward tail root hB hρ
+    (by norm_num; linarith) hregret
+
+theorem finFour_isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (tail : Payoff (Fin 4)) (root : Fin 4 → PMF Bool) {B ρ : ℝ}
+    (hB : 0 < B) (hρ : 0 < ρ)
+    (hreward : ∀ terminal player, |reward terminal player| ≤ B)
+    (htail : ∀ player, |tail player| ≤ B)
+    (hregret : ∀ who, quittingRootCoordinateNashDefect reward tail root who ≤
+      B * ρ ^ 2 * quittingRootAbsorptionMass root) :
+    IsQuittingRootSupportApproxNash reward tail (13 * B * ρ)
+      (quittingSupportPurifiedRoot reward tail (B * ρ) root) := by
+  have h := isSupportApproxNash_supportPurifiedRoot_of_weighted_regret
+    reward tail root hB hρ hreward htail hregret
+  norm_num at h
+  exact h
 
 end GameTheory

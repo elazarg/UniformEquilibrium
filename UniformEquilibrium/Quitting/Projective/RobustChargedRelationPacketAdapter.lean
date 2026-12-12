@@ -8,9 +8,11 @@ noncomputable section
 
 namespace GameTheory
 
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
 open Maths.ChargedPathBudget _root_.Math.Probability
 
-variable {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
+variable {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
 variable {tolerance bound chargeTarget : ℝ}
 
 /-- Every literal robust relation path is a floor-free weighted packet. The
@@ -70,7 +72,7 @@ theorem quittingRobustChargedPathToFloorFreePacket_charge_eq {source target}
 def QuittingFloorFreeAbsorptionWeightedForwardPacket.robustStateAt
     (packet : QuittingFloorFreeAbsorptionWeightedForwardPacket reward
       (quittingForwardPacketCoordinateBox bound) tolerance chargeTarget)
-    (time : ℕ) : QuittingRobustChargedState (Fin 4) bound :=
+    (time : ℕ) : QuittingRobustChargedState ι bound :=
   ⟨packet.value (min time packet.horizon),
     packet.value_mem _ (Nat.min_le_right _ _)⟩
 
@@ -87,7 +89,7 @@ def QuittingFloorFreeAbsorptionWeightedForwardPacket.robustEdgeAt
       (quittingForwardPacketCoordinateBox bound) tolerance chargeTarget)
     (time : ℕ) (htime : time < packet.horizon) :
     QuittingRobustChargedEdge reward tolerance bound := by
-  let data : QuittingRobustChargedEdgeData (Fin 4) bound :=
+  let data : QuittingRobustChargedEdgeData ι bound :=
     ((packet.robustStateAt time, quittingSimplexOfRoot (packet.roots time)),
       packet.robustStateAt (time + 1))
   refine ⟨data, ?_⟩

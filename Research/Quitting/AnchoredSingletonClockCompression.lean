@@ -25,6 +25,11 @@ stage atom.  The replacement keeps all opponents, every off-date owner
 behavior, the post-date live roots, and the owner's unrestricted continuation
 best-response cap exactly unchanged.
 
+The participation estimate also gives a sufficient condition for positive
+singleton atoms on the original profile. For four players the explicit
+common floor is `(1 - u)^3 * (p / 2)` when each player has participation at
+least `p > 0` and hazards are at most `u < 1` on rows of reach at least `p / 2`.
+
 This is a probability-law compression only.  It asserts no equilibrium,
 near-minimality, debt, convergence, or target-side root-stack property.
 -/
@@ -628,5 +633,122 @@ theorem tsum_quittingStageCoalitionMass_literalRootStack_postAnchor
     exact quittingStageCoalitionMass_literalRootStack_add_length reward roots
       terminal (anchor + offset) (quittingSingletonTerminal who)
   exact htransported.tsum_eq
+
+/-! ## From first-exit participation to an original singleton atom -/
+
+omit [DecidableEq ι] in
+/-- The owner's reached quit rate is bounded by the joint absorption at that date. -/
+theorem quittingLiveMass_mul_ownQuitRate_le_drop
+    (profile : (quittingGame reward).BehaviorProfile) (who : ι) (t : ℕ) :
+    quittingLiveMass reward profile t *
+      quittingRootQuitRates (quittingProfileLiveRoot reward profile t) who ≤
+        quittingLiveMass reward profile t - quittingLiveMass reward profile (t + 1) := by
+  rw [quittingLiveMass_succ, ← mul_one_sub]
+  apply mul_le_mul_of_nonneg_left _ (quittingLiveMass_nonneg reward profile t)
+  rw [quittingJointContinueMass_eq_product]
+  have h := quittingQuitProbability_le_absorptionMass
+    (quittingProfileLiveRoot reward profile t) who
+  rw [quittingRootAbsorptionMass, quittingStationaryContinueMass_eq_prod_continueProbability] at h
+  exact h
+
+omit [DecidableEq ι] in
+/-- Reached own hazards count all first exits involving the owner, including ties.
+Each term is bounded by the corresponding drop in joint live mass. -/
+theorem summable_quittingLiveMass_mul_ownQuitRate
+    (profile : (quittingGame reward).BehaviorProfile) (who : ι) :
+    Summable fun t => quittingLiveMass reward profile t *
+      quittingRootQuitRates (quittingProfileLiveRoot reward profile t) who := by
+  apply summable_of_sum_range_le (c := 1)
+  · intro t
+    exact mul_nonneg (quittingLiveMass_nonneg reward profile t) ENNReal.toReal_nonneg
+  intro n
+  calc
+    _ ≤ ∑ t ∈ Finset.range n,
+        (quittingLiveMass reward profile t - quittingLiveMass reward profile (t + 1)) := by
+      apply Finset.sum_le_sum
+      intro t _
+      exact quittingLiveMass_mul_ownQuitRate_le_drop profile who t
+    _ ≤ 1 := by
+      rw [Finset.sum_range_sub']
+      exact (sub_le_self _ (quittingLiveMass_nonneg reward profile n)).trans
+        (quittingLiveMass_le_one reward profile 0)
+
+/-- Above a reach cutoff, rivals' hazards at most `u` leave at least a
+`(1 - u)^(card ι - 1)` fraction of first-exit participation as singleton exits.
+The entire participation below the cutoff costs at most the cutoff itself.
+No eventual absorption, stationarity, or crossing of the cutoff is needed. -/
+theorem quittingTerminalSingletonMass_lower_of_reached_hazard_bound
+    (profile : (quittingGame reward).BehaviorProfile) (who : ι)
+    {cutoff u : ℝ} (hcut : 0 ≤ cutoff) (hu : u ≤ 1)
+    (hbound : ∀ t, cutoff ≤ quittingLiveMass reward profile t → ∀ j, j ≠ who →
+      quittingRootQuitRates (quittingProfileLiveRoot reward profile t) j ≤ u) :
+    (1 - u) ^ (Fintype.card ι - 1) *
+      ((∑' t, quittingLiveMass reward profile t *
+        quittingRootQuitRates (quittingProfileLiveRoot reward profile t) who) - cutoff) ≤
+      quittingTerminalOutcomeMass reward profile (some (quittingSingletonTerminal who)) := by
+  let S := quittingLiveMass reward profile
+  let x := fun t => quittingRootQuitRates (quittingProfileLiveRoot reward profile t)
+  let c := (1 - u) ^ (Fintype.card ι - 1)
+  let atom := fun t => quittingStageCoalitionMass reward profile t (quittingSingletonTerminal who)
+  have hc : 0 ≤ c := pow_nonneg (sub_nonneg.mpr hu) _
+  have hstep (t : ℕ) :
+      c * (S t * x t who) ≤ atom t + c * (min cutoff (S t) - min cutoff (S (t + 1))) := by
+    have hs : 0 ≤ S t := quittingLiveMass_nonneg reward profile t
+    have hmono : S (t + 1) ≤ S t := quittingLiveMass_succ_le reward profile t
+    by_cases h : cutoff ≤ S t
+    · apply le_add_of_le_of_nonneg _ (mul_nonneg hc (sub_nonneg.mpr (min_le_min_left _ hmono)))
+      have hp : c ≤ ∏ j ∈ ({who} : Finset ι)ᶜ, (1 - x t j) := by
+        have hp' := Finset.prod_le_prod₀
+          (s := ({who} : Finset ι)ᶜ) (f := fun _ => 1 - u) (g := fun j => 1 - x t j)
+          (fun _ _ => sub_nonneg.mpr hu)
+          (fun j hj => sub_le_sub_left (hbound t h j (by simpa using hj)) 1)
+        simpa [Finset.card_compl, c] using hp'
+      change _ ≤ quittingStageCoalitionMass reward profile t _
+      rw [quittingStageCoalitionMass_eq_liveMass_mul_rootCoalitionMass]
+      change _ ≤ S t * Math.PMFProduct.coalitionMass (x t) {who}
+      rw [Math.PMFProduct.coalitionMass, Finset.prod_singleton, ← mul_assoc (S t),
+        mul_comm c]
+      exact mul_le_mul_of_nonneg_left hp (mul_nonneg hs ENNReal.toReal_nonneg)
+    · rw [min_eq_right (le_of_not_ge h), min_eq_right (hmono.trans (le_of_not_ge h))]
+      apply le_add_of_nonneg_of_le
+        (quittingStageCoalitionMass_nonneg reward profile t (quittingSingletonTerminal who))
+      apply mul_le_mul_of_nonneg_left _ hc
+      exact quittingLiveMass_mul_ownQuitRate_le_drop profile who t
+  have hsum (n : ℕ) :
+      c * ((∑ t ∈ Finset.range n, S t * x t who) - cutoff) ≤
+        ∑ t ∈ Finset.range n, atom t := by
+    have h := Finset.sum_le_sum (s := Finset.range n) (fun t _ => hstep t)
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+      Finset.sum_range_sub'] at h
+    have hd : min cutoff (S 0) - min cutoff (S n) ≤ cutoff :=
+      (sub_le_self _ (le_min hcut (quittingLiveMass_nonneg reward profile n))).trans
+        (min_le_left _ _)
+    rw [mul_sub, sub_le_iff_le_add]
+    exact h.trans (add_le_add_right (mul_le_mul_of_nonneg_left hd hc) _)
+  exact le_of_tendsto_of_tendsto'
+    (((summable_quittingLiveMass_mul_ownQuitRate profile who).hasSum.tendsto_sum_nat.sub_const
+      cutoff).const_mul c)
+    (hasSum_quittingStageCoalitionMass reward profile
+      (quittingSingletonTerminal who)).tendsto_sum_nat hsum
+
+/-- For four players, a common participation floor and a hazard bound down to
+half that reach give an explicit positive lower bound for all four original
+singleton outcomes of the same profile. -/
+theorem finFour_quittingTerminalSingletonMass_floor_of_participation
+    {table : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
+    (profile : (quittingGame table).BehaviorProfile)
+    {p u : ℝ} (hp : 0 < p) (hu : u < 1)
+    (hpart : ∀ who, p ≤ ∑' t, quittingLiveMass table profile t *
+      quittingRootQuitRates (quittingProfileLiveRoot table profile t) who)
+    (hbound : ∀ t, p / 2 ≤ quittingLiveMass table profile t → ∀ j,
+      quittingRootQuitRates (quittingProfileLiveRoot table profile t) j ≤ u) :
+    0 < (1 - u) ^ 3 * (p / 2) ∧ ∀ who, (1 - u) ^ 3 * (p / 2) ≤
+      quittingTerminalOutcomeMass table profile (some (quittingSingletonTerminal who)) := by
+  have hc := pow_pos (sub_pos.mpr hu) 3
+  refine ⟨mul_pos hc (half_pos hp), fun who => ?_⟩
+  apply le_trans _ (quittingTerminalSingletonMass_lower_of_reached_hazard_bound
+    profile who (half_pos hp).le hu.le (fun t ht j _ => hbound t ht j))
+  apply mul_le_mul_of_nonneg_left _ hc.le
+  exact le_sub_iff_add_le.mpr ((add_halves p).le.trans (hpart who))
 
 end GameTheory

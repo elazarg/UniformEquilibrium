@@ -365,7 +365,8 @@ private noncomputable def screenedEndpoint
           selectedStageMass, quittingTerminalOfNonsingletonCoalition]
         using hmass.le))
 
-private theorem nonempty_cofinalSingletonPacket_of_selectedEntrance
+/-- The three nonsingleton entrances each retain their fixed source in a cofinal packet. -/
+theorem nonempty_cofinalSingletonPacket_of_selectedEntrance
     (selected : FinFourSourcePreservingSelectedEntrance source) :
     Nonempty (FinFourSourcePreservingCofinalSingletonPacket
       (.selected selected)) := by

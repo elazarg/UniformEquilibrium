@@ -14,7 +14,9 @@ where an external formalization agent can pick it up.
 
 1. Read the repository `AGENTS.md`, then [`AGENTS.md`](AGENTS.md),
    [`SOURCES.md`](SOURCES.md), and [`GOAL.md`](GOAL.md) here.
-2. For four players, start with the [signed Fin4 proof](formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+2. For all finite player counts, see the [mathematical proof](formalized/UNIFORM_EQUILIBRIUM_FOR_FINITE_QUITTING_GAMES.md)
+   and its [Lean proof and reviews](exports/README.md#finite-player-handoff).
+   For four players, start with the [signed Fin4 proof](formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
    and its [reviews and Lean proof](FIN4_RESEARCH_GUIDE.md#current-research-strategy).
    The [Fin4 research guide](FIN4_RESEARCH_GUIDE.md) also indexes
    explicit strategies, obstructions and replays, including the

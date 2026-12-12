@@ -267,6 +267,35 @@ theorem exists_uniformPayoff_of_passive_axisTriple (reward : Reward)
   let ambient := factors.certificate childCert
   exact ⟨ambient.coarse 0, ambient.isUniformEquilibriumPayoff⟩
 
+/-- If every eligible triple at this specified axis admits a passive outside
+player, a generic counterexample has a strictly positive inverse column there. -/
+theorem positive_axis_of_all_eligible_passive (reward : Reward)
+    (generic : IsFinFourGenericSingletonMatrix (quittingSingletonMatrix reward))
+    (none : ¬ ∃ target, (quittingGame reward).IsUniformEquilibriumPayoff none target)
+    (h : Player) (passive : ∀ p r o, eligibleAxisTriple (finFourSingletonSignPattern reward)
+      p h r o = true → passiveAxisTriple (finFourSingletonSignPattern reward) p h r o = true ∨
+        passiveAxisTriple (finFourSingletonSignPattern reward) r h p o = true) :
+    0 < (quittingSingletonMatrix reward).det ∧ ∃ x, (∀ i, 0 < x i) ∧
+      (quittingSingletonMatrix reward).mulVec x = axis h := by
+  by_contra missing
+  obtain ⟨_, r0, degree⟩ := finFourSingletonMatrix_standardQ_r0Degree_of_noUniform reward none
+  obtain ⟨o, ⟨root⟩⟩ := exists_positiveTripleAxisRoot_of_no_positive_full_axis_at
+    (fun i => by simp [quittingSingletonMatrix]) generic.1 generic.2.1 generic.2.2
+    r0 degree h missing
+  have different := root.pivot_ne_of_r0 r0
+  obtain ⟨p, r, ph, pr, hr, po, ro⟩ := remaining_roles different
+  let P : {i : Player // i ≠ o} := ⟨p, po⟩
+  let R : {i : Player // i ≠ o} := ⟨r, ro⟩
+  have ph' : P ≠ ⟨h, different⟩ := fun eq => ph (congrArg Subtype.val eq)
+  have pr' : P ≠ R := fun eq => pr (congrArg Subtype.val eq)
+  have hr' : (⟨h, different⟩ : {i : Player // i ≠ o}) ≠ R := fun eq => hr (congrArg Subtype.val eq)
+  rcases passive p r o (eligible_of_positiveTripleAxisRoot reward generic.1 different root
+    P R ph' pr' hr') with first | second
+  · exact none (exists_uniformPayoff_of_passive_axisTriple reward generic.1 different root
+      P R ph' pr' hr' first)
+  · exact none (exists_uniformPayoff_of_passive_axisTriple reward generic.1 different root
+      R P hr'.symm pr'.symm ph'.symm second)
+
 /-- A generic strict Fin4 counterexample with a reciprocally negative singleton
 pair has positive determinant and a full positive coordinate-axis preimage. -/
 theorem det_pos_and_exists_positive_axis_of_generic_noUniform (reward : Reward)

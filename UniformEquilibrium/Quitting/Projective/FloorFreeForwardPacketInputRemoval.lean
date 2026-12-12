@@ -14,16 +14,18 @@ noncomputable section
 
 namespace GameTheory
 
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
 open _root_.Math.Probability
 
 /-- An exact finite forward packet with only its punishment-floor field
 removed. -/
 structure QuittingFloorFreeFiniteForwardPacket
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
-    (carrier : Set (Payoff (Fin 4)))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
+    (carrier : Set (Payoff ι))
     (supportError chargeTarget : ℝ) where
-  roots : ℕ → Fin 4 → PMF Bool
-  value : ℕ → Payoff (Fin 4)
+  roots : ℕ → ι → PMF Bool
+  value : ℕ → Payoff ι
   horizon : ℕ
   value_mem : ∀ time, time ≤ horizon → value time ∈ carrier
   policy : ∀ time, time < horizon →
@@ -39,11 +41,11 @@ structure QuittingFloorFreeFiniteForwardPacket
 /-- An absorption-weighted finite forward packet with only its
 punishment-floor field removed. -/
 structure QuittingFloorFreeAbsorptionWeightedForwardPacket
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
-    (carrier : Set (Payoff (Fin 4)))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
+    (carrier : Set (Payoff ι))
     (tolerance chargeTarget : ℝ) where
-  roots : ℕ → Fin 4 → PMF Bool
-  value : ℕ → Payoff (Fin 4)
+  roots : ℕ → ι → PMF Bool
+  value : ℕ → Payoff ι
   horizon : ℕ
   value_mem : ∀ time, time ≤ horizon → value time ∈ carrier
   bellman : ∀ time, time < horizon → ∀ player,
@@ -62,7 +64,7 @@ structure QuittingFloorFreeAbsorptionWeightedForwardPacket
 /-- Exact floor-free packets of every positive accuracy and nonnegative
 charge in one box fixed before both parameters. -/
 def HasFloorFreeExactFiniteForwardPackets
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) : Prop :=
   ∀ supportError, 0 < supportError → ∀ chargeTarget, 0 ≤ chargeTarget →
     Nonempty (QuittingFloorFreeFiniteForwardPacket reward
@@ -71,7 +73,7 @@ def HasFloorFreeExactFiniteForwardPackets
 /-- Weighted floor-free packets of every positive tolerance and nonnegative
 charge in one box fixed before both parameters. -/
 def HasFloorFreeAbsorptionWeightedFiniteForwardPackets
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) : Prop :=
   ∀ tolerance, 0 < tolerance → ∀ chargeTarget, 0 ≤ chargeTarget →
     Nonempty (QuittingFloorFreeAbsorptionWeightedForwardPacket reward
@@ -79,8 +81,8 @@ def HasFloorFreeAbsorptionWeightedFiniteForwardPackets
 
 /-- Forget the punishment floors of an exact packet. -/
 def QuittingFiniteForwardPacket.forgetPunishmentFloor
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))} {supportError chargeTarget : ℝ}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)} {supportError chargeTarget : ℝ}
     (packet : QuittingFiniteForwardPacket reward carrier supportError chargeTarget) :
     QuittingFloorFreeFiniteForwardPacket reward carrier
       supportError chargeTarget := {
@@ -94,8 +96,8 @@ def QuittingFiniteForwardPacket.forgetPunishmentFloor
 
 /-- Forget the punishment floors of a weighted packet. -/
 def QuittingAbsorptionWeightedForwardPacket.forgetPunishmentFloor
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))} {tolerance chargeTarget : ℝ}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)} {tolerance chargeTarget : ℝ}
     (packet : QuittingAbsorptionWeightedForwardPacket reward carrier
       tolerance chargeTarget) :
     QuittingFloorFreeAbsorptionWeightedForwardPacket reward carrier
@@ -111,8 +113,8 @@ def QuittingAbsorptionWeightedForwardPacket.forgetPunishmentFloor
 /-- Delete initial construction rows from an exact floor-free packet once
 the retained endpoint floors and suffix charge have been proved. -/
 def QuittingFloorFreeFiniteForwardPacket.dropInitialRows
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)}
     {oldError newError oldCharge requested : ℝ}
     (packet : QuittingFloorFreeFiniteForwardPacket reward carrier
       oldError oldCharge)
@@ -143,8 +145,8 @@ def QuittingFloorFreeFiniteForwardPacket.dropInitialRows
 /-- Delete initial construction rows from a weighted floor-free packet once
 the retained endpoint floors and suffix charge have been proved. -/
 def QuittingFloorFreeAbsorptionWeightedForwardPacket.dropInitialRows
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)}
     {oldTolerance newTolerance oldCharge requested : ℝ}
     (packet : QuittingFloorFreeAbsorptionWeightedForwardPacket reward carrier
       oldTolerance oldCharge)
@@ -176,8 +178,9 @@ def QuittingFloorFreeAbsorptionWeightedForwardPacket.dropInitialRows
   chargeTarget_le := by
     simpa only [Finset.sum_Ico_eq_sum_range] using hcharge }
 
+omit [DecidableEq ι] in
 private theorem burnIn_le_horizon_and_requested_le_suffixCharge
-    (roots : ℕ → Fin 4 → PMF Bool) {L horizon : ℕ} {requested : ℝ}
+    (roots : ℕ → ι → PMF Bool) {L horizon : ℕ} {requested : ℝ}
     (hrequested : 0 ≤ requested)
     (htotal : requested + (L : ℝ) ≤
       ∑ time ∈ Finset.range horizon,
@@ -223,7 +226,7 @@ private theorem burnIn_le_horizon_and_requested_le_suffixCharge
 /-- A fixed burn-in length turns one exact floor-free packet with `L` units
 of extra requested charge into a floor-bearing packet in the same box. -/
 def QuittingFloorFreeFiniteForwardPacket.toFiniteForwardPacket
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
     {M B oldError newError requested : ℝ} {L : ℕ}
     (packet : QuittingFloorFreeFiniteForwardPacket reward
       (quittingForwardPacketCoordinateBox B) oldError
@@ -285,7 +288,7 @@ def QuittingFloorFreeFiniteForwardPacket.toFiniteForwardPacket
 /-- A fixed burn-in length turns one weighted floor-free packet with `L`
 units of extra requested charge into a floor-bearing packet in the same box. -/
 def QuittingFloorFreeAbsorptionWeightedForwardPacket.toWeightedForwardPacket
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
     {M B oldTolerance newTolerance requested : ℝ} {L : ℕ}
     (packet : QuittingFloorFreeAbsorptionWeightedForwardPacket reward
       (quittingForwardPacketCoordinateBox B) oldTolerance
@@ -375,8 +378,8 @@ def QuittingFloorFreeAbsorptionWeightedForwardPacket.toWeightedForwardPacket
 /-- The exact suffix constructor exposes its retained horizon, roots, and
 values literally. -/
 theorem QuittingFloorFreeFiniteForwardPacket.dropInitialRows_spec
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)}
     {oldError newError oldCharge requested : ℝ}
     (packet : QuittingFloorFreeFiniteForwardPacket reward carrier
       oldError oldCharge)
@@ -398,8 +401,8 @@ theorem QuittingFloorFreeFiniteForwardPacket.dropInitialRows_spec
 /-- The weighted suffix constructor exposes its retained horizon, roots, and
 values literally. -/
 theorem QuittingFloorFreeAbsorptionWeightedForwardPacket.dropInitialRows_spec
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)}
     {oldTolerance newTolerance oldCharge requested : ℝ}
     (packet : QuittingFloorFreeAbsorptionWeightedForwardPacket reward carrier
       oldTolerance oldCharge)
@@ -424,7 +427,7 @@ theorem QuittingFloorFreeAbsorptionWeightedForwardPacket.dropInitialRows_spec
 /-- A floor-bearing exact producer remains a producer after its floor fields
 are forgotten. -/
 theorem hasFloorFreeExactFiniteForwardPackets_of_exact
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) (hexact : HasExactFiniteForwardPackets reward B) :
     HasFloorFreeExactFiniteForwardPackets reward B := by
   intro supportError herror chargeTarget hcharge
@@ -434,7 +437,7 @@ theorem hasFloorFreeExactFiniteForwardPackets_of_exact
 /-- Under normality, a floor-free exact producer supplies the omitted floors
 after a fixed burn-in without enlarging its box. -/
 theorem hasExactFiniteForwardPackets_of_floorFree
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     {M B : ℝ} (hM : 0 < M)
     (hreward : ∀ terminal player, |reward terminal player| ≤ M)
     (hnormal : ∀ player, IsQuittingNormalPlayer reward player)
@@ -465,7 +468,7 @@ theorem hasExactFiniteForwardPackets_of_floorFree
 /-- In a normal game, exact floor-free and floor-bearing production are
 equivalent in each supplied coordinate box. -/
 theorem hasFloorFreeExactFiniteForwardPackets_iff_exact
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     {M B : ℝ} (hM : 0 < M)
     (hreward : ∀ terminal player, |reward terminal player| ≤ M)
     (hnormal : ∀ player, IsQuittingNormalPlayer reward player) :
@@ -479,7 +482,7 @@ theorem hasFloorFreeExactFiniteForwardPackets_iff_exact
 /-- A floor-bearing weighted producer remains a producer after its floor
 fields are forgotten. -/
 theorem hasFloorFreeAbsorptionWeightedFiniteForwardPackets_of_weighted
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) (hweighted : HasAbsorptionWeightedFiniteForwardPackets reward B) :
     HasFloorFreeAbsorptionWeightedFiniteForwardPackets reward B := by
   intro tolerance htolerance chargeTarget hcharge
@@ -489,7 +492,7 @@ theorem hasFloorFreeAbsorptionWeightedFiniteForwardPackets_of_weighted
 /-- Under normality, a floor-free weighted producer supplies the omitted
 floors after a fixed burn-in without enlarging its box. -/
 theorem hasAbsorptionWeightedFiniteForwardPackets_of_floorFree
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     {M B : ℝ} (hM : 0 < M)
     (hreward : ∀ terminal player, |reward terminal player| ≤ M)
     (hnormal : ∀ player, IsQuittingNormalPlayer reward player)
@@ -532,7 +535,7 @@ theorem hasAbsorptionWeightedFiniteForwardPackets_of_floorFree
 /-- In a normal game, weighted floor-free and floor-bearing production are
 equivalent in each supplied coordinate box. -/
 theorem hasFloorFreeAbsorptionWeightedFiniteForwardPackets_iff_weighted
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     {M B : ℝ} (hM : 0 < M)
     (hreward : ∀ terminal player, |reward terminal player| ≤ M)
     (hnormal : ∀ player, IsQuittingNormalPlayer reward player) :

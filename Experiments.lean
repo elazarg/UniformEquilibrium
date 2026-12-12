@@ -1,5 +1,6 @@
 import Experiments.Base.SemanticFinalRegimeArithmetic
 import Experiments.RealQuantifierEliminationRegression
+import Experiments.Quitting.NativeW7RepeatedPair
 import Experiments.Quitting.WithdrawalExecutableSmoke
 import Experiments.certsearch.block_pair.K11
 import Experiments.counterexample_search.BlockPeriodicMultiVisit

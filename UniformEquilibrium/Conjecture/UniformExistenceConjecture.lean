@@ -33,10 +33,10 @@ Games*, MOR 24(3):669-698, 1999; verified against Solan's own doctoral
 dissertation, the MOR journal PDF itself unread), and various
 structured classes.  The general `n`-player case is open.
 
-The finite-quitting case is stated separately in
-`Quitting.Conjecture.Basic`. Discharging it would **not** discharge this file:
-quitting games are a strict subclass, and no reduction from arbitrary finite
-stochastic games to them is known.
+The finite-quitting theorem `quittingGame_exists_uniformEquilibriumPayoff` in
+`UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean`
+uses a single live state and binary actions. No reduction from arbitrary
+finite stochastic games to that setting is known.
 
 ## Scope: action sets are state-independent
 
@@ -136,7 +136,7 @@ two-player zero-sum games (Mertens–Neyman 1981), two-player games
 (Vieille 2000), three-player absorbing games (Solan, *Three-Player Absorbing
 Games*, MOR 24(3):669-698, 1999; verified against Solan's own doctoral
 dissertation, the MOR journal PDF itself unread), and various
-structured classes (recursive games, quitting games under conditions).  The
+structured classes (recursive games, finite quitting games).  The
 general n-player case is open. Given the quantitative conjecture as a
 hypothesis, this theorem derives the equivalent semantic statement without
 weakening it. -/

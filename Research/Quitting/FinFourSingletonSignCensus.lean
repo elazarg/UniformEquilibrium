@@ -665,6 +665,38 @@ theorem canonicalCode_mem_strictClasses_of_survives (pattern : StrictSignPattern
 private def patternOfPackedRows (code : Nat) (i j : Player) : Bool :=
   if i == j then false else (code / 16 ^ (3 - i.val) % 16).testBit j.val
 
+/-- The canonical packed rows describe the signs in one simultaneous ordering. -/
+theorem exists_equiv_packedRows_of_mem_strictClasses (pattern : StrictSignPattern)
+    (diagonal : ∀ i, pattern i i = false) (mem : canonicalCode pattern ∈ strictClasses) :
+    ∃ e : Player ≃ Player, ∀ i j, pattern (e i) (e j) =
+      ((canonicalCode pattern / 16 ^ (3 - i.val) % 16).testBit j.val) := by
+  obtain start | ⟨order, ho, code⟩ := foldl_min_attained (orderedCode pattern) playerOrders 65535
+  · change canonicalCode pattern = 65535 at start
+    rw [start] at mem
+    exact False.elim ((by decide : 65535 ∉ strictClasses) mem)
+  change canonicalCode pattern = orderedCode pattern order at code
+  have h0 := orderedRowMask_lt pattern order order.first
+  have h1 := orderedRowMask_lt pattern order order.second
+  have h2 := orderedRowMask_lt pattern order order.third
+  have h3 := orderedRowMask_lt pattern order order.fourth
+  have masks (i : Player) : canonicalCode pattern / 16 ^ (3 - i.val) % 16 =
+      orderedRowMask pattern order (order.label i) := by
+    rw [code]
+    dsimp only [orderedCode, packRowMasks]
+    fin_cases i
+    · change _ / 4096 % 16 = orderedRowMask pattern order order.first
+      omega
+    · change _ / 256 % 16 = orderedRowMask pattern order order.second
+      omega
+    · change _ / 16 % 16 = orderedRowMask pattern order order.third
+      omega
+    · change _ / 1 % 16 = orderedRowMask pattern order order.fourth
+      omega
+  refine ⟨order.equiv ho, fun i j => ?_⟩
+  rw [masks, orderedRowMask_bit]
+  change pattern (order.label i) (order.label j) = positive pattern (order.label i) (order.label j)
+  by_cases eq : order.label i = order.label j <;> simp [positive, eq, diagonal]
+
 private def classIsRealized (screen : StrictSignPattern → Bool) (code : Nat) : Bool :=
   let pattern := patternOfPackedRows code
   screen pattern && canonicalCode pattern == code

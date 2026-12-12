@@ -49,12 +49,15 @@ The production proof uses the original payoff coordinates. Its main
 steps can be read independently.
 
 1. [The four-player existence theorem](../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean)
-   obtains the smooth potential from failure and calls
-   `GameTheory.FourPlayer.no_exactRootPotential`.
-2. [The clipped hazard equation](../UniformEquilibrium/Quitting/Classification/FourPlayer/HazardField.lean)
+   derives normality under hypothetical failure and applies
+   [existence for every finite nonempty set of normal players](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Existence.lean).
+   The [potential from failure](../UniformEquilibrium/Quitting/Projective/NormalFailurePotential.lean)
+   and its [exclusion](../UniformEquilibrium/Quitting/Classification/NormalPlayer/PotentialExclusion.lean)
+   work in every positive finite dimension.
+2. [The clipped hazard equation](../UniformEquilibrium/Quitting/Classification/NormalPlayer/HazardField.lean)
    identifies the roots and bounds absorption away from zero on a
    region strictly above singleton rewards.
-3. [Uniform passage](../UniformEquilibrium/Quitting/Classification/FourPlayer/Passage.lean)
+3. [Uniform passage](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Passage.lean)
    gives a path to a nonpositive singleton margin with a uniform drop.
 4. [The two paths](../MathUE/Topology/CriticalLevel.lean) meet at a point
    where [transport of degree](../MathUE/Topology/SelectedDegree.lean)

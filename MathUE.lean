@@ -261,6 +261,7 @@ import Maths
 import MathUE.Probability.DiscountedBackwardRecursion
 import MathUE.DivergentChargeRecurrence
 import MathUE.SummableChargeSurvival
+import MathUE.SummableWord
 import Maths.Graph.EdgeGraph
 import MathUE.DirectedTransport.FiniteInequality.Nonnegative
 import MathUE.DirectedTransport.FiniteInequality.Perturbation

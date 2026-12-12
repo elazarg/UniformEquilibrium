@@ -66,8 +66,9 @@ quits, active play continues with stage reward zero.
 
 The model is defined in
 [`UniformEquilibrium/ProofView/Concepts/Stochastic/Models/Quitting/Game.lean`](../UniformEquilibrium/ProofView/Concepts/Stochastic/Models/Quitting/Game.lean).
-The open quitting proposition concerns the live state `none`; absorbed states
-are already solved by the generic absorbing-state result.
+The [finite quitting theorem](../UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean)
+concerns the live state `none`. The generic absorbing-state result covers
+the other initial states.
 
 ## Terminal payoff and finite averages
 

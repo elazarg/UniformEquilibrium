@@ -12,6 +12,7 @@ LIBRARY_ROOTS = frozenset(
         "Experiments",
         "Literature",
         "MathUE",
+        "Paper",
         "Research",
         "Theorems",
         "UniformEquilibrium",

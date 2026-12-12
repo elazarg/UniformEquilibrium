@@ -10,11 +10,12 @@ import UniformEquilibrium.Conjecture.UniformExistenceConjecture
 /-!
 # The finite-quitting conjecture
 
-Every finite quitting game is conjectured to have a uniform-equilibrium
-payoff. This file records the conjecture as a definition of a proposition and
-does not assume a proof.
+This file defines the proposition for a fixed reward table.
+`quittingGame_exists_uniformEquilibriumPayoff` in
+`UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean`
+proves it for every table using a restricted continuation box and Brouwer degree.
 
-## What reaches the target
+## Limits of alternative constructions
 
 `exists_uniformEquilibriumPayoff_of_zeroSolo_or_admissibleCycle` proves that a
 weight has a uniform-equilibrium payoff as soon as it is zero-solo *or* admits
@@ -25,10 +26,7 @@ quantifies over all behavior strategies.
 Those two cases are **not** exhaustive.
 `not_forall_isQuittingZeroSolo_or_hasAdmissibleAbsorbingQuittingCycle` in
 `UniformEquilibrium/Quitting/Boundary/Repair/DisjunctionCounterexample.lean`
-refutes the disjunction outright, on
-the two-coordinate weight quoted in the conjecture's own docstring below.  So
-the conjecture remains a separate open proposition rather than being reduced
-to a false completeness premise.
+refutes the disjunction on the two-coordinate weight in the docstring below.
 
 What is proved about exhaustiveness is weaker and precisely scoped:
 `quittingCycle_zeroSolo_or_admissible_or_isolatedNegative` gives a
@@ -44,13 +42,8 @@ zero-solo game has no such package at accuracy `1/2`.  The canonical boundary
 module records a persistent-live zero-solo branch versus a supplied package
 producer without claiming that this disjunction is exhaustive.
 
-## External status of the target
+## Related literature
 
-Two-player quitting games are settled, and three-player quitting games follow
-from Solan, *Three-Player Absorbing Games*, Math. Oper. Res. 24(3):669-698
-(1999) (uniform equilibrium payoff, unconditional on payoff sign; verified
-against Solan's own doctoral dissertation, the MOR journal PDF itself
-unread); the open range is `n ≥ 4`.
 There is a published characterization — Ashkenazi-Golan--Krasikov--Rainer--Solan,
 Math. Program. 203 (2024), Theorem 3.4, after Simon (2007) and
 Solan--Vieille (2001) — of when a quitting game has `ε`-equilibria for every
@@ -86,23 +79,11 @@ players is expected to break, and that any break needs machine search.  That
 is a fence on the counterexample lane, not a reason to expect the conjecture
 to fail.
 
-The statement definition means *not proved here*, not *believed true*.
-
 ## Scope
 
-This is the conjecture for finite **quitting** games, a strict subclass of
-finite stochastic games with one live state. Discharging it would **not**
-discharge `uniformDeviationCapConstructorConjecture` in
-`UniformExistenceConjecture.lean`, the general finite-stochastic-game problem,
-for which no reduction to quitting games is known.  The implication that does
-hold, from the general problem to this one, is
-`quittingGame_exists_uniformEquilibriumPayoff_of_general` below.
-
-## Open declarations
-
-`quittingUniformEquilibriumPayoffConjecture` is the open statement in this
-file. `uniformDeviationCapConstructorConjecture` records the distinct general
-finite-stochastic-game problem. Neither is a theorem declaration.
+The proof uses the unique live history in a quitting game. The general
+finite-stochastic-game problem remains open. The implication from that
+problem to this one is `quittingGame_exists_uniformEquilibriumPayoff_of_general`.
 -/
 
 noncomputable section
@@ -117,16 +98,10 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 Every finite quitting game has a uniform-equilibrium payoff.
 
-This is an open statement definition. It covers quitting games only;
-the general finite-stochastic-game problem is
-`uniformDeviationCapConstructorConjecture` in
-`UniformExistenceConjecture.lean`
-and does not follow from this.
-
-**Do not attempt to derive this from
-`exists_uniformEquilibriumPayoff_of_zeroSolo_or_admissibleCycle`.**  That
-reduction is sound, but its hypothesis is *not* satisfied by every weight, so it
-cannot discharge this conjecture on its own.  Witness, for `ι = Bool`:
+`quittingGame_exists_uniformEquilibriumPayoff` proves this proposition.
+The sufficient conditions of
+`exists_uniformEquilibriumPayoff_of_zeroSolo_or_admissibleCycle` alone
+do not cover every table. For example, take the following rewards on `Bool`.
 
     r({1}) = (1, -1),   r({2}) = (1, -1),   r({1,2}) = (0, 1).
 
@@ -156,16 +131,8 @@ def quittingUniformEquilibriumPayoffConjecture
   ∃ payoff : Payoff ι,
     (quittingGame reward).IsUniformEquilibriumPayoff none payoff
 
-/-- The general conjecture implies this one, since a quitting game *is* a
-finite stochastic game.
-
-The direction that actually holds between this conjecture and the
-general one, recorded so the relation between them is a theorem rather than a
-remark.  The converse fails to be available: no reduction from arbitrary finite
-stochastic games to quitting games is known, which is why
-`quittingUniformEquilibriumPayoffConjecture` is recorded independently rather
-than being derived from this. Discharging the quitting conjecture directly, by
-means special to one live state, is the point of stating it separately. -/
+/-- Quitting games form a subclass of finite stochastic games, so the general
+conjecture would also give this existence result. -/
 theorem quittingGame_exists_uniformEquilibriumPayoff_of_general
     (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (hgeneral : ∀ (G : StochasticGame ι) [Finite G.State]

@@ -31,6 +31,7 @@ DEFAULT_UMBRELLAS = (
     "Literature",
     "Research",
     "Theorems",
+    "Paper",
     "Experiments",
 )
 # Nested roots are additional authoritative inventories in a library whose
@@ -116,6 +117,11 @@ IMPORT_BOUNDARY_RULES = (
         "Theorems",
         "Literature",
         "reader-facing integrated theorems must not depend on literature audits",
+    ),
+    ImportBoundaryRule(
+        "Paper",
+        "Experiments",
+        "the paper audit must use production proofs, not experiment outputs",
     ),
     ImportBoundaryRule(
         "UniformEquilibrium.Certificates",

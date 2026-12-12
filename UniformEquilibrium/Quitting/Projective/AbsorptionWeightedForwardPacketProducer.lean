@@ -6,10 +6,12 @@ noncomputable section
 
 namespace GameTheory
 
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
 /-- Exact forward packets of every positive accuracy and nonnegative charge,
 inside one coordinate box fixed before both parameters. -/
 def HasExactFiniteForwardPackets
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) : Prop :=
   ∀ supportError, 0 < supportError → ∀ chargeTarget, 0 ≤ chargeTarget →
     Nonempty (QuittingFiniteForwardPacket reward
@@ -18,15 +20,15 @@ def HasExactFiniteForwardPackets
 /-- Absorption-weighted packets of every positive tolerance and nonnegative
 charge, inside one coordinate box fixed before both parameters. -/
 def HasAbsorptionWeightedFiniteForwardPackets
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) : Prop :=
   ∀ tolerance, 0 < tolerance → ∀ chargeTarget, 0 ≤ chargeTarget →
     Nonempty (QuittingAbsorptionWeightedForwardPacket reward
       (quittingForwardPacketCoordinateBox B) tolerance chargeTarget)
 
 private def QuittingFiniteForwardPacket.weakenSupportError
-    {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
-    {carrier : Set (Payoff (Fin 4))} {oldError newError chargeTarget : ℝ}
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {carrier : Set (Payoff ι)} {oldError newError chargeTarget : ℝ}
     (packet : QuittingFiniteForwardPacket reward carrier oldError chargeTarget)
     (hle : oldError ≤ newError) :
     QuittingFiniteForwardPacket reward carrier newError chargeTarget := {
@@ -47,33 +49,35 @@ private def QuittingFiniteForwardPacket.weakenSupportError
 /-- A weighted producer in one fixed box yields exact packets in that same
 box for every requested accuracy and charge. -/
 theorem hasExactFiniteForwardPackets_of_absorptionWeighted
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) (hB : 0 < B)
     (hreward : ∀ terminal player, |reward terminal player| ≤ B)
     (hweighted : HasAbsorptionWeightedFiniteForwardPackets reward B) :
     HasExactFiniteForwardPackets reward B := by
   intro supportError herror chargeTarget hcharge
-  let ρ := min (1 / 8 : ℝ) (supportError / (32 * B))
-  have hρ : 0 < ρ := lt_min (by norm_num) (div_pos herror (by positivity))
-  have hρmax : ρ ≤ 1 / 8 := min_le_left _ _
-  have hrepairError : 32 * B * ρ ≤ supportError := by
-    have := min_le_right (1 / 8 : ℝ) (supportError / (32 * B))
-    calc
-      32 * B * ρ ≤ 32 * B * (supportError / (32 * B)) :=
-        mul_le_mul_of_nonneg_left this (by positivity)
-      _ = supportError := by field_simp
+  let C := (8 * (Fintype.card ι : ℝ) + 2) * B
+  have hC : 0 < C := by unfold C; positivity
+  let ρ := min (1 / (2 * ((Fintype.card ι : ℝ) + 1))) (supportError / C)
+  have hρ : 0 < ρ := lt_min (by positivity) (div_pos herror hC)
+  have hρmax : ρ ≤ 1 / 2 ∧ Fintype.card ι * ρ ≤ 1 / 2 := by
+    have h : ρ * (2 * ((Fintype.card ι : ℝ) + 1)) ≤ 1 :=
+      (le_div_iff₀ (by positivity)).mp (min_le_left _ _)
+    constructor <;> linarith [show 0 ≤ (Fintype.card ι : ℝ) * ρ by positivity]
+  have hrepairError : C * ρ ≤ supportError :=
+    (le_div_iff₀' hC).mp (min_le_right _ _)
   obtain ⟨weighted⟩ := hweighted (B * ρ ^ 2) (mul_pos hB (sq_pos_of_pos hρ))
     (2 * chargeTarget) (mul_nonneg (by norm_num) hcharge)
-  have hbox : ∀ value ∈ quittingForwardPacketCoordinateBox B,
+  have hbox : ∀ value ∈ quittingForwardPacketCoordinateBox (ι := ι) B,
       ∀ player, |value player| ≤ B := fun _ hvalue ↦ hvalue
   let repaired := weighted.repair hB hρ hρmax hreward hbox
   have hchargeEq : (2 * chargeTarget) / 2 = chargeTarget := by ring
   rw [hchargeEq] at repaired
   exact ⟨repaired.weakenSupportError hrepairError⟩
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem isCompact_quittingForwardPacketCoordinateBox (B : ℝ) :
-    IsCompact (quittingForwardPacketCoordinateBox B) := by
-  have hcompact := isCompact_univ_pi (ι := Fin 4)
+    IsCompact (quittingForwardPacketCoordinateBox (ι := ι) B) := by
+  have hcompact := isCompact_univ_pi (ι := ι)
     (fun _ ↦ (isCompact_Icc : IsCompact (Set.Icc (-B) B : Set ℝ)))
   convert hcompact using 1
   ext value
@@ -83,11 +87,12 @@ theorem isCompact_quittingForwardPacketCoordinateBox (B : ℝ) :
 /-- The existing finite charged-closing consumer turns the weighted producer
 into a fixed uniform-equilibrium payoff. -/
 theorem quittingGame_exists_uniformEquilibriumPayoff_of_absorptionWeightedPackets
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    [Nonempty ι]
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (B : ℝ) (hB : 0 < B)
     (hreward : ∀ terminal player, |reward terminal player| ≤ B)
     (hweighted : HasAbsorptionWeightedFiniteForwardPackets reward B) :
-    ∃ payoff : Payoff (Fin 4),
+    ∃ payoff : Payoff ι,
       (quittingGame reward).IsUniformEquilibriumPayoff none payoff :=
   quittingGame_exists_uniformEquilibriumPayoff_of_finiteForwardPackets
     reward (quittingForwardPacketCoordinateBox B)

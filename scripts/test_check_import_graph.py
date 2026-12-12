@@ -317,6 +317,23 @@ import UniformEquilibrium.Certificates.Neutral
                     in failure for failure in failures)
             )
 
+    def test_paper_imports_only_production_results(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            self.write(root, "Paper.lean", "import UniformEquilibrium.Result\n")
+            self.write(root, "UniformEquilibrium.lean", "import UniformEquilibrium.Result\n")
+            self.write(root, "UniformEquilibrium/Result.lean", "")
+            self.assertEqual(check_import_graph.check_import_graph(root), [])
+            for lane in ("Experiments", "Research", "Literature"):
+                with self.subTest(lane=lane):
+                    self.write(root, "Paper.lean", f"import {lane}\n")
+                    self.write(root, f"{lane}.lean", "")
+                    failures = check_import_graph.check_import_graph(root)
+                    self.assertTrue(
+                        any("Paper" in message and lane in message for message in failures),
+                        failures,
+                    )
+
     def test_literature_and_production_boundaries(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = pathlib.Path(temporary)

@@ -4,6 +4,13 @@ Released under the MIT license as described in the file LICENSE.
 Authors: GameTheory contributors.
 -/
 
+import UniformEquilibrium.Quitting.Classification.Existence.SupportwisePremiumUniformPayoff
+import UniformEquilibrium.Diagnostics.Quitting.StoppingLaw.CommonPrefixTerminalLawStability
+import Research.Quitting.FinFourProducerAtlas.SamePointMinimumAtomProducerRegeneration
+import UniformEquilibrium.Quitting.Punishment.FiniteReplyPrefixCompletion
+import UniformEquilibrium.Quitting.Cycles.ConditionedDiffuseUniform
+import UniformEquilibrium.Diagnostics.Quitting.FinFourSinglePivotNormalization
+import UniformEquilibrium.Diagnostics.Quitting.TerminalSemanticWorstSumRewardSource
 import MathUE.Topology.FiniteLabelSubsequence
 import Research.Quitting.FinFourProducerAtlas.SourcePreservingForcedPair
 
@@ -309,6 +316,41 @@ theorem referenceDebt_tendsto
   exact parent.referenceDebt_tendsto.comp
     stream.embedding_strictMono.tendsto_atTop
 
+/-- The complete law of the actual unedited reference profiles converges to the law
+of the selected minimum, including its probability of perpetual play. -/
+theorem referenceLaw_tendsto
+    (stream : FinFourStabilizedForcedPairStream parent) :
+    Tendsto (fun rank ↦ quittingTerminalOutcomeMass reward
+      (stream.frame rank).referenceProfile) atTop (nhds source.point.2) := by
+  have hprefix := stream.referenceDebt_tendsto
+  simp only [FinFourSourcePreservingSingletonFrame.referenceProfile_eq_literalRootStack,
+    source.debt_eq_inf] at hprefix
+  have hproduct :=
+    QuittingNonsingletonMinimumLawTransfer.tendsto_capNashStackContinueProduct_one
+      reward source.point (fun rank ↦ (stream.frame rank).suffixProfile)
+      (fun rank ↦ (stream.frame rank).rootStack) source.point_mem source.minimum
+      source.minimumDebt_pos stream.suffixLaw_tendsto
+      (fun rank ↦ (stream.frame rank).rootStack_nash) hprefix
+  simp only [FinFourSourcePreservingSingletonFrame.referenceProfile_eq_literalRootStack]
+  apply tendsto_quittingTerminalOutcomeMass_literalRootStack_of_joint
+  · simpa only [quittingCapNashStackContinueProduct_eq_literalRootStackJointSurvival] using
+      hproduct
+  · exact (continuous_snd.tendsto source.point).comp stream.suffixLaw_tendsto
+
+/-- Every finite restart on the unedited reference has a common reach floor, for
+all sufficiently large ranks and any floor strictly below the minimum law's Never mass. -/
+theorem eventually_referenceReach_gt
+    (stream : FinFourStabilizedForcedPairStream parent)
+    {floor : ℝ} (hfloor : floor < source.point.2 none) :
+    ∀ᶠ rank in atTop, ∀ stage : ℕ,
+      floor < quittingLiveMass reward (stream.frame rank).referenceProfile stage := by
+  have hnever := ((continuous_apply none).tendsto source.point.2).comp
+    stream.referenceLaw_tendsto
+  filter_upwards [hnever.eventually (lt_mem_nhds hfloor)] with rank hrank
+  intro stage
+  exact lt_of_lt_of_le hrank
+    (quittingLiveMassLimit_le reward (stream.frame rank).referenceProfile stage)
+
 /-- Reindex a stabilized stream through a further strict embedding. -/
 def reindex (stream : FinFourStabilizedForcedPairStream parent)
     (subsequence : ℕ → ℕ) (hsubsequence : StrictMono subsequence) :
@@ -390,6 +432,110 @@ namespace FinFourStabilizedForcedPairStream
 
 variable {parent : FinFourSourcePreservingCofinalSingletonPacket entrance}
 
+private theorem never_eq_reach_mul_restart
+    (profile : (quittingGame reward).BehaviorProfile) (stage : ℕ) :
+    quittingLiveMassLimit reward profile = quittingLiveMass reward profile stage *
+      quittingLiveMassLimit reward (quittingAllContinueProfileSpine reward profile stage) := by
+  let roots := quittingProfileLiveRoot reward profile
+  have hroots : quittingProfileLiveRoot reward
+      (quittingAllContinueProfileSpine reward profile stage) =
+      quittingRootSequenceSuffix roots stage :=
+    funext (quittingProfileLiveRoot_allContinueSpine reward profile stage)
+  rw [← quittingJointSurvivalLimit_profileLiveRoot,
+    quittingLiveMass_eq_jointSurvivalWeight_profileLiveRoot,
+    ← quittingJointSurvivalLimit_profileLiveRoot, hroots, quittingJointSurvivalLimit_suffix]
+  simpa [roots] using quittingJointSurvivalLimit_eq_prefix_mul_tail roots 0 stage
+
+/-- The unedited reference loses at least the funded marked mass before each later cut. -/
+theorem selected_postmark_reach_le
+    {selected : FinFourSourcePreservingSelectedEntrance source}
+    (frame : FinFourSourcePreservingSingletonFrame (.selected selected))
+    (stage : ℕ) (hlater : frame.stage < stage) :
+    quittingLiveMass reward frame.referenceProfile stage ≤
+      1 - source.minimumSingletonClockResolution := by
+  classical
+  have hmark : source.minimumSingletonClockResolution ≤
+      quittingStageCoalitionMass reward frame.referenceProfile frame.stage
+        source.atom.terminal := by
+    cases frame with
+    | selectedScreening entrance rank endpoint => exact endpoint.lambda_le_sourceStageMass
+  let profile := frame.referenceProfile
+  let time := frame.stage
+  have htotal := quittingLiveMass_add_sum_absorbedMass reward profile (time + 1)
+  have hsum := Finset.single_le_sum (f := quittingAbsorbedMass reward profile (time + 1))
+    (fun terminal _ ↦ quittingAbsorbedMass_nonneg_terminalMoment reward profile _ terminal)
+    (Finset.mem_univ source.atom.terminal)
+  rw [quittingAbsorbedMass_succ_eq_add_stageCoalitionMass] at hsum
+  have hprev := quittingAbsorbedMass_nonneg_terminalMoment reward profile time source.atom.terminal
+  have hlive := quittingLiveMass_antitone reward profile (show time + 1 ≤ stage from hlater)
+  change source.minimumSingletonClockResolution ≤
+    quittingStageCoalitionMass reward profile time source.atom.terminal at hmark
+  change quittingLiveMass reward profile stage ≤ _
+  linarith
+
+/-- On a selected screening entrance of a positive maximum-Never minimum, the
+original marked coalition forces a common positive debt excess at every later actual restart. -/
+theorem eventually_postmark_debtGap_of_maximumNever
+    {selected : FinFourSourcePreservingSelectedEntrance source}
+    {packet : FinFourSourcePreservingCofinalSingletonPacket (.selected selected)}
+    (stream : FinFourStabilizedForcedPairStream packet)
+    (hpositive : 0 < source.point.2 none)
+    (hmax : ∀ point ∈ quittingTerminalSemanticLawCarrier reward,
+      quittingTerminalSemanticDebtSum point.1 = quittingTerminalDebtSumInf reward →
+        point.2 none ≤ source.point.2 none) :
+    ∃ gap : ℝ, 0 < gap ∧ ∀ᶠ rank in atTop, ∀ stage, (stream.frame rank).stage < stage →
+      quittingTerminalDebtSumInf reward + gap ≤ quittingTerminalDebtSum reward
+        (quittingAllContinueProfileSpine reward (stream.frame rank).referenceProfile stage) := by
+  let v := source.point.2 none
+  let mass := source.minimumSingletonClockResolution
+  have hm : 0 < mass := source.minimumSingletonClockResolution_pos
+  have hv : 0 < v := hpositive
+  have hdelta : 0 < v * mass / 2 := by positivity
+  obtain ⟨gap, hgap, hseparate⟩ := source.exists_debtGap_of_maximumNever hmax
+    (show source.point.2 none < v + v * mass / 2 from lt_add_of_pos_right _ hdelta)
+  refine ⟨gap, hgap, ?_⟩
+  have hnever := ((continuous_apply none).tendsto source.point.2).comp stream.referenceLaw_tendsto
+  filter_upwards [hnever.eventually (lt_mem_nhds (show v - v * mass / 2 < v by linarith))]
+    with rank hrank
+  intro stage hlater
+  let profile := (stream.frame rank).referenceProfile
+  let tail := quittingAllContinueProfileSpine reward profile stage
+  apply hseparate _ (quittingTerminalSemanticLawPoint_mem_carrier reward tail)
+  change v + v * mass / 2 ≤ quittingLiveMassLimit reward tail
+  by_contra! hsmall
+  have hreach := selected_postmark_reach_le (stream.frame rank) stage hlater
+  change quittingLiveMass reward profile stage ≤ 1 - mass at hreach
+  have hproduct := mul_le_mul hreach hsmall.le (quittingLiveMassLimit_nonneg reward tail)
+    ((quittingLiveMass_nonneg reward profile stage).trans hreach)
+  change v - v * mass / 2 < quittingLiveMassLimit reward profile at hrank
+  rw [never_eq_reach_mul_restart profile stage] at hrank
+  change v - v * mass / 2 < quittingLiveMass reward profile stage *
+    quittingLiveMassLimit reward tail at hrank
+  nlinarith [mul_nonneg hdelta.le hm.le]
+
+/-- A finite shift of this same selected stream furnishes an actual uniform-escape packet. -/
+theorem nonempty_uniformEscape_of_maximumNever
+    {selected : FinFourSourcePreservingSelectedEntrance source}
+    {packet : FinFourSourcePreservingCofinalSingletonPacket (.selected selected)}
+    (stream : FinFourStabilizedForcedPairStream packet)
+    (hpositive : 0 < source.point.2 none)
+    (hmax : ∀ point ∈ quittingTerminalSemanticLawCarrier reward,
+      quittingTerminalSemanticDebtSum point.1 = quittingTerminalDebtSumInf reward →
+        point.2 none ≤ source.point.2 none) : Nonempty (FinFourUniformEscapePacket packet) := by
+  obtain ⟨gap, hgap, hevent⟩ := stream.eventually_postmark_debtGap_of_maximumNever hpositive hmax
+  obtain ⟨start, hstart⟩ := eventually_atTop.mp hevent
+  refine ⟨⟨stream.reindex (fun rank ↦ start + rank) (fun _ _ h ↦ Nat.add_lt_add_left h start),
+    gap, hgap, ?_⟩⟩
+  intro rank
+  let idx := start + rank
+  change gap ≤ quittingTerminalSemanticDebtSum (stream.tail idx) -
+    quittingTerminalSemanticDebtSum source.point.1
+  rw [stream.tail_eq_framePostDateTail, (stream.frame idx).postDateSpine_eq_reference,
+    source.debt_eq_inf]
+  have h := hstart idx (by dsimp [idx]; omega) ((stream.frame idx).stage + 1) (by omega)
+  rw [quittingTerminalDebtSum_eq_terminalSemanticDebtSum] at h
+  exact le_sub_iff_add_le.mpr ((add_comm _ _).trans_le h)
+
 /-- Exhaustive priority dispatch of one stabilized stream. -/
 theorem uniformEscape_or_minimumReturn
     (stream : FinFourStabilizedForcedPairStream parent) :
@@ -411,6 +557,337 @@ theorem uniformEscape_or_minimumReturn
   · exact Or.inr ⟨⟨stream, hreturn⟩⟩
 
 end FinFourStabilizedForcedPairStream
+
+/-- A maximizing minimum law with positive Never and positive mass on a named nonsingleton
+coalition produces a uniform-escape packet on the original counterexample table. The
+returned source retains both the supplied joint point and the named coalition. -/
+theorem exists_finFourUniformEscapePacket_of_maximumNever_nonsingleton
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    {bound : ℝ} (hreward : ∀ terminal who, |reward terminal who| ≤ bound)
+    (hno : ¬∃ payoff : Payoff (Fin 4),
+      (quittingGame reward).IsUniformEquilibriumPayoff none payoff)
+    (point : QuittingTerminalSemanticLawPoint (Fin 4))
+    (hpoint : point ∈ quittingTerminalSemanticLawCarrier reward)
+    (hminimum : quittingTerminalSemanticDebtSum point.1 = quittingTerminalDebtSumInf reward)
+    (hmax : ∀ candidate ∈ quittingTerminalSemanticLawCarrier reward,
+      quittingTerminalSemanticDebtSum candidate.1 = quittingTerminalDebtSumInf reward →
+        candidate.2 none ≤ point.2 none)
+    (hnever : 0 < point.2 none) (terminal : {S : Finset (Fin 4) // S.Nonempty})
+    (hcollision : 1 < terminal.val.card) (hmass : 0 < point.2 (some terminal)) :
+    ∃ (source : FinFourMinimumAtomProducer reward bound)
+        (selected : FinFourSourcePreservingSelectedEntrance source)
+        (parent : FinFourSourcePreservingCofinalSingletonPacket (.selected selected)),
+      source.point = point ∧ source.atom.terminal = terminal ∧
+        Nonempty (FinFourUniformEscapePacket parent) := by
+  obtain ⟨residual⟩ := nonempty_finFourQuantitativeFullSupportHardResidual_of_no_uniformPayoff
+    reward hreward hno
+  obtain ⟨base⟩ := FinFourMinimumAtomProducer.nonempty_of_hardResidual reward bound residual
+  let source := base.regeneratedAtLawPoint point terminal hpoint
+    (hminimum.trans base.debt_eq_inf.symm) hmass
+  have hselected : Nonempty (FinFourSourcePreservingSelectedEntrance source) := by
+    rcases source.nonempty_tailEscape_or_lowTailRow hcollision with escape | low
+    · obtain ⟨witness⟩ := escape
+      exact ⟨.tailEscape witness⟩
+    · obtain ⟨row⟩ := low
+      rcases row.nonempty_singleton_leaf with purified | singleton
+      · obtain ⟨witness⟩ := purified
+        exact ⟨.purifiedSingleton witness⟩
+      · obtain ⟨witness⟩ := singleton
+        exact ⟨.terminalSingleton witness⟩
+  obtain ⟨selected⟩ := hselected
+  obtain ⟨parent⟩ := nonempty_cofinalSingletonPacket_of_selectedEntrance selected
+  obtain ⟨stream⟩ := FinFourStabilizedForcedPairStream.nonempty parent
+  exact ⟨source, selected, parent, rfl, rfl,
+    stream.nonempty_uniformEscape_of_maximumNever hnever hmax⟩
+
+/-- On a counterexample table with a positive-Never minimum, the maximizing source can
+name a coalition of positive net participant surplus. That very coalition is paid on the
+unedited reference at every mark of its uniform-escape packet. -/
+theorem exists_funded_positive_surplus_escapePacket_of_positiveNever_minimum
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    {bound : ℝ} (hreward : ∀ terminal who, |reward terminal who| ≤ bound)
+    (hno : ¬∃ payoff : Payoff (Fin 4),
+      (quittingGame reward).IsUniformEquilibriumPayoff none payoff)
+    (point : QuittingTerminalSemanticLawPoint (Fin 4))
+    (hpoint : point ∈ quittingTerminalSemanticLawCarrier reward)
+    (hminimum : quittingTerminalSemanticDebtSum point.1 = quittingTerminalDebtSumInf reward)
+    (hnever : 0 < point.2 none) :
+    ∃ (source : FinFourMinimumAtomProducer reward bound)
+        (selected : FinFourSourcePreservingSelectedEntrance source)
+        (parent : FinFourSourcePreservingCofinalSingletonPacket (.selected selected))
+        (packet : FinFourUniformEscapePacket parent),
+      point.2 none ≤ source.point.2 none ∧
+        (∀ candidate ∈ quittingTerminalSemanticLawCarrier reward,
+          quittingTerminalSemanticDebtSum candidate.1 = quittingTerminalDebtSumInf reward →
+            candidate.2 none ≤ source.point.2 none) ∧
+        1 < source.atom.terminal.val.card ∧
+        0 < quittingNetParticipantSurplus reward source.atom.terminal ∧
+        ∀ rank, source.minimumSingletonClockResolution ≤
+          quittingStageCoalitionMass reward (packet.stream.frame rank).referenceProfile
+            (packet.stream.frame rank).stage source.atom.terminal := by
+  obtain ⟨residual⟩ := nonempty_finFourQuantitativeFullSupportHardResidual_of_no_uniformPayoff
+    reward hreward hno
+  obtain ⟨winner, _, hmax⟩ := FinFourMinimumAtomProducer.exists_maximumNever_of_hardResidual
+    reward bound residual
+  have hle := hmax point hpoint hminimum
+  obtain ⟨c, hc, hselect⟩ := exists_funded_positive_surplus_of_finFour_minimumLaw reward hno
+  obtain ⟨terminal, hcard, hmass, hsur⟩ := hselect winner.point winner.point_mem winner.debt_eq_inf
+  obtain ⟨source, selected, parent, hp, ht, ⟨packet⟩⟩ :=
+    exists_finFourUniformEscapePacket_of_maximumNever_nonsingleton reward hreward hno
+      winner.point winner.point_mem winner.debt_eq_inf hmax (hnever.trans_le hle)
+      terminal hcard (hc.trans_le hmass)
+  refine ⟨source, selected, parent, packet, hp ▸ hle, hp ▸ hmax, ht ▸ hcard,
+    ht ▸ (hc.trans_le hsur), ?_⟩
+  intro rank
+  cases packet.stream.frame rank with
+  | selectedScreening entrance n endpoint => exact endpoint.lambda_le_sourceStageMass
+
+/-- A bounded original four-player counterexample admits a uniform-escape packet
+as soon as any one of its compact minimum laws assigns positive mass to Never. -/
+theorem exists_finFourUniformEscapePacket_of_positiveNever_minimum
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    {bound : ℝ} (hreward : ∀ terminal who, |reward terminal who| ≤ bound)
+    (hno : ¬∃ payoff : Payoff (Fin 4),
+      (quittingGame reward).IsUniformEquilibriumPayoff none payoff)
+    (point : QuittingTerminalSemanticLawPoint (Fin 4))
+    (hpoint : point ∈ quittingTerminalSemanticLawCarrier reward)
+    (hminimum : quittingTerminalSemanticDebtSum point.1 = quittingTerminalDebtSumInf reward)
+    (hnever : 0 < point.2 none) :
+    ∃ (source : FinFourMinimumAtomProducer reward bound)
+        (selected : FinFourSourcePreservingSelectedEntrance source)
+        (parent : FinFourSourcePreservingCofinalSingletonPacket (.selected selected)),
+      point.2 none ≤ source.point.2 none ∧
+        (∀ candidate ∈ quittingTerminalSemanticLawCarrier reward,
+          quittingTerminalSemanticDebtSum candidate.1 = quittingTerminalDebtSumInf reward →
+            candidate.2 none ≤ source.point.2 none) ∧
+        1 < source.atom.terminal.val.card ∧ Nonempty (FinFourUniformEscapePacket parent) := by
+  obtain ⟨source, selected, parent, packet, hle, hmax, hcard, _, _⟩ :=
+    exists_funded_positive_surplus_escapePacket_of_positiveNever_minimum reward hreward hno
+      point hpoint hminimum hnever
+  exact ⟨source, selected, parent, hle, hmax, hcard, ⟨packet⟩⟩
+
+/-- Translate each recipient's absorbing rewards so that its own singleton equals
+the displayed common level. Perpetual play still pays zero. -/
+def quittingRewardAtCommonSingleton
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)) (level : ℝ) :
+    {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4) :=
+  fun terminal who ↦ reward terminal who - reward (quittingSingletonTerminal who) who + level
+
+@[simp] theorem quittingRewardAtCommonSingleton_own
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)) (level : ℝ) (who : Fin 4) :
+    quittingRewardAtCommonSingleton reward level (quittingSingletonTerminal who) who = level := by
+  simp [quittingRewardAtCommonSingleton]
+
+/-- All terminal reward differences for one fixed recipient are preserved exactly. -/
+theorem quittingRewardAtCommonSingleton_sub
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)) (level : ℝ)
+    (first second : {S : Finset (Fin 4) // S.Nonempty}) (who : Fin 4) :
+    quittingRewardAtCommonSingleton reward level first who -
+      quittingRewardAtCommonSingleton reward level second who =
+      reward first who - reward second who := by
+  unfold quittingRewardAtCommonSingleton
+  ring
+
+/-- In particular, the singleton comparison matrix keeps every entry in its original units. -/
+theorem quittingSingletonMatrix_atCommonSingleton
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)) (level : ℝ) :
+    QuittingLCPClassification.quittingSingletonMatrix
+        (quittingRewardAtCommonSingleton reward level) =
+      QuittingLCPClassification.quittingSingletonMatrix reward := by
+  funext i j
+  exact quittingRewardAtCommonSingleton_sub reward level _ _ i
+
+private theorem debtSum_affine_singlePivot
+    (base : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)) (pivot : Fin 4)
+    (hcanonical : IsSinglePivotSingletonTable base pivot) {scale level : ℝ}
+    (ha : 0 < scale) (ht : 0 < level) (profile : (quittingGame base).BehaviorProfile) :
+    let raised := quittingPlayerwiseAffineReward base (fun _ ↦ scale)
+      (fun who ↦ level - scale * base (quittingSingletonTerminal who) who)
+    quittingTerminalDebtSum raised profile = scale * quittingTerminalDebtSum base profile +
+      (4 * level - scale) * quittingLiveMassLimit raised profile := by
+  intro raised
+  let shift : Payoff (Fin 4) := fun who ↦ level - scale * base (quittingSingletonTerminal who) who
+  have hcoordinate (who : Fin 4) :
+      quittingTerminalDeviationDebt raised profile who =
+        scale * quittingTerminalDeviationDebt base profile who +
+          shift who * quittingLiveMassLimit base profile := by
+    have hold : 0 ≤ base (quittingSingletonTerminal who) who := by
+      rw [hcanonical who]
+      split <;> norm_num
+    have hnew : raised (quittingSingletonTerminal who) who = level := by
+      dsimp [raised, quittingPlayerwiseAffineReward]
+      ring
+    unfold quittingTerminalDeviationDebt
+    rw [quittingContinuationBestResponseValue_eq_finitePureReplyValue_of_solo_nonneg
+        raised profile who (hnew ▸ ht.le),
+      quittingContinuationBestResponseValue_eq_finitePureReplyValue_of_solo_nonneg
+        base profile who hold]
+    change quittingFinitePureReplyValue (quittingPlayerwiseAffineReward base _ shift) profile who -
+      quittingTerminalPayoff (quittingPlayerwiseAffineReward base _ shift) profile who = _
+    rw [quittingFinitePureReplyValue_playerwiseAffine base _ shift profile who ha,
+      quittingTerminalPayoff_playerwiseAffine]
+    ring
+  have hshift : ∑ who, shift who = 4 * level - scale := by
+    have own (who : Fin 4) := hcanonical who
+    simp [shift, own, Finset.sum_sub_distrib]
+  unfold quittingTerminalDebtSum
+  simp_rw [hcoordinate]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, hshift,
+    quittingLiveMassLimit_congr_reward base raised profile]
+
+/-- Any failed four-player table has an explicit common positive singleton level for
+which the translated table still fails and every minimum joint law has positive Never mass. -/
+theorem exists_commonSingleton_positiveNever_minima_of_no_uniformPayoff
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (hno : ¬∃ payoff : Payoff (Fin 4),
+      (quittingGame reward).IsUniformEquilibriumPayoff none payoff) :
+    ∃ level : ℝ, 0 < level ∧
+      let raised := quittingRewardAtCommonSingleton reward level
+      (¬∃ payoff : Payoff (Fin 4), (quittingGame raised).IsUniformEquilibriumPayoff none payoff) ∧
+      ∀ point ∈ quittingTerminalSemanticLawCarrier raised,
+        quittingTerminalSemanticDebtSum point.1 = quittingTerminalDebtSumInf raised →
+        0 < point.2 none := by
+  obtain ⟨M, _, hM⟩ := exists_quittingRewardBound reward
+  obtain ⟨normal⟩ := nonempty_finFourSinglePivotNormalization_of_no_uniformPayoff reward hM hno
+  let a := reward (quittingSingletonTerminal normal.pivot) normal.pivot
+  let base := quittingSinglePivotNormalizedReward reward normal.pivot
+  let m := quittingTerminalDebtSumInf base
+  have ha : 0 < a := normal.pivot_pos
+  have hm : 0 < m := quittingTerminalDebtSumInf_pos_iff_not_exists_uniformEquilibriumPayoff.mpr
+    normal.no_uniformPayoff
+  let t := a * m / 8
+  have ht : 0 < t := by positivity
+  let raised := quittingRewardAtCommonSingleton reward t
+  have heq : raised = quittingPlayerwiseAffineReward base (fun _ ↦ a)
+      (fun who ↦ t - a * base (quittingSingletonTerminal who) who) := by
+    funext terminal who
+    simp only [raised, quittingRewardAtCommonSingleton, quittingPlayerwiseAffineReward, base,
+      quittingSinglePivotNormalizedReward]
+    change _ = a * ((_ - _) / a) + (t - a * ((_ - _) / a))
+    field_simp [ha.ne']
+    ring
+  have hbudget (p : (quittingGame raised).BehaviorProfile) :
+      a * m ≤ quittingTerminalDebtSum raised p + a * quittingLiveMassLimit raised p := by
+    have he := debtSum_affine_singlePivot base normal.pivot normal.canonical ha ht p
+    change quittingTerminalDebtSum (quittingPlayerwiseAffineReward base _ _) p = _ at he
+    rw [← heq] at he
+    have hl := mul_le_mul_of_nonneg_left (quittingTerminalDebtSumInf_le (reward := base) p) ha.le
+    change a * m ≤ _ at hl
+    nlinarith [mul_nonneg ht.le (quittingLiveMassLimit_nonneg raised p)]
+  have hcylinder (p : (quittingGame raised).BehaviorProfile) :
+      4 * t * quittingLiveMassLimit raised p ≤ quittingTerminalDebtSum raised p := by
+    have h := Finset.sum_le_sum (s := Finset.univ) fun who _ ↦
+      quittingLiveMassLimit_mul_singleton_le_terminalDebt raised p who
+    simpa [raised, quittingTerminalDebtSum, mul_comm, mul_left_comm, mul_assoc] using h
+  have hfloor : 4 * t * (a * m) / (a + 4 * t) ≤ quittingTerminalDebtSumInf raised := by
+    apply le_csInf (Set.range_nonempty _)
+    rintro _ ⟨p, rfl⟩
+    apply (div_le_iff₀ (by positivity)).mpr
+    nlinarith only [mul_le_mul_of_nonneg_left (hbudget p) (show 0 ≤ 4 * t by positivity),
+      mul_le_mul_of_nonneg_left (hcylinder p) ha.le]
+  have hpos := (show 0 < 4 * t * (a * m) / (a + 4 * t) by positivity).trans_le hfloor
+  refine ⟨t, ht, quittingTerminalDebtSumInf_pos_iff_not_exists_uniformEquilibriumPayoff.mp hpos, ?_⟩
+  intro point hpoint hminimum
+  obtain ⟨profiles, hp⟩ :=
+    exists_behaviorProfile_sequence_joint_tendsto_of_mem_terminalSemanticLawCarrier
+      raised point hpoint
+  have hD : Tendsto (fun n ↦ quittingTerminalDebtSum raised (profiles n)) atTop
+      (nhds (quittingTerminalSemanticDebtSum point.1)) := by
+    simp only [quittingTerminalDebtSum_eq_terminalSemanticDebtSum]
+    exact continuous_quittingTerminalSemanticDebtSum.tendsto _ |>.comp
+      (continuous_fst.tendsto point |>.comp hp)
+  have hnever : Tendsto (fun n ↦ quittingLiveMassLimit raised (profiles n)) atTop
+      (nhds (point.2 none)) :=
+    (((continuous_apply none).comp continuous_snd).tendsto point).comp hp
+  have hlimit := ge_of_tendsto' (hD.add (hnever.const_mul a)) (fun n ↦ hbudget (profiles n))
+  have hupper := quittingTerminalDebtSumInf_le (quittingAlwaysContinueProfile raised)
+  rw [quittingTerminalDebtSum_quittingAlwaysContinueProfile_eq] at hupper
+  simp only [raised, quittingRewardAtCommonSingleton_own, max_eq_right ht.le, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat] at hupper
+  rw [hminimum] at hlimit
+  by_contra! hneg
+  have hnonpos := mul_nonpos_of_nonneg_of_nonpos ha.le hneg
+  dsimp only [t] at hupper
+  nlinarith [mul_pos ha hm]
+
+/-- Product-low premiums suffice for a signed four-player table, with unrestricted
+singleton rewards. A failed original table would yield a failed positive-singleton table
+satisfying the same product-low test. -/
+theorem exists_finFour_uniformPayoff_of_productLowPremium
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (hlow : HasProductLowQuittingPremium reward) :
+    ∃ payoff : Payoff (Fin 4), (quittingGame reward).IsUniformEquilibriumPayoff none payoff := by
+  by_contra hno
+  obtain ⟨level, ht, hfailed, _⟩ :=
+    exists_commonSingleton_positiveNever_minima_of_no_uniformPayoff reward hno
+  apply hfailed
+  apply exists_uniformEquilibriumPayoff_of_productLowPremium
+  · intro i
+    simpa only [quittingRewardAtCommonSingleton_own] using ht.le
+  · let shift (i : Fin 4) := level - reward (quittingSingletonTerminal i) i
+    have htable : quittingRewardAtCommonSingleton reward level =
+        quittingPlayerwiseAffineReward reward 1 shift := by
+      funext S i
+      dsimp [quittingRewardAtCommonSingleton, quittingPlayerwiseAffineReward, shift]
+      ring
+    rw [htable]
+    exact hasProductLowQuittingPremium_playerwiseAffine reward 1 shift (fun _ ↦ zero_le_one) hlow
+
+/-- The finite supportwise balance certificates may use different weights on different
+supports even when the original four singleton rewards have arbitrary signs. -/
+theorem exists_finFour_uniformPayoff_of_supportwiseBalance
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (hbalanced : IsSupportwiseBalancedQuittingPremiumTable reward) :
+    ∃ payoff : Payoff (Fin 4), (quittingGame reward).IsUniformEquilibriumPayoff none payoff :=
+  exists_finFour_uniformPayoff_of_productLowPremium reward
+    (hasProductLowQuittingPremium_of_supportwiseBalance reward hbalanced)
+
+/-- Some common-singleton counterexample has a uniform-escape packet whose named
+coalition has strictly positive net participant surplus and is funded on the unedited
+reference at every retained mark. -/
+theorem exists_funded_positive_surplus_escapePacket_of_no_uniformPayoff
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (hno : ¬∃ payoff : Payoff (Fin 4),
+      (quittingGame reward).IsUniformEquilibriumPayoff none payoff) :
+    ∃ level : ℝ, 0 < level ∧
+      let raised := quittingRewardAtCommonSingleton reward level
+      ∃ (bound : ℝ) (source : FinFourMinimumAtomProducer raised bound)
+          (selected : FinFourSourcePreservingSelectedEntrance source)
+          (parent : FinFourSourcePreservingCofinalSingletonPacket (.selected selected))
+          (packet : FinFourUniformEscapePacket parent),
+        0 < source.point.2 none ∧ 1 < source.atom.terminal.val.card ∧
+        0 < quittingNetParticipantSurplus raised source.atom.terminal ∧
+        ∀ rank, source.minimumSingletonClockResolution ≤
+          quittingStageCoalitionMass raised (packet.stream.frame rank).referenceProfile
+            (packet.stream.frame rank).stage source.atom.terminal := by
+  obtain ⟨level, ht, hfailed, hnever⟩ :=
+    exists_commonSingleton_positiveNever_minima_of_no_uniformPayoff reward hno
+  let raised := quittingRewardAtCommonSingleton reward level
+  obtain ⟨point, hpoint, _, _, hmin⟩ :=
+    exists_minimum_terminalSemanticLawCarrier_of_not_uniformPayoff raised hfailed
+  have hpos := hnever point hpoint hmin
+  obtain ⟨bound, _, hbound⟩ := exists_quittingRewardBound raised
+  obtain ⟨source, selected, parent, packet, hle, _, hcard, hsur, hmarks⟩ :=
+    exists_funded_positive_surplus_escapePacket_of_positiveNever_minimum raised hbound hfailed
+      point hpoint hmin hpos
+  exact ⟨level, ht, bound, source, selected, parent, packet, hpos.trans_le hle, hcard, hsur, hmarks⟩
+
+/-- A four-player counterexample produces a failed table with the same centered rewards
+and a positive common singleton, carrying an actual source-preserving uniform-escape packet. -/
+theorem exists_finFourUniformEscapePacket_atCommonSingleton_of_no_uniformPayoff
+    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    (hno : ¬∃ payoff : Payoff (Fin 4),
+      (quittingGame reward).IsUniformEquilibriumPayoff none payoff) :
+    ∃ level : ℝ, 0 < level ∧
+      let raised := quittingRewardAtCommonSingleton reward level
+      ∃ (bound : ℝ) (source : FinFourMinimumAtomProducer raised bound)
+          (selected : FinFourSourcePreservingSelectedEntrance source)
+          (parent : FinFourSourcePreservingCofinalSingletonPacket (.selected selected)),
+        0 < source.point.2 none ∧ 1 < source.atom.terminal.val.card ∧
+          Nonempty (FinFourUniformEscapePacket parent) := by
+  obtain ⟨t, ht, bound, source, selected, parent, packet, hnever, hcard, _, _⟩ :=
+    exists_funded_positive_surplus_escapePacket_of_no_uniformPayoff reward hno
+  exact ⟨t, ht, bound, source, selected, parent, hnever, hcard, ⟨packet⟩⟩
 
 namespace FinFourSourcePreservingCofinalSingletonPacket
 

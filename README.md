@@ -10,7 +10,43 @@ positive accuracy, some behavioral profile both approaches that target and
 caps every unilateral behavioral deviation over every sufficiently long finite
 horizon. The profile may depend on the accuracy; the target may not.
 
-## Uniform equilibrium for every four-player quitting game
+## Uniform equilibrium for every finite quitting game
+
+**Lean proves that every finite quitting game with arbitrary real exit
+rewards admits a uniform-equilibrium payoff.** The reward table is the
+only input. One payoff target works for every accuracy. At each accuracy,
+a single profile of independent behavioral strategies works against every
+unilateral behavioral deviation at every sufficiently long horizon.
+
+The key step is to restrict continuation payoffs only for players whose
+reward for quitting alone falls below their minmax value. This preserves
+the directions needed for the degree argument and lets the opponents
+limit the gain from waiting when only one player keeps trying to quit.
+
+[Lean theorem and proof](UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean) · [Proof outline](docs/FRONTIER.md#existence-for-every-finite-quitting-game) · [Independent AI review](https://github.com/elazarg/UniformEquilibrium/blob/main/math/feedback/CODEX_FACET__ABNORMAL_MINMAX_BOUNDS_IN_THE_DEGREE_ARGUMENT__BY_CODEX_MERIDIAN.md) · [Adversarial AI review](https://github.com/elazarg/UniformEquilibrium/blob/main/math/feedback/CODEX_FACET__ABNORMAL_MINMAX_BOUNDS_IN_THE_DEGREE_ARGUMENT__BY_CODEX_TORUS.md)
+
+### Auditing the paper
+
+[`Paper.lean`](Paper.lean) states Theorem 1 as
+`GameTheory.Paper.uniform_equilibrium`. Run
+`LEAN_NUM_THREADS=1 lake --quiet --iofail build Paper` to check the proofs
+and their transitive axiom dependencies.
+
+The reader's first task is to compare the preceding `def_` statements with
+the game in Section 2. Check that rewards begin **after** the exit date,
+players randomize independently, and a deviation can replace an entire
+behavioral strategy. In Theorem 1, the target must be fixed before the
+accuracy, and the profile and threshold must work for all later horizons
+and all deviations.
+
+The rest of the file maps the numbered results to Lean and points out
+differences in the proofs. For example, Lean proves Proposition 6 using
+finite sequences and checks Lemma 7 separately. The paper's argument
+from Lemma 7 to Proposition 6 therefore needs independent review.
+
+The general existence question for finite stochastic games remains open.
+
+### Four-player proof
 
 **Lean proves that every four-player quitting game with arbitrary real
 rewards has a uniform-equilibrium payoff.** The theorem covers all 60
@@ -22,20 +58,32 @@ have to exist if the theorem failed.
 
 [Lean theorem and proof](UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean) · [Mathematical proof](https://github.com/elazarg/UniformEquilibrium/blob/main/math/formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md) · [Three internal AI reviews](https://github.com/elazarg/UniformEquilibrium/blob/main/math/exports/README.md#fin4-handoff)
 
+### Proof when all players are normal
+
+For any nonempty finite player set, a uniform-equilibrium payoff exists
+if **each player earns at least their minmax value by quitting alone**.
+The comparison uses expected terminal payoffs against independently
+randomizing opponents. Equality is allowed.
+
+[Lean theorem and proof](UniformEquilibrium/Quitting/Classification/NormalPlayer/Existence.lean) · [Definition of normality](UniformEquilibrium/Quitting/Classification/AbnormalPlayers.lean)
+
 ## The constant-payoff theorem
 
-In every finite two-player zero-sum stochastic game, Lean proves that both players
-have Markov strategies with the following property. Give the stages nonincreasing
-weights summing to one, and let `v` be the limiting discounted value at the initial
-state. When both players follow the strategies, the expected payoff accumulated
-over the first fraction `t` of the total weight approaches `t · v` as the largest
-stage weight tends to zero. The approximation holds uniformly over all initial
-states and all fractions `0 ≤ t ≤ 1`.
+In every finite two-player zero-sum stochastic game, there are Markov strategies
+under which the expected payoff accumulated over the first fraction `t` of the
+total weight approaches `t · v`, where `v` is the limiting discounted value at
+the initial state. The approximation holds uniformly over all initial states and
+all fractions `0 ≤ t ≤ 1`. Each player also secures its side of the full-game
+value against every behavioral opponent.
 
-Each player's strategy also secures its side of the full-game value to the same
-accuracy against every behavioral opponent. At each stage the strategy uses only
-the current state and the fraction of the remaining weight assigned to that stage.
-[Lean theorem and proof: `exists_markov_constant_payoff`](UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean)
+The stage weights may rise, fall, or be zero. Lean proves that for some
+game-dependent exponent `0 < p < 1`, both conclusions hold as the total
+variation of the powered weights, `Σₘ |wₘ₊₁ᵖ − wₘᵖ|`, tends to zero.
+For nonincreasing weights this sum is just the first weight raised to `p`.
+It also tends to zero for a long block of equal weights after an arbitrary
+delay. At each stage the strategies use only the current state and the
+fraction of the remaining weight assigned to that stage.
+[Lean theorem and proof for general weights](UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean)
 
 ## Status at a glance
 
@@ -45,14 +93,22 @@ This table is generated from [`docs/ProjectStatus.json`](docs/ProjectStatus.json
 | Claim | Status | Exact declaration | Scope |
 | --- | --- | --- | --- |
 | Finite stochastic games with state-independent action sets | Open proposition | [`uniformDeviationCapConstructorConjecture`](UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean) | General finite stochastic-game existence; padding state-dependent actions is not silently semantics-preserving. |
-| Constant payoff for nonincreasing evaluations in finite zero-sum stochastic games | Unconditional theorem | [`exists_markov_constant_payoff`](UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean) | Evaluation-dependent Markov strategies secure the limiting discounted value against every behavioral opponent. As the largest stage weight tends to zero, the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states. |
-| All finite quitting games | Open proposition | [`quittingUniformEquilibriumPayoffConjecture`](UniformEquilibrium/Quitting/Conjecture/Basic.lean) | The quitting specialization is distinct from the general conjecture. |
+| Constant payoff for finite zero-sum stochastic games with small variation of powered stage weights | Unconditional theorem | [`exists_markov_constant_payoff_of_power_variation`](UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean) | For some game-dependent exponent 0 < p < 1, as the total variation of the pth powers of the normalized stage weights tends to zero, Markov strategies secure the limiting discounted value against every behavioral opponent. Under joint play the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states. |
+| All finite quitting games | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff`](UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean) | Every finite player type and arbitrary real exit rewards. One fixed payoff target works at every accuracy against all unilateral behavioral deviations over all sufficiently long horizons. |
 | Two-player finite quitting games | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff_twoPlayer`](UniformEquilibrium/Quitting/Classification/TwoPlayer/Existence.lean) | All reward tables and all unilateral behavioral deviations. |
 | Three-player finite quitting games (`Fin 3`) | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff_threePlayer`](UniformEquilibrium/Quitting/Classification/ThreePlayer/Existence.lean) | All reward tables on the concrete player type `Fin 3`; reindexing is recorded separately. |
 | Four-player finite quitting games (`Fin 4`) | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff_fourPlayer`](UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean) | Every real reward table on `Fin 4` admits one uniform-equilibrium payoff. For each accuracy a single profile and threshold work for every larger horizon and every unilateral behavioral deviation. |
+| Finite quitting games in which every player is normal | Existence theorem under a minmax condition | [`quittingGame_exists_uniformEquilibriumPayoff_of_all_normal`](UniformEquilibrium/Quitting/Classification/NormalPlayer/Existence.lean) | Any nonempty finite player type and real rewards. Each player's reward for quitting alone must be at least their behavioral minmax value for terminal payoffs. The payoff target is fixed before the accuracy is chosen. |
 | Terminal approximate Nash existence and uniform-payoff existence | Equivalence theorem | [`quittingGame_exists_uniformEquilibriumPayoff_iff_terminalNash_all_errors`](UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean) | Finite quitting games; terminal approximate profiles are required at every positive error. |
 | Quitting-game nonexistence and a fixed terminal exploitability gap | Equivalence theorem | [`not_exists_uniformEquilibriumPayoff_iff_exists_terminalExploitabilityGap`](UniformEquilibrium/Quitting/Terminal/ExploitabilityGap.lean) | A counterexample must quantify over every behavioral profile. |
 | Fin4 reduction to 21 strict singleton sign classes | Equivalence theorem | [`finFourUniformPayoff_iff_strictClasses`](Research/Quitting/FinFourCompleteSingletonReduction.lean) | Existence of a uniform-equilibrium payoff for every real Fin4 reward table is equivalent to existence for every real table in the 21 strict singleton sign classes. Higher-coalition rewards are arbitrary. A dense generic perturbation covers all original tables, including singleton ties and singular singleton comparison matrices. |
+| Exact four-phase equilibrium on the E3 four-player benchmark | Unconditional theorem | [`exists_exact`](Research/Quitting/E3Exact.lean) | For the specified E3 table, one cyclic behavioral profile is an exact terminal Nash equilibrium from each of its four phases. Each phase payoff is a uniform-equilibrium payoff for the original game. |
+| Two one-stage product profiles required on every player group in a Fin4 counterexample | Necessary condition for failure | [`exists_test_of_failure`](Research/Quitting/FinFourBlockWitness.lean) | For any signed four-player table without a uniform-equilibrium payoff, each nonempty player group admits two product profiles satisfying four simultaneous payoff comparisons in the group's reward rows. Excluding the profiles for one group proves existence. The profiles may depend on the group. |
+| Persistent payoff bounds along every finite path of one-stage Nash equilibria | Necessary condition for failure | [`exists_ranked_crossings_of_failure`](Research/Quitting/FinFourBlockWitness.lean) | In any four-player counterexample, one can rank the players and choose one continuation per player at or below that player's singleton payoff. From each chosen continuation, every nonempty finite path of stage equilibria puts that player and all players of equal or higher rank above their own singleton rewards by a common positive margin. |
+| Both tails of one original payoff at every Fin4 singleton pattern | Existence theorem on a range of rewards | [`finFour_native_participant_tails_at_every_singleton_pattern`](Research/Quitting/FinFourCompleteSingletonReduction.lean) | The singleton comparison signs, including ties, select a player and a rival before any magnitudes are fixed. After the other 59 original rewards are fixed, a uniform-equilibrium payoff exists whenever the player's receipt on that pair is sufficiently high or sufficiently low. The possible failures on that line lie in a bounded interval that may depend on the fixed rewards. |
+| One extreme pair payoff at every Fin4 singleton matrix | Existence theorem on a range of rewards | [`finFour_singlePrice_tail_at_every_singleton_matrix`](Research/Quitting/FinFourCompleteSingletonReduction.lean) | Every signed singleton matrix, including ties, determines a player, a rival pair and a direction. For each fixed choice of the three core players' higher rewards, shifting that player's receipts at the pair and at the pair joined by the player by the same sufficiently large amount in that direction gives a uniform-equilibrium payoff. The fourth player's higher rewards can be chosen after the cutoff. |
+| Fin4 escape reduction within each singleton sign class | Reduction theorem | [`exists_funded_positive_surplus_escapePacket_of_no_uniformPayoff`](Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionAtlas.lean) | Every four-player counterexample yields a table with a common positive own singleton reward and the same centered terminal rewards. Its uniform-escape packet has one nonsingleton coalition with positive net participant surplus and a uniform positive probability of exiting at each marked date. Excluding these packets throughout a class would settle that class. |
+| Signed Fin4 existence from coalition payoff comparisons | Sufficient condition on the reward table | [`exists_finFour_uniformPayoff_of_outside_and_safe_participation`](Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean) | Choose distinct players A and B. Whenever either of the other two players quits jointly, it earns at most its own singleton payoff. Whenever A quits, it earns at least its own singleton payoff. If A earns at most as much by joining B alone as by letting B quit alone, the original signed game has a uniform-equilibrium payoff. B's entire reward row is unrestricted. All comparisons allow equality. |
 | Exact Fin4 scale resolution and counterexample semidecision | Executable resolution and r.e. equivalence | [`exists_finFourCounterexampleStep_iff_exists_real_infimum_pos`](Research/Quitting/FinFourCounterexampleSemidecision.lean) | A total computable stage search emits only independently checked positive-gap certificates, and emits one iff some real Fin4 reward has positive unrestricted terminal-exploitability infimum. For each normalized rational table, the exact scale resolver terminates at every positive rational scale; zero infimum yields actual profiles at every error and one fixed uniform-equilibrium payoff, while positive infimum forces a finite lower event. This is a global existential semidecision, not a decision procedure for a supplied real table; nontermination has no conclusion. |
 | Finite-deadline timing Nash terminal debt | Unconditional quantitative producer | [`exists_threeDateTimingNash_terminalDebt_le_exactMaximum`](UniformEquilibrium/Diagnostics/Quitting/FiniteDeadlineTimingNashDebt.lean) | Every bounded finite quitting table has a literal three-date timing Nash profile whose full behavioral terminal debt is at most (20 - 8 sqrt 6) times the reward bound; the normalized Fin4 hierarchy consequence reaches level 59 in Research. |
 | Fin4 hard-deadline exact timing-Nash architecture | Unconditional exact boundary theorem | [`tendsto_finiteDeadlineTimingNashWorstExploitability_succ_quarter`](UniformEquilibrium/Diagnostics/Quitting/FinFourHardDeadlineTimingNashWorstCase.lean) | The normalized Fin4 worst-table, worst-exact-equilibrium hard-deadline exploitability tends to 1/4. One checked table has a unique exact Nash law at every deadline and debt above 1/4, while non-Nash finite-clock profiles on that table have debt tending to zero; this is an architecture no-go, not a positive all-profile gap. |
@@ -209,6 +265,7 @@ loaded directly:
 
 ```lean
 import MathUE
+import Paper
 import Theorems
 import Literature
 ```
@@ -232,7 +289,9 @@ The generated `AxiomAudit.lean` imports every `MathUE` and
 `UniformEquilibrium` module and checks their declarations transitively. It
 permits only the standard `propext`, `Quot.sound`, and `Classical.choice`
 axioms and runs as a default Lake target. `Research`, `Theorems`,
-`Experiments`, and `Literature` are outside its audit scope.
+`Experiments`, and `Literature` are outside its audit scope. The separate
+`Paper` target checks its own declarations against the same three permitted
+axioms and also runs in the default build.
 
 Lean 4.36.0 is the required toolchain. Lean 4.32.0 is excluded because of a
 kernel soundness bug.

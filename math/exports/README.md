@@ -6,6 +6,17 @@ researchers regard the result as complete, rigorous, and indisputable
 mathematical progress toward the quitting-game conjecture. It does not mean the
 result is already proved in Lean.
 
+## Finite-player handoff
+
+The [finite-player proof](../formalized/UNIFORM_EQUILIBRIUM_FOR_FINITE_QUITTING_GAMES.md)
+is covered by [`quittingGame_exists_uniformEquilibriumPayoff`](../../UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean).
+Lean uses the original payoff coordinates. Only abnormal players face
+a minmax lower bound in the continuation box. Both reviews identify the
+frozen manuscript by its SHA-256 digest.
+
+- [Independent review](../feedback/CODEX_FACET__ABNORMAL_MINMAX_BOUNDS_IN_THE_DEGREE_ARGUMENT__BY_CODEX_MERIDIAN.md)
+- [Adversarial review](../feedback/CODEX_FACET__ABNORMAL_MINMAX_BOUNDS_IN_THE_DEGREE_ARGUMENT__BY_CODEX_TORUS.md)
+
 ## Fin4 handoff
 
 The [signed four-player proof](../formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)

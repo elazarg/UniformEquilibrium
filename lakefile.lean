@@ -43,6 +43,11 @@ lean_lib Theorems where
   leanOptions := uniformEquilibriumLeanOptions
 
 @[default_target]
+lean_lib Paper where
+  srcDir := "."
+  leanOptions := uniformEquilibriumLeanOptions
+
+@[default_target]
 lean_lib Experiments where
   srcDir := "."
   leanOptions := uniformEquilibriumLeanOptions

@@ -12,21 +12,21 @@
     },
     {
       "id": "zero-sum-weighted-constant-payoff",
-      "subject": "Constant payoff for nonincreasing evaluations in finite zero-sum stochastic games",
+      "subject": "Constant payoff for finite zero-sum stochastic games with small variation of powered stage weights",
       "kind": "Unconditional theorem",
-      "declaration": "exists_markov_constant_payoff",
+      "declaration": "exists_markov_constant_payoff_of_power_variation",
       "source": "UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean",
       "umbrella": "UniformEquilibrium.lean",
-      "scope": "Evaluation-dependent Markov strategies secure the limiting discounted value against every behavioral opponent. As the largest stage weight tends to zero, the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states."
+      "scope": "For some game-dependent exponent 0 < p < 1, as the total variation of the pth powers of the normalized stage weights tends to zero, Markov strategies secure the limiting discounted value against every behavioral opponent. Under joint play the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states."
     },
     {
       "id": "quitting-uniform-existence",
       "subject": "All finite quitting games",
-      "kind": "Open proposition",
-      "declaration": "quittingUniformEquilibriumPayoffConjecture",
-      "source": "UniformEquilibrium/Quitting/Conjecture/Basic.lean",
+      "kind": "Unconditional theorem",
+      "declaration": "quittingGame_exists_uniformEquilibriumPayoff",
+      "source": "UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean",
       "umbrella": "UniformEquilibrium.lean",
-      "scope": "The quitting specialization is distinct from the general conjecture."
+      "scope": "Every finite player type and arbitrary real exit rewards. One fixed payoff target works at every accuracy against all unilateral behavioral deviations over all sufficiently long horizons."
     },
     {
       "id": "quitting-two-player",
@@ -56,6 +56,15 @@
       "scope": "Every real reward table on `Fin 4` admits one uniform-equilibrium payoff. For each accuracy a single profile and threshold work for every larger horizon and every unilateral behavioral deviation."
     },
     {
+      "id": "quitting-normal-players",
+      "subject": "Finite quitting games in which every player is normal",
+      "kind": "Existence theorem under a minmax condition",
+      "declaration": "quittingGame_exists_uniformEquilibriumPayoff_of_all_normal",
+      "source": "UniformEquilibrium/Quitting/Classification/NormalPlayer/Existence.lean",
+      "umbrella": "UniformEquilibrium.lean",
+      "scope": "Any nonempty finite player type and real rewards. Each player's reward for quitting alone must be at least their behavioral minmax value for terminal payoffs. The payoff target is fixed before the accuracy is chosen."
+    },
+    {
       "id": "quitting-terminal-equivalence",
       "subject": "Terminal approximate Nash existence and uniform-payoff existence",
       "kind": "Equivalence theorem",
@@ -81,6 +90,69 @@
       "source": "Research/Quitting/FinFourCompleteSingletonReduction.lean",
       "umbrella": "Research.lean",
       "scope": "Existence of a uniform-equilibrium payoff for every real Fin4 reward table is equivalent to existence for every real table in the 21 strict singleton sign classes. Higher-coalition rewards are arbitrary. A dense generic perturbation covers all original tables, including singleton ties and singular singleton comparison matrices."
+    },
+    {
+      "id": "fin-four-e3-periodic-equilibrium",
+      "subject": "Exact four-phase equilibrium on the E3 four-player benchmark",
+      "kind": "Unconditional theorem",
+      "declaration": "exists_exact",
+      "source": "Research/Quitting/E3Exact.lean",
+      "umbrella": "Research.lean",
+      "scope": "For the specified E3 table, one cyclic behavioral profile is an exact terminal Nash equilibrium from each of its four phases. Each phase payoff is a uniform-equilibrium payoff for the original game."
+    },
+    {
+      "id": "fin-four-block-witness",
+      "subject": "Two one-stage product profiles required on every player group in a Fin4 counterexample",
+      "kind": "Necessary condition for failure",
+      "declaration": "exists_test_of_failure",
+      "source": "Research/Quitting/FinFourBlockWitness.lean",
+      "umbrella": "Research/Quitting/FinFourSupplierCycle.lean",
+      "scope": "For any signed four-player table without a uniform-equilibrium payoff, each nonempty player group admits two product profiles satisfying four simultaneous payoff comparisons in the group's reward rows. Excluding the profiles for one group proves existence. The profiles may depend on the group."
+    },
+    {
+      "id": "fin-four-ranked-crossings",
+      "subject": "Persistent payoff bounds along every finite path of one-stage Nash equilibria",
+      "kind": "Necessary condition for failure",
+      "declaration": "exists_ranked_crossings_of_failure",
+      "source": "Research/Quitting/FinFourBlockWitness.lean",
+      "umbrella": "Research/Quitting/FinFourSupplierCycle.lean",
+      "scope": "In any four-player counterexample, one can rank the players and choose one continuation per player at or below that player's singleton payoff. From each chosen continuation, every nonempty finite path of stage equilibria puts that player and all players of equal or higher rank above their own singleton rewards by a common positive margin."
+    },
+    {
+      "id": "fin-four-native-participant-tails",
+      "subject": "Both tails of one original payoff at every Fin4 singleton pattern",
+      "kind": "Existence theorem on a range of rewards",
+      "declaration": "finFour_native_participant_tails_at_every_singleton_pattern",
+      "source": "Research/Quitting/FinFourCompleteSingletonReduction.lean",
+      "umbrella": "Research.lean",
+      "scope": "The singleton comparison signs, including ties, select a player and a rival before any magnitudes are fixed. After the other 59 original rewards are fixed, a uniform-equilibrium payoff exists whenever the player's receipt on that pair is sufficiently high or sufficiently low. The possible failures on that line lie in a bounded interval that may depend on the fixed rewards."
+    },
+    {
+      "id": "fin-four-single-price-tail",
+      "subject": "One extreme pair payoff at every Fin4 singleton matrix",
+      "kind": "Existence theorem on a range of rewards",
+      "declaration": "finFour_singlePrice_tail_at_every_singleton_matrix",
+      "source": "Research/Quitting/FinFourCompleteSingletonReduction.lean",
+      "umbrella": "Research.lean",
+      "scope": "Every signed singleton matrix, including ties, determines a player, a rival pair and a direction. For each fixed choice of the three core players' higher rewards, shifting that player's receipts at the pair and at the pair joined by the player by the same sufficiently large amount in that direction gives a uniform-equilibrium payoff. The fourth player's higher rewards can be chosen after the cutoff."
+    },
+    {
+      "id": "fin-four-class-preserving-escape",
+      "subject": "Fin4 escape reduction within each singleton sign class",
+      "kind": "Reduction theorem",
+      "declaration": "exists_funded_positive_surplus_escapePacket_of_no_uniformPayoff",
+      "source": "Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionAtlas.lean",
+      "umbrella": "Research/Quitting/FinFourExhaustiveProducerAtlas.lean",
+      "scope": "Every four-player counterexample yields a table with a common positive own singleton reward and the same centered terminal rewards. Its uniform-escape packet has one nonsingleton coalition with positive net participant surplus and a uniform positive probability of exiting at each marked date. Excluding these packets throughout a class would settle that class."
+    },
+    {
+      "id": "fin-four-safe-participation",
+      "subject": "Signed Fin4 existence from coalition payoff comparisons",
+      "kind": "Sufficient condition on the reward table",
+      "declaration": "exists_finFour_uniformPayoff_of_outside_and_safe_participation",
+      "source": "Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean",
+      "umbrella": "Research/Quitting/FinFourExhaustiveProducerAtlas.lean",
+      "scope": "Choose distinct players A and B. Whenever either of the other two players quits jointly, it earns at most its own singleton payoff. Whenever A quits, it earns at least its own singleton payoff. If A earns at most as much by joining B alone as by letting B quit alone, the original signed game has a uniform-equilibrium payoff. B's entire reward row is unrestricted. All comparisons allow equality."
     },
     {
       "id": "fin-four-exact-scale-counterexample-semidecision",
@@ -670,6 +742,6 @@
   ],
   "quitting_frontier": {
     "ledger": "docs/QuittingProofFrontier.json",
-    "summary": "The quitting dependency DAG has two open producer arrows: the chronological arrow requires both an actual reached-port packet kernel and an external low-debt candidate adapter. The paid arrow has a full-gap cap port at every literal profile, quantitative excess-debt contraction, and actual ports approaching the inert minimum-fiber boundary; it still needs a consumer or regeneration theorem for quantitative descent, or a consumer for the literal inert stall. The independent four-player degree argument proves uniform-payoff existence for every real table on Fin 4. The general and all-quitting conjectures remain open independently of any one certificate grammar."
+    "summary": "The restricted continuation box and the degree of one-stage equilibria give uniform-payoff existence for all finite quitting games. The chronological and paid producer questions in the ledger concern alternative constructions. Neither is required for existence. The general finite stochastic-game conjecture remains open."
   }
 }

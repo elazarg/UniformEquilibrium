@@ -8,11 +8,13 @@ noncomputable section
 
 namespace GameTheory
 
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
 open Maths.ChargedPathBudget _root_.Math.Probability
 
-variable {reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4)}
+variable {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
 variable {oldTolerance newTolerance bound chargeTarget : ℝ}
-variable {carrier : Set (Payoff (Fin 4))}
+variable {carrier : Set (Payoff ι)}
 
 /-- Enlarging the tolerance preserves a floor-free weighted packet, literally
 preserving its root sequence, values, horizon, and charge target. -/
@@ -126,16 +128,17 @@ theorem exists_positiveRationalTolerance_hasFiniteRobustBudget_of_not_floorFree
     exact hnoPacket.false (packet.some.weakenTolerance
       (le_trans htoleranceUpper.le (min_le_right _ _)))
 
-/-- In a normal four-player quitting game with rewards bounded by a positive
+/-- In a normal finite quitting game with rewards bounded by a positive
 `M`, failure of uniform-payoff existence forces finite robust capacity in the
 literal outer smoothing box `M + 3`, at some positive rational tolerance no
 larger than one. -/
 theorem exists_positiveRationalTolerance_hasFiniteRobustBudget_of_noUniformPayoff
-    (reward : {S : Finset (Fin 4) // S.Nonempty} → Payoff (Fin 4))
+    [Nonempty ι]
+    (reward : {S : Finset ι // S.Nonempty} → Payoff ι)
     (M : ℝ) (hM : 0 < M)
     (hreward : ∀ terminal player, |reward terminal player| ≤ M)
     (hnormal : ∀ player, IsQuittingNormalPlayer reward player)
-    (hnoUniform : ¬ ∃ payoff : Payoff (Fin 4),
+    (hnoUniform : ¬ ∃ payoff : Payoff ι,
       (quittingGame reward).IsUniformEquilibriumPayoff none payoff) :
     ∃ tolerance : ℚ, 0 < (tolerance : ℝ) ∧ (tolerance : ℝ) ≤ 1 ∧
       (quittingFloorFreeRobustChargedRelation reward

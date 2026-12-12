@@ -9,19 +9,20 @@ import UniformEquilibrium.Quitting.Boundary.Repair.ComplementarityClosed
 import UniformEquilibrium.Quitting.Circulation.DirectionBarycenter
 import UniformEquilibrium.Quitting.Classification.LCP.Normalization
 import UniformEquilibrium.Quitting.Cycles.ConditionedDiffuseStrategicRescaling
+import UniformEquilibrium.Quitting.Stationary.EndpointCompiler
+import UniformEquilibrium.Quitting.Stationary.UpwardTranslation
 
 /-!
 # Compactifying stationary approximate equilibria
 
-A vanishing family of stationary approximate equilibria has three possible
-compactification regimes.  Positive limiting absorption gives an exact
-stationary fixed point.  At vanishing absorption, a tangential family whose
-equilibrium error is little-o of total hazard gives a homogeneous singleton
-LCP solution.  The remaining radial family stays quantitatively close to the
-all-Continue apex.
+For stationary terminal approximate equilibria, a positive limiting hazard yields
+an exact stationary Bellman fixed point and endpoint equilibrium. Shrinking positive
+hazards force a homogeneous singleton LCP solution whenever terminal regret tends
+to zero. The attained unilateral cap bounds the Continue endpoint error by opponent
+absorption times terminal regret, including when opponents never quit.
 
-This file supplies the quantitative tangent estimate and the compactness
-interface.  It makes no claim that stationary approximate equilibria exist.
+For profiles satisfying only the two one-stage endpoint inequalities, the tangent
+estimate instead requires the endpoint error divided by total hazard to tend to zero.
 -/
 
 noncomputable section
@@ -242,18 +243,16 @@ theorem neg_singletonLCPResidual_hazardDirection_le
   have hlower := (abs_le.mp hclose).1
   linarith
 
-/-- The hazard-weighted quadratic singleton residual is controlled by the
-endpoint error divided by total hazard, plus the direction-chart error. -/
-theorem sum_hazardDirection_mul_singletonLCPResidual_le
+private theorem sum_hazardDirection_mul_residual_le_of_continue
     (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
     {M epsilon : ℝ} (hreward : ∀ S who, |reward S who| ≤ M)
     (root : iota → PMF Bool)
     (hpositive : 0 < quittingStationaryTotalHazard root)
     (hhalf : quittingStationaryTotalHazard root ≤ 1 / 2)
-    (hendpoint : IsεQuittingRootEndpointNash reward
-      (fun player ↦ quittingTerminalPayoff reward
-        (quittingStationaryProfile reward root) player)
-      epsilon root) :
+    (hcontinue : ∀ who, -epsilon ≤ (root who true).toReal *
+      quittingRootEndpointDifference reward
+        (fun player ↦ quittingTerminalPayoff reward
+          (quittingStationaryProfile reward root) player) root who) :
     (∑ who, (quittingStationaryHazardDirection root hpositive).weights who *
         singletonLCPResidual (normalizedSoloMatrix reward)
           (quittingStationaryHazardDirection root hpositive) who) ≤
@@ -276,7 +275,7 @@ theorem sum_hazardDirection_mul_singletonLCPResidual_le
     have hupper := (abs_le.mp hclose).2
     have hdirection0 : 0 ≤ direction.weights who := direction.weights_nonneg who
     have hweighted := mul_le_mul_of_nonneg_left hupper hdirection0
-    have hnash := (hendpoint who).2
+    have hnash := hcontinue who
     change -epsilon ≤ (root who true).toReal * difference who at hnash
     have hcoordinate : direction.weights who = (root who true).toReal / H := rfl
     rw [hcoordinate] at hweighted
@@ -304,31 +303,54 @@ theorem sum_hazardDirection_mul_singletonLCPResidual_le
         one_mul, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
       ring
 
-/-- Quantitative tangent estimate: endpoint `epsilon`-Nash at total hazard
-`H` gives homogeneous violation `O(H + epsilon + epsilon/H)`. -/
-theorem homogeneousViolation_hazardDirection_le
+/-- The hazard-weighted quadratic singleton residual is controlled by the
+endpoint error divided by total hazard, plus the direction-chart error. -/
+theorem sum_hazardDirection_mul_singletonLCPResidual_le
     (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
     {M epsilon : ℝ} (hreward : ∀ S who, |reward S who| ≤ M)
-    (hepsilon : 0 ≤ epsilon) (root : iota → PMF Bool)
+    (root : iota → PMF Bool)
     (hpositive : 0 < quittingStationaryTotalHazard root)
     (hhalf : quittingStationaryTotalHazard root ≤ 1 / 2)
     (hendpoint : IsεQuittingRootEndpointNash reward
       (fun player ↦ quittingTerminalPayoff reward
         (quittingStationaryProfile reward root) player)
       epsilon root) :
+    (∑ who, (quittingStationaryHazardDirection root hpositive).weights who *
+        singletonLCPResidual (normalizedSoloMatrix reward)
+          (quittingStationaryHazardDirection root hpositive) who) ≤
+      10 * M * quittingStationaryTotalHazard root +
+        Fintype.card iota * epsilon / quittingStationaryTotalHazard root := by
+  exact sum_hazardDirection_mul_residual_le_of_continue reward hreward root
+    hpositive hhalf (fun who ↦ (hendpoint who).2)
+
+private theorem homogeneousViolation_le_of_continue
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    {M epsilon eta : ℝ} (hreward : ∀ S who, |reward S who| ≤ M)
+    (hepsilon : 0 ≤ epsilon) (root : iota → PMF Bool)
+    (hpositive : 0 < quittingStationaryTotalHazard root)
+    (hhalf : quittingStationaryTotalHazard root ≤ 1 / 2)
+    (hendpoint : IsεQuittingRootEndpointNash reward
+      (fun player ↦ quittingTerminalPayoff reward
+        (quittingStationaryProfile reward root) player)
+      epsilon root)
+    (heta : 0 ≤ eta)
+    (hcontinue : ∀ who, -eta ≤ (root who true).toReal *
+      quittingRootEndpointDifference reward
+        (fun player ↦ quittingTerminalPayoff reward
+          (quittingStationaryProfile reward root) player) root who) :
     homogeneousViolation (normalizedSoloMatrix reward)
         (quittingStationaryHazardDirection root hpositive).weights ≤
       (Fintype.card iota + 1) *
           (10 * M * quittingStationaryTotalHazard root) +
         2 * Fintype.card iota * epsilon +
-        Fintype.card iota * epsilon / quittingStationaryTotalHazard root := by
+        Fintype.card iota * eta / quittingStationaryTotalHazard root := by
   let H := quittingStationaryTotalHazard root
   let direction := quittingStationaryHazardDirection root hpositive
   let residual := fun who ↦ singletonLCPResidual (normalizedSoloMatrix reward)
     direction who
   have hquadratic :
       max 0 (∑ who, direction.weights who * residual who) ≤
-        10 * M * H + Fintype.card iota * epsilon / H := by
+        10 * M * H + Fintype.card iota * eta / H := by
     apply max_le
     · have hM : 0 ≤ M := by
         let player : iota := Classical.arbitrary iota
@@ -337,8 +359,8 @@ theorem homogeneousViolation_hazardDirection_le
           (hreward ⟨{player}, Finset.singleton_nonempty player⟩ player)
       positivity
     · simpa [H, direction, residual] using
-        (sum_hazardDirection_mul_singletonLCPResidual_le
-          reward hreward root hpositive hhalf hendpoint)
+        (sum_hazardDirection_mul_residual_le_of_continue
+          reward hreward root hpositive hhalf hcontinue)
   have hnegative : ∀ who, max 0 (-residual who) ≤ 10 * M * H + 2 * epsilon := by
     intro who
     apply max_le
@@ -357,14 +379,35 @@ theorem homogeneousViolation_hazardDirection_le
   calc
     max 0 (∑ who, direction.weights who * residual who) +
         ∑ who, max 0 (-residual who) ≤
-      (10 * M * H + Fintype.card iota * epsilon / H) +
+      (10 * M * H + Fintype.card iota * eta / H) +
         ∑ who, (10 * M * H + 2 * epsilon) :=
       add_le_add hquadratic (Finset.sum_le_sum (fun who _ ↦ hnegative who))
     _ = (Fintype.card iota + 1) * (10 * M * H) +
         2 * Fintype.card iota * epsilon +
-        Fintype.card iota * epsilon / H := by
+        Fintype.card iota * eta / H := by
       rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
       ring
+
+/-- Quantitative tangent estimate: endpoint `epsilon`-Nash at total hazard
+`H` gives homogeneous violation `O(H + epsilon + epsilon/H)`. -/
+theorem homogeneousViolation_hazardDirection_le
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    {M epsilon : ℝ} (hreward : ∀ S who, |reward S who| ≤ M)
+    (hepsilon : 0 ≤ epsilon) (root : iota → PMF Bool)
+    (hpositive : 0 < quittingStationaryTotalHazard root)
+    (hhalf : quittingStationaryTotalHazard root ≤ 1 / 2)
+    (hendpoint : IsεQuittingRootEndpointNash reward
+      (fun player ↦ quittingTerminalPayoff reward
+        (quittingStationaryProfile reward root) player)
+      epsilon root) :
+    homogeneousViolation (normalizedSoloMatrix reward)
+        (quittingStationaryHazardDirection root hpositive).weights ≤
+      (Fintype.card iota + 1) *
+          (10 * M * quittingStationaryTotalHazard root) +
+        2 * Fintype.card iota * epsilon +
+        Fintype.card iota * epsilon / quittingStationaryTotalHazard root := by
+  exact homogeneousViolation_le_of_continue reward hreward hepsilon root hpositive hhalf
+    hendpoint hepsilon (fun who ↦ (hendpoint who).2)
 
 /-- The `R₀` margin inherits the same tangent bound. -/
 theorem r0Margin_normalizedSoloMatrix_le_of_stationaryEndpointNash
@@ -388,6 +431,161 @@ theorem r0Margin_normalizedSoloMatrix_le_of_stationaryEndpointNash
         (quittingStationaryHazardDirection root hpositive).total_of_fintype⟩)).trans
       (homogeneousViolation_hazardDirection_le
         reward hreward hepsilon root hpositive hhalf hendpoint)
+
+omit [Nonempty iota] in
+/-- Against a genuine stationary terminal equilibrium the Continue endpoint regret
+is bounded by opponent absorption times the full terminal error. The zero-rival
+case uses the zero absorbing contribution of the deleted row. -/
+theorem stationary_continue_endpoint_regret_le_opponentMass_mul
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    {epsilon : ℝ} (root : iota → PMF Bool)
+    (hpositive : 0 < quittingStationaryTotalHazard root)
+    (hnash : (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+      epsilon (quittingStationaryProfile reward root)) (who : iota) :
+    -(root who true).toReal * quittingRootEndpointDifference reward
+        (fun player ↦ quittingTerminalPayoff reward
+          (quittingStationaryProfile reward root) player) root who ≤
+      quittingRootOpponentAbsorptionMass root who * epsilon := by
+  let v := quittingTerminalPayoff reward (quittingStationaryProfile reward root) who
+  let m := quittingRootOpponentAbsorptionMass root who
+  let a := quittingStationaryFixedOpponentsContinueReward reward root who
+  let d := quittingRootEndpointDifference reward
+    (fun player ↦ quittingTerminalPayoff reward
+      (quittingStationaryProfile reward root) player) root who
+  obtain ⟨dev, hdev⟩ := exists_quittingTerminalPayoff_update_stationary_eq_cap reward root who
+  have hcap := hnash who dev
+  rw [hdev, quittingStationaryUnilateralCap_eq_max_div] at hcap
+  have hnever : a / m ≤ v + epsilon := (le_max_right _ _).trans hcap
+  have hm : 0 ≤ m := quittingRootAbsorptionMass_nonneg _
+  have ha : a ≤ (v + epsilon) * m := by
+    rcases hm.eq_or_lt with hz | hp
+    · have hc : quittingStationaryFixedOpponentsContinueMass root who = 1 := by
+        change 0 = 1 - quittingStationaryFixedOpponentsContinueMass root who at hz
+        linarith
+      rw [← hz, mul_zero]
+      exact (quittingStationaryFixedOpponentsContinueReward_eq_zero_of_mass_eq_one
+        reward hc).le
+    · exact (div_le_iff₀ hp).mp hnever
+  have hpos : 0 < quittingRootAbsorptionMass root :=
+    sub_pos.mpr (quittingStationaryContinueMass_lt_one_of_totalHazard_pos root hpositive)
+  obtain ⟨hg, _, hb⟩ := quittingStationaryGain_identities reward root who
+  change quittingRootAbsorptionMass root * d = _ at hg
+  rw [← hg] at hb
+  change quittingRootAbsorptionMass root * (a - m * v) =
+    -(root who true).toReal * (quittingRootAbsorptionMass root * d) at hb
+  have heq : a - m * v = -(root who true).toReal * d := by
+    apply mul_left_cancel₀ hpos.ne'
+    rw [hb]
+    ring
+  change -(root who true).toReal * d ≤ m * epsilon
+  rw [← heq]
+  linarith [show a ≤ m * v + m * epsilon by convert ha using 1; ring]
+
+/-- Rate-free bound for the normalized direction’s homogeneous violation at a stationary terminal
+approximate Nash equilibrium, with arbitrary signed terminal rewards. -/
+theorem homogeneousViolation_hazardDirection_le_of_stationaryTerminalNash
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    {M epsilon : ℝ} (hreward : ∀ S who, |reward S who| ≤ M)
+    (hepsilon : 0 ≤ epsilon) (root : iota → PMF Bool)
+    (hpositive : 0 < quittingStationaryTotalHazard root)
+    (hhalf : quittingStationaryTotalHazard root ≤ 1 / 2)
+    (hnash : (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+      epsilon (quittingStationaryProfile reward root)) :
+    homogeneousViolation (normalizedSoloMatrix reward)
+        (quittingStationaryHazardDirection root hpositive).weights ≤
+      (Fintype.card iota + 1) * (10 * M * quittingStationaryTotalHazard root) +
+      3 * Fintype.card iota * epsilon := by
+  have hendpoint := (isεQuittingRootEndpointNash_iff_isεQuittingRootNash
+    reward _ _ _).2 (isεQuittingRootNash_of_isεAsymptoticNash_stationary
+      reward root epsilon hnash)
+  have hbound := homogeneousViolation_le_of_continue reward hreward hepsilon root
+    hpositive hhalf hendpoint (mul_nonneg hpositive.le hepsilon) (fun who ↦ by
+      have h := (stationary_continue_endpoint_regret_le_opponentMass_mul
+        reward root hpositive hnash who).trans (mul_le_mul_of_nonneg_right
+          (quittingRootOpponentAbsorptionMass_le_stationaryTotalHazard root who) hepsilon)
+      linarith)
+  convert hbound using 1
+  field_simp [hpositive.ne']
+  ring
+
+/-- Rate-free bound for the homogeneous singleton margin at a stationary terminal
+approximate Nash equilibrium, with arbitrary signed terminal rewards. -/
+theorem r0Margin_normalizedSoloMatrix_le_of_stationaryTerminalNash
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    {M epsilon : ℝ} (hreward : ∀ S who, |reward S who| ≤ M)
+    (hepsilon : 0 ≤ epsilon) (root : iota → PMF Bool)
+    (hpositive : 0 < quittingStationaryTotalHazard root)
+    (hhalf : quittingStationaryTotalHazard root ≤ 1 / 2)
+    (hnash : (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+      epsilon (quittingStationaryProfile reward root)) :
+    r0Margin (normalizedSoloMatrix reward) ≤
+      (Fintype.card iota + 1) * (10 * M * quittingStationaryTotalHazard root) +
+      3 * Fintype.card iota * epsilon := by
+  apply (r0Margin_le _ (GameTheory.Math.Probability.mem_simplexWeights.mpr
+    ⟨(quittingStationaryHazardDirection root hpositive).weights_nonneg,
+      (quittingStationaryHazardDirection root hpositive).total_of_fintype⟩)).trans
+  exact homogeneousViolation_hazardDirection_le_of_stationaryTerminalNash
+    reward hreward hepsilon root hpositive hhalf hnash
+
+/-- An R₀ singleton matrix imposes a positive regret floor in a punctured
+neighborhood of the all-Continue stationary root. -/
+theorem exists_stationaryTerminalRegret_floor_of_isR0
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    (hR0 : IsR0Matrix (normalizedSoloMatrix reward)) :
+    ∃ delta : ℝ, 0 < delta ∧ ∀ (root : iota → PMF Bool) (epsilon : ℝ),
+      0 < quittingStationaryTotalHazard root → quittingStationaryTotalHazard root < delta →
+      0 ≤ epsilon → (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+        epsilon (quittingStationaryProfile reward root) → delta ≤ epsilon := by
+  let margin := r0Margin (normalizedSoloMatrix reward)
+  let M := quittingRewardBound reward
+  let A : ℝ := (Fintype.card iota + 1) * (10 * M)
+  let B : ℝ := 3 * Fintype.card iota
+  have hm : 0 < margin := (r0Margin_pos_iff_isR0Matrix _).2 hR0
+  have hM : 0 ≤ M := quittingRewardBound_nonneg reward
+  have hA : 0 ≤ A := by dsimp [A]; positivity
+  have hB : 0 ≤ B := by dsimp [B]; positivity
+  have hden : 0 < A + B + 1 := by linarith
+  let delta := min (1 / 2 : ℝ) (margin / (A + B + 1))
+  have hd : 0 < delta := lt_min (by norm_num) (div_pos hm hden)
+  refine ⟨delta, hd, ?_⟩
+  intro root epsilon hpos hsmall he hnash
+  by_contra! hbad
+  have hbound := r0Margin_normalizedSoloMatrix_le_of_stationaryTerminalNash reward
+    (abs_reward_le_quittingRewardBound reward) he root hpos
+    (hsmall.le.trans (min_le_left _ _)) hnash
+  have hbound' : margin ≤ A * quittingStationaryTotalHazard root + B * epsilon := by
+    simpa only [A, B, M, margin, mul_assoc] using hbound
+  have hupper := hbound'.trans (add_le_add (mul_le_mul_of_nonneg_left hsmall.le hA)
+    (mul_le_mul_of_nonneg_left hbad.le hB))
+  have hscale : delta * (A + B + 1) ≤ margin :=
+    (le_div_iff₀ hden).mp (min_le_right _ _)
+  linarith [show delta * (A + B + 1) = A * delta + B * delta + delta by ring]
+
+/-- A shrinking positive-hazard family of genuine stationary terminal equilibria
+with vanishing regret forces a homogeneous singleton solution, at any relative rate. -/
+theorem singletonLCPFeasible_of_stationaryTerminalNash_vanishingHazard
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    (epsilon : ℕ → ℝ) (roots : ℕ → iota → PMF Bool)
+    (hepsilon : ∀ n, 0 ≤ epsilon n)
+    (hpositive : ∀ᶠ n in atTop, 0 < quittingStationaryTotalHazard (roots n))
+    (hnash : ∀ n, (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+      (epsilon n) (quittingStationaryProfile reward (roots n)))
+    (hhazard : Tendsto (fun n ↦ quittingStationaryTotalHazard (roots n)) atTop (nhds 0))
+    (herror : Tendsto epsilon atTop (nhds 0)) :
+    SingletonLCPFeasible (normalizedSoloMatrix reward) := by
+  by_contra hno
+  have hmargin := (r0Margin_pos_iff_isR0Matrix _).2
+    ((isR0Matrix_iff_not_singletonLCPFeasible _).2 hno)
+  let M := quittingRewardBound reward
+  have hlim := ((hhazard.const_mul (10 * M)).const_mul
+    ((Fintype.card iota : ℝ) + 1)).add (herror.const_mul (3 * (Fintype.card iota : ℝ)))
+  simp only [mul_zero, add_zero] at hlim
+  apply hmargin.not_ge
+  apply ge_of_tendsto hlim
+  filter_upwards [hpositive, hhazard.eventually_lt_const (by norm_num : (0 : ℝ) < 1 / 2)]
+    with n hn hhalf
+  exact r0Margin_normalizedSoloMatrix_le_of_stationaryTerminalNash reward
+    (abs_reward_le_quittingRewardBound reward) (hepsilon n) (roots n) hn hhalf.le (hnash n)
 
 /-- A tangential vanishing-hazard family of stationary endpoint equilibria
 produces a homogeneous singleton-LCP solution.  Tangential means that both
@@ -662,5 +860,78 @@ theorem exactStationaryEndpoint_or_nearAllContinue_of_stationaryApproximable
         reward (roots n) (epsilon n) (hnash n)
     exact exists_exactStationaryEndpoint_of_hazard_floor
       reward epsilon roots hfloor hepsilonLimit hhazard hendpoint
+
+/-- With an R₀ singleton matrix and a positive own singleton, stationary terminal
+approximability yields an exact positive-hazard Bellman fixed point and endpoint Nash root. -/
+theorem exists_exactStationaryEndpoint_of_stationaryApproximable_of_isR0
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    (hR0 : IsR0Matrix (normalizedSoloMatrix reward))
+    (who : iota) (hsolo : 0 < reward (quittingSingletonTerminal who) who)
+    (happrox : ∀ epsilon : ℝ, 0 < epsilon →
+      ∃ root : iota → PMF Bool,
+        (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+          epsilon (quittingStationaryProfile reward root)) :
+    ∃ value : Payoff iota, ∃ root : QuittingRootSimplex iota,
+      0 < quittingStationaryTotalHazard (quittingRootOfSimplex root) ∧
+      value = quittingRootSuccessorPayoff reward value (quittingRootOfSimplex root) ∧
+      IsεQuittingRootEndpointNash reward value 0 (quittingRootOfSimplex root) := by
+  obtain hexact | hnear :=
+    exactStationaryEndpoint_or_nearAllContinue_of_stationaryApproximable reward happrox
+  · exact hexact
+  exfalso
+  let epsilon : ℕ → ℝ := fun n ↦ 1 / ((n : ℝ) + 1)
+  have hpos : ∀ n, 0 < epsilon n := fun n ↦ by dsimp [epsilon]; positivity
+  have hlim : Tendsto epsilon atTop (nhds 0) := by
+    simpa [epsilon, Function.comp_def] using
+      (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).comp (tendsto_add_atTop_nat 1)
+  choose roots hnash hsmall using fun n ↦ hnear (epsilon n) (hpos n)
+  have htotal : Tendsto (fun n ↦ quittingStationaryTotalHazard (roots n)) atTop (nhds 0) := by
+    apply squeeze_zero (fun n ↦ Finset.sum_nonneg (fun _ _ ↦ ENNReal.toReal_nonneg))
+      (fun n ↦ (Finset.sum_le_sum (fun player (_ : player ∈ Finset.univ) ↦
+        (hsmall n player).le)).trans_eq _) (by simpa using hlim.const_mul (Fintype.card iota : ℝ))
+    simp
+  have hpositive : ∀ᶠ n in atTop, 0 < quittingStationaryTotalHazard (roots n) := by
+    filter_upwards [hlim.eventually_lt_const hsolo] with n hn
+    exact (quittingRootAbsorptionMass_pos_of_stationaryNash_of_singleton
+      reward (roots n) (hpos n).le who hn (hnash n)).trans_le
+        (quittingRootAbsorptionMass_le_stationaryTotalHazard (roots n))
+  exact (isR0Matrix_iff_not_singletonLCPFeasible _).1 hR0
+    (singletonLCPFeasible_of_stationaryTerminalNash_vanishingHazard reward
+      epsilon roots (fun n ↦ (hpos n).le) hpositive hnash htotal hlim)
+
+/-- With nonnegative own singleton rewards and an R₀ singleton matrix, stationary
+terminal approximability yields a single exact stationary terminal equilibrium against
+all behavioral deviations. When all own singleton rewards vanish, all-Continue suffices. -/
+theorem exists_exactStationaryTerminalNash_of_stationaryApproximable_of_isR0
+    (reward : {S : Finset iota // S.Nonempty} → Payoff iota)
+    (hR0 : IsR0Matrix (normalizedSoloMatrix reward))
+    (hown : ∀ who, 0 ≤ reward (quittingSingletonTerminal who) who)
+    (happrox : ∀ epsilon : ℝ, 0 < epsilon →
+      ∃ root : iota → PMF Bool,
+        (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+          epsilon (quittingStationaryProfile reward root)) :
+    ∃ root : iota → PMF Bool,
+      (quittingGame reward).IsεAsymptoticNash (quittingTerminalPayoff reward)
+        0 (quittingStationaryProfile reward root) := by
+  by_cases hpos : ∃ who, 0 < reward (quittingSingletonTerminal who) who
+  · obtain ⟨who, hw⟩ := hpos
+    obtain ⟨value, root, hhazard, hfixed, hnash⟩ :=
+      exists_exactStationaryEndpoint_of_stationaryApproximable_of_isR0
+        reward hR0 who hw happrox
+    let row := quittingRootOfSimplex root
+    refine ⟨row, (isZeroAsymptoticNash_stationary_iff_boundary_of_fixedPoint_endpointNash
+      reward row value (quittingStationaryContinueMass_lt_one_of_totalHazard_pos row hhazard)
+      hfixed hnash).2 ?_⟩
+    intro player hmass
+    have hroot := (isZeroQuittingRootEndpointNash_iff_isZeroQuittingRootNash
+      reward value row).1 hnash
+    have hquit := (quittingStationaryEndpointBounds_of_fixedPoint_rootNash
+      reward row value hfixed hroot player).1
+    rwa [max_eq_right (hown player), ←
+      quittingStationaryFixedOpponentsQuitValue_eq_singleton_of_mass_eq_one
+        reward row player hmass]
+  · refine ⟨quittingAllContinueRoot, ?_⟩
+    apply (isεAsymptoticNash_quittingAlwaysContinue_iff reward le_rfl).2
+    exact fun who ↦ not_lt.mp (fun h ↦ hpos ⟨who, h⟩)
 
 end GameTheory

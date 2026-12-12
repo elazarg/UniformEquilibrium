@@ -88,6 +88,7 @@ import Research.Quitting.DiffuseTailNonvacuity
 import Research.Quitting.DiffuseApproximateDeletion
 import Research.Quitting.DissipativePeriodizationCompleteness
 import Research.Quitting.DynamicDebtTerminalSemanticBridge
+import Research.Quitting.E3Exact
 import Research.Quitting.EnrichedSeamCompression
 import Research.Quitting.EscapeAwareQuantileClockHierarchy
 import Research.Quitting.EscapeAwareQuantileClockMidpoint
@@ -95,7 +96,9 @@ import Research.Quitting.EscapeAwareQuantileClockPolynomialLower
 import Research.Quitting.EscapeAwareQuantileClockTransport
 import Research.Quitting.ExactNashBellmanRepairReturnTrichotomy
 import Research.Quitting.ExactPrefixAtomTransport
+import Research.Quitting.FinFourAxisReturn
 import Research.Quitting.FinFourAxisSignCoverage
+import Research.Quitting.FinFourSupplierCycle
 import Research.Quitting.FinFourCompleteSingletonReduction
 import Research.Quitting.FinFourConstrainedRootNormalWorkRegression
 import Research.Quitting.FinFourCounterexampleSemidecision
@@ -115,6 +118,7 @@ import Research.Quitting.FinFourMaximalRayZeroMinimumRegressions
 import Research.Quitting.FinFourNegativeChordCycle
 import Research.Quitting.FinFourNonnegativeReciprocalPattern
 import Research.Quitting.FinFourPositiveAxisDegree
+import Research.Quitting.FinFourPairRestart
 import Research.Quitting.FinFourPositiveAxisProducer
 import Research.Quitting.FinFourProducerAtlas.ActualLowTail
 import Research.Quitting.FinFourProducerAtlas.CanonicalPairMinimumEndpointRenewal
@@ -172,6 +176,7 @@ import Research.Quitting.HandshakeClub
 import Research.Quitting.HazardSummability
 import Research.Quitting.HolonomyEquivalenceCompression
 import Research.Quitting.HarmonicReservoirConsumer
+import Research.Quitting.HostileSingletonAnchor
 import Research.Quitting.LiveRootExploitabilityFactorization
 import Research.Quitting.LocalPeriodicAnchorObstructions
 import Research.Quitting.MinimumCertifiedForcedOwnerOrientation
@@ -245,3 +250,4 @@ import Research.Quitting.TwoReservoirConsumer
 import Research.Quitting.UniqueAllContinueCapStackNoGo
 import Research.Quitting.CemeteryPairClockDispatcher
 import Research.Quitting.FinFourProducerAtlas.MinimumReturnPacketSilentPaddingAdapter
+import Research.Quitting.FinFourTwoObserverPrices

@@ -1,4 +1,4 @@
-import MathUE.Topology.AmbientDegree
+import MathUE.Topology.AmbientDegreeHomotopyNormalization
 import MathUE.LinearProgramming.R0Degree
 
 /-!
@@ -149,5 +149,118 @@ theorem eventually_normalizedLocalSignedCount_eq_ambientDegree_lcpMinMap_zero
   let problem := lcpMinBoxProblem matrix 0 0 2 (by norm_num)
   exact problem.eventually_normalizedLocalSignedCount_eq_localDegree (diagonalCentralRegion n)
       (isIsolating_lcpMinBoxProblem_zero_of_isR0Matrix matrix hR0 2 (by norm_num))
+
+/-- Multiply each homogeneous residual by the sum of the other coordinates
+before taking its coordinatewise minimum with the point. -/
+def otherCoordinateSumMinMap (matrix : Matrix (Fin n) (Fin n) ℝ)
+    (point : Fin n → ℝ) (i : Fin n) : ℝ :=
+  min (point i) ((∑ j ∈ Finset.univ.erase i, point j) * lcpResidual matrix 0 point i)
+
+private def otherCoordinateSumHomotopy (matrix : Matrix (Fin n) (Fin n) ℝ)
+    (data : ℝ × (Fin n → ℝ)) (i : Fin n) : ℝ :=
+  min (data.2 i) (((1 - data.1) * (∑ j ∈ Finset.univ.erase i, data.2 j) + data.1) *
+    lcpResidual matrix 0 data.2 i)
+
+private theorem continuous_otherCoordinateSumHomotopy (matrix : Matrix (Fin n) (Fin n) ℝ) :
+    Continuous (otherCoordinateSumHomotopy matrix) := by
+  apply continuous_pi
+  intro i
+  unfold otherCoordinateSumHomotopy
+  exact ((continuous_apply i).comp continuous_snd).min
+    (((continuous_const.sub continuous_fst).mul
+      (continuous_finsetSum _ fun j _ => (continuous_apply j).comp continuous_snd)
+      |>.add continuous_fst).mul
+      (((continuous_apply i).comp (continuous_lcpResidual matrix 0)).comp continuous_snd))
+
+private theorem otherCoordinateSumHomotopy_zero
+    (matrix : Matrix (Fin n) (Fin n) ℝ) (hdiag : ∀ i, matrix i i = 0)
+    (hR0 : IsR0Matrix matrix) (time : Icc (0 : ℝ) 1) (point : Fin n → ℝ)
+    (hzero : otherCoordinateSumHomotopy matrix (time, point) = 0) : point = 0 := by
+  have hmin (i : Fin n) := congrFun hzero i
+  simp only [otherCoordinateSumHomotopy, Pi.zero_apply] at hmin
+  have hnonneg (i : Fin n) : 0 ≤ point i := (le_min_iff.mp (hmin i).ge).1
+  apply (lcpMinMap_zero_eq_zero_iff_of_isR0Matrix matrix hR0 point).mp
+  funext i
+  change min (point i) (lcpResidual matrix 0 point i) = 0
+  let total := ∑ j ∈ Finset.univ.erase i, point j
+  have htotal : 0 ≤ total := Finset.sum_nonneg (fun j _ => hnonneg j)
+  by_cases hvanish : total = 0
+  · have hz := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hnonneg j)).mp hvanish
+    have hres : lcpResidual matrix 0 point i = 0 := by
+      simp only [lcpResidual, Pi.zero_apply, zero_add]
+      apply Finset.sum_eq_zero
+      intro j _
+      by_cases heq : j = i
+      · simp [heq, hdiag]
+      · simp [hz j (Finset.mem_erase.mpr ⟨heq, Finset.mem_univ _⟩)]
+    simp [hres, hnonneg i]
+  · have hstrict : 0 < total := lt_of_le_of_ne htotal (Ne.symm hvanish)
+    have hmul : 0 < (1 - (time : ℝ)) * total + time := by
+      by_cases ht : (time : ℝ) = 0
+      · simpa [ht] using hstrict
+      · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr time.2.2) htotal)
+          (lt_of_le_of_ne time.2.1 (Ne.symm ht))
+    have hi : min (point i) (((1 - (time : ℝ)) * total + time) *
+        lcpResidual matrix 0 point i) = 0 := hmin i
+    have hr := nonneg_of_mul_nonneg_right (le_min_iff.mp hi.ge).2 hmul
+    by_cases hp : point i = 0
+    · simp [hp, hr]
+    · rcases min_choice (point i)
+          (((1 - (time : ℝ)) * total + time) * lcpResidual matrix 0 point i) with hl | hr'
+      · exact (hp (hl.symm.trans hi)).elim
+      · have hv := (mul_eq_zero.mp (hr'.symm.trans hi)).resolve_left hmul.ne'
+        simp [hv, hnonneg i]
+
+
+private theorem otherCoordinateSumHomotopy_at_zero (matrix : Matrix (Fin n) (Fin n) ℝ) :
+    (fun point => otherCoordinateSumHomotopy matrix (0, point)) =
+      otherCoordinateSumMinMap matrix := by
+  funext point i
+  simp [otherCoordinateSumHomotopy, otherCoordinateSumMinMap]
+
+private theorem otherCoordinateSumHomotopy_at_one (matrix : Matrix (Fin n) (Fin n) ℝ) :
+    (fun point => otherCoordinateSumHomotopy matrix (1, point)) = lcpMinMap matrix 0 := by
+  funext point i
+  simp [otherCoordinateSumHomotopy, lcpMinMap]
+
+theorem continuous_otherCoordinateSumMinMap (matrix : Matrix (Fin n) (Fin n) ℝ) :
+    Continuous (otherCoordinateSumMinMap matrix) := by
+  rw [← otherCoordinateSumHomotopy_at_zero]
+  exact (continuous_otherCoordinateSumHomotopy matrix).comp
+    (continuous_const.prodMk continuous_id)
+
+private theorem otherCoordinateSumHomotopy_frontier
+    (matrix : Matrix (Fin n) (Fin n) ℝ) (hdiag : ∀ i, matrix i i = 0)
+    (hR0 : IsR0Matrix matrix) (region : Set (Fin n → ℝ)) (hopen : IsOpen region)
+    (horigin : 0 ∈ region) (time : Icc (0 : ℝ) 1) (point : Fin n → ℝ)
+    (hpoint : point ∈ frontier region) : otherCoordinateSumHomotopy matrix (time, point) ≠ 0 := by
+  intro heq
+  have hz := otherCoordinateSumHomotopy_zero matrix hdiag hR0 time point heq
+  subst point
+  exact hpoint.2 (by simpa only [hopen.interior_eq] using horigin)
+
+theorem otherCoordinateSumMinMap_ne_zero_on_frontier_of_isR0Matrix
+    (matrix : Matrix (Fin n) (Fin n) ℝ) (hdiag : ∀ i, matrix i i = 0)
+    (hR0 : IsR0Matrix matrix) (region : Set (Fin n → ℝ)) (hopen : IsOpen region)
+    (horigin : 0 ∈ region) (point : Fin n → ℝ) (hpoint : point ∈ frontier region) :
+    otherCoordinateSumMinMap matrix point ≠ 0 := by
+  rw [← otherCoordinateSumHomotopy_at_zero]
+  exact otherCoordinateSumHomotopy_frontier matrix hdiag hR0 region hopen horigin 0 point hpoint
+
+/-- The extra coordinate-sum factor preserves the ambient degree of a hollow
+R0 matrix on every bounded open neighborhood of the origin. -/
+theorem ambientDegree_otherCoordinateSumMinMap_eq_r0Degree
+    (matrix : Matrix (Fin n) (Fin n) ℝ) (hdiag : ∀ i, matrix i i = 0)
+    (hR0 : IsR0Matrix matrix) (region : Set (Fin n → ℝ)) (hopen : IsOpen region)
+    (hbounded : Bornology.IsBounded region) (horigin : 0 ∈ region) :
+    ambientDegree (otherCoordinateSumMinMap matrix) region 0 hopen hbounded
+      (continuous_otherCoordinateSumMinMap matrix).continuousOn
+      (otherCoordinateSumMinMap_ne_zero_on_frontier_of_isR0Matrix
+        matrix hdiag hR0 region hopen horigin) = r0Degree matrix hR0 := by
+  have hdegree := ambientDegree_homotopy (otherCoordinateSumHomotopy matrix) region 0
+    hopen hbounded (continuous_otherCoordinateSumHomotopy matrix).continuousOn
+    (otherCoordinateSumHomotopy_frontier matrix hdiag hR0 region hopen horigin)
+  rw [← ambientDegree_lcpMinMap_zero_eq_r0Degree matrix hR0 region hopen hbounded horigin]
+  simpa only [otherCoordinateSumHomotopy_at_zero, otherCoordinateSumHomotopy_at_one] using hdegree
 
 end Math.LinearProgramming

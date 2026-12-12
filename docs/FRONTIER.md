@@ -27,6 +27,48 @@ Current proposition and capstone declarations are generated in
 [`STATUS.md`](STATUS.md). The declaration index does not substitute for a Lean
 build.
 
+## Existence for every finite quitting game
+
+[`quittingGame_exists_uniformEquilibriumPayoff`](../UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean)
+proves [the finite-quitting proposition](../UniformEquilibrium/Quitting/Conjecture/Basic.lean)
+for every finite player type and every real reward table. In the same file,
+`quittingGame_exists_uniformEquilibriumPayoff_explicit` spells out the
+sup-norm payoff bound and all unilateral behavioral deviations with a common
+threshold of at least one stage. The general stochastic-game question
+remains open. The proof for quitting games uses the unique history of
+continued play in the live state.
+
+If nobody can earn a positive payoff by quitting alone, perpetual
+continuation gives the zero payoff. This includes the empty player set.
+Otherwise the proof reindexes the players by a nonempty `Fin n`.
+
+1. The [restricted box](../UniformEquilibrium/Quitting/Classification/FinitePlayer/Basic.lean)
+   imposes a minmax lower bound only on players whose solo reward is
+   strictly below their minmax. [Exact one-stage equilibria](../UniformEquilibrium/Quitting/Classification/FinitePlayer/Bounds.lean)
+   preserve the box. It also contains the reward vector for each normal
+   player quitting alone.
+2. [Finite paths](../UniformEquilibrium/Quitting/Projective/FiniteFailurePotential.lean)
+   carry weight equal to the sum of the conditional absorption probabilities.
+   At sufficiently small tolerance, a normal player's large shortfall from
+   minmax [decreases at each step](../UniformEquilibrium/Quitting/Bellman/Finite/FiniteEndpointErrorPunishmentFloor.lean).
+   Discarding a bounded initial segment leaves approximate minmax bounds
+   for every player. If path weights are unbounded at every positive
+   tolerance, the remaining paths give the [finite packets](../UniformEquilibrium/Quitting/Projective/AbsorptionWeightedForwardPacketProducer.lean)
+   sufficient for a uniform-equilibrium payoff.
+3. Thus failure of existence would bound the weights at some positive
+   tolerance. Smoothing the supremum of attainable path weights from each
+   point by [positive translations](../UniformEquilibrium/Quitting/Projective/FloorRobustCapacitySmoothing.lean)
+   gives a differentiable function decreasing by at least the absorption
+   probability at each exact equilibrium.
+4. [The degree argument](../UniformEquilibrium/Quitting/Classification/FinitePlayer/PotentialExclusion.lean)
+   excludes that function. Only normal players can have zero margin over
+   their solo rewards on this box. A player with a positive solo reward
+   is normal, and their solo-exit vector already has nonpositive minimum
+   margin. This supplies the starting point for the degree argument.
+
+The specialized proofs below share parts of the degree argument. The
+remaining open questions in the ledger concern alternative constructions.
+
 ## Four-player existence
 
 [`quittingGame_exists_uniformEquilibriumPayoff_fourPlayer`](../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean)
@@ -35,17 +77,36 @@ only input. A single payoff target works for all accuracies, and the
 profile for each accuracy covers all sufficiently long horizons and
 every unilateral behavioral deviation.
 
-Failure would give a continuously differentiable potential on the
-signed box of continuation payoffs. At every exact one-stage Nash
-equilibrium it must decrease by at least the probability of quitting.
-[`GameTheory.FourPlayer.no_exactRootPotential`](../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean)
-excludes that potential using the following results.
+A hypothetical four-player counterexample would have a
+[full normal core](../UniformEquilibrium/Quitting/Classification/LCP/ThreeCore/AmbientCarrierElimination.lean).
+[Every member of that core is normal](../UniformEquilibrium/Quitting/Classification/LCP/NormalCorePunishmentNormal.lean),
+so the next theorem rules out the counterexample. This is where the
+proof uses the four-player assumption.
 
-- The [hazard equation](../UniformEquilibrium/Quitting/Classification/FourPlayer/HazardField.lean)
+## Finite quitting games with all players normal
+
+[`quittingGame_exists_uniformEquilibriumPayoff_of_all_normal`](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Existence.lean)
+applies to any nonempty finite player set. For each player $i$ the
+[normality assumption](../UniformEquilibrium/Quitting/Classification/AbnormalPlayers.lean)
+requires the reward for quitting alone to be at least
+$\inf_{\sigma_{-i}}\sup_{\tau_i} U_i(\tau_i,\sigma_{-i})$.
+Here $U_i$ is expected terminal payoff, the opponents use independent
+behavioral strategies, and the supremum allows any unilateral strategy.
+[Relabeling players](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Reindex.lean)
+preserves this [minmax value](../UniformEquilibrium/Quitting/Stationary/MinMax.lean).
+
+Under normality, [failure would give a continuously differentiable potential](../UniformEquilibrium/Quitting/Projective/NormalFailurePotential.lean)
+on the signed box of continuation payoffs. At every exact one-stage Nash
+equilibrium it must decrease by at least the probability of quitting.
+[`GameTheory.QuittingNormal.no_exactRootPotential`](../UniformEquilibrium/Quitting/Classification/NormalPlayer/PotentialExclusion.lean)
+excludes that potential for every nonzero finite dimension. This last
+step uses no normality assumption.
+
+- The [hazard equation](../UniformEquilibrium/Quitting/Classification/NormalPlayer/HazardField.lean)
   has precisely the one-stage Nash products as zeros. When all continuation
   payoffs are strictly above the corresponding singleton rewards, the
   all-Continue root is isolated with local degree one.
-- [`exists_uniform_passage`](../UniformEquilibrium/Quitting/Classification/FourPlayer/Passage.lean)
+- [`exists_uniform_passage`](../UniformEquilibrium/Quitting/Classification/NormalPlayer/Passage.lean)
   turns descent near a singleton face into a path with a uniform drop
   in the potential.
 - [`exists_crossing`](../MathUE/Topology/CriticalLevel.lean) gives two paths
@@ -72,6 +133,429 @@ original tables with singleton ties or singular comparison matrices.
 Each remaining class asks for existence for every real reward completion
 with that singleton sign pattern, including arbitrary higher-coalition
 rewards.
+
+The Research theorem
+`finFourUniformPayoff_iff_jointSoloRoles` further reduces all signed Fin4
+games to generic tables with one of three possible assignments of player
+roles. Each has a mutually hostile core pair. In 19 classes both core
+players like the same last solo player. W9 uses opposite preferred solo
+players. In W14 the core players like both solo players, who dislike each
+other. The theorem supplies the positive determinant and the designated
+positive solutions of $Gx=e_h$ in the original player labels, including
+both solo columns in W14. Its remaining hypothesis asks for a uniform
+payoff for every higher-reward completion with those roles.
+[Role predicate, counterexample theorem and equivalence](../Research/Quitting/FinFourCompleteSingletonReduction.lean)
+
+The Research theorem `exists_singlePriceMinorAxis_of_generic_noUniform`
+selects a fourth player and three core players from the same generic
+hypothetical counterexample. The original singleton matrix maps a
+strictly positive vector to the fourth player's coordinate vector.
+The three-core principal submatrix has positive determinant and maps
+another strictly positive vector to a signed coordinate vector of the
+marked core player. This checks the role selection and both matrix
+conditions for the single-price argument at a generic counterexample.
+[Original-game role and minor theorem](../Research/Quitting/FinFourCompleteSingletonReduction.lean).
+
+The same module proves `exists_uniformPayoff_of_finFour_singleton_det_nonpos`
+for every original signed table with nonpositive singleton determinant,
+including determinant zero. The stronger
+`finFour_singleton_det_pos_and_positive_axis_of_noUniform` shows that
+any original counterexample has positive determinant and at least one
+strictly positive inverse column, even when singleton comparisons tie.
+At **every singleton matrix**, `finFour_singlePrice_tail_at_every_singleton_matrix`
+chooses three core players, the fourth player and one price direction.
+For each base table with that matrix, a sufficiently large common shift
+of the marked player's two paired receipts gives a uniform payoff.
+All higher receipts of the fourth player can be chosen after the cutoff.
+If the supplied matrix admits a counterexample,
+`exists_reindexed_singlePrice_tail_of_noUniform` permits replacing the
+fourth player's entire row, including the singleton receipts, after the
+cutoff. The role proof includes tied comparisons and vanishing minors.
+The fixed-role version
+`exists_uniformPayoff_eventually_shift_corePair_free_observer` accepts
+the core matrix conditions directly and needs no genericity hypothesis.
+[Determinant theorem and one-price reduction](../Research/Quitting/FinFourCompleteSingletonReduction.lean).
+
+In thirteen strict singleton classes, the signs alone select a player and
+a pair of rivals for which **both tails of the same payoff** give existence.
+Fix the other fifteen higher passive receipts, all joining gains and all
+singleton rewards. Any counterexample on that payoff line must lie in a
+bounded interval. The interval may depend on the fourth player's receipts.
+The Research theorem `finFour_two_price_tails_on_thirteen_singleton_classes`
+covers W1–W4, W7, W9–W14, W17 and W20, including nongeneric magnitudes
+with those strict signs. [Two-sided payoff theorem](../Research/Quitting/FinFourCompleteSingletonReduction.lean).
+
+The Research theorem `finFour_native_participant_tails_at_every_singleton_pattern`
+settles both tails when varying **one original participating receipt**
+for every singleton sign pattern, including ties. The signs select
+the player and rival before any payoff magnitudes are given. After the
+other 59 receipts are fixed, a counterexample on that line must lie in
+a bounded interval. The positive tail uses a positive full inverse
+column on the potentially failing branch. For the negative tail, the
+finite check selects either a solo volunteer or a three-player
+stationary construction that can also bring in the fourth player.
+Both tails use the same ordered pair.
+[Sign selection and original-game theorem](../Research/Quitting/FinFourCompleteSingletonReduction.lean) ·
+[Single-entry update and volunteer proof](../Research/Quitting/HostileSingletonAnchor.lean) ·
+[Stationary payoff construction](../Research/Quitting/CyclicSymmetricStationaryGapIVT.lean).
+
+An alternative approach splits each singleton class by the signs of
+28 comparisons. Each comparison asks whether one player gains by joining
+a given nonempty quitting coalition. We count the sign patterns for which
+every reward table is covered and record proved ranges of reward magnitudes
+inside the remaining patterns. The Research theorem
+`finFourUniformPayoff_iff_strictClasses_strictJoins` proves that coverage
+of all strictly signed joining comparisons in the 21 classes suffices for
+every signed Fin4 game. At a table with ties,
+`finFourUniformPayoff_of_joiningRefinement` allows either side of each
+tie to be prescribed while preserving every singleton payoff, every
+passive receipt and every already strict joining comparison. Existence
+on that chosen refinement suffices for the tied table.
+[Strict comparisons and refinement theorems](../Research/Quitting/FinFourCompleteSingletonReduction.lean).
+The same Research module proves `finFourUniformPayoff_of_fourteen_joiningTies`.
+Any signed four-player table with at least fourteen tied joining
+comparisons has a uniform-equilibrium payoff, at every singleton matrix.
+Each strict comparison can give just one of the fifteen nonempty
+coalitions a profitable departure.
+For a specified pair of oppositely directed six-cycles,
+`finFourUniformPayoff_of_opposedSixCycles` proves existence under
+the six tied comparisons and the stated inequalities on the other
+outgoing edges. Its assumptions use original coalition receipts and
+leave the magnitudes of the strict comparisons unrestricted.
+The same module checks the literal six-tie and thirteen-tie patterns in
+`finFourUniformPayoff_of_joiningMask_249487095_1182871` and
+`finFourUniformPayoff_of_joiningMask_136208113_1182865`.
+[Six-cycle assumptions and proof](../Research/Quitting/FinFourCompleteSingletonReduction.lean).
+A result uniform in the singleton matrix
+is counted once across all 21 classes. The class labels distinguish cases
+where the singleton geometry gives a stronger bound. Partial results
+state which payoff ranges or counterexample branches remain.
+
+At one W1 family, two original observer joining payoffs range over the
+whole real plane. The Research theorem
+`FinFourTwoObserverPrices.exists_uniformPayoff_of_W1_twoObserverPrices`
+gives a signed uniform-equilibrium payoff under `FinFourTwoObserverPrices.PlaneData`.
+The conditions restrict singleton receipts and some joining incentives.
+The observer's gains from joining players 1 and 3, and all sixteen higher
+passive receipts, can vary freely. The same module's
+`FinFourTwoObserverPrices.exists_uniformPayoff_planeReward` accepts the
+two real gains, an arbitrary higher passive payoff array and four signed
+own levels directly. A three-donor solo cycle covers the
+closed region below both observer thresholds. A sure observer and two
+mixing rivals cover the other two regions.
+[Payoff assumptions and theorem](../Research/Quitting/FinFourTwoObserverPrices.lean).
+
+For stationary constructions the Research theorem
+`exists_stationaryUniformPayoff_of_observerGap_signChange` gives a
+signed uniform-equilibrium payoff from an interval of candidate quit
+probabilities. At interior points every player must face a rival with
+positive quit probability and every player except a designated observer
+must have zero stationary displacement. A continuous scalar comparison
+must have opposite endpoint signs, and its interior zeros must force
+the observer's displacement to vanish. The theorem selects an interior
+parameter and returns the payoff of its actual stationary profile.
+`oddsDenominator_sq_mul_displacement` expresses each displacement
+directly in the original coalition rewards and nonnegative rival
+quitting odds. Its denominator is strictly positive even when some
+rivals always wait, so the identity transfers either sign and exact
+indifference. In `exists_stationaryUniformPayoff_of_blankTangent_quietObserver`
+the lower comparison follows from the actual singleton matrix along
+a curve issuing from zero quit probabilities. At the other end the
+observer may wait. A second theorem,
+`exists_stationaryUniformPayoff_of_coreBox_quietObserver`, applies
+when a continuous map of a compact convex box into itself has core
+indifference at its fixed points and the appropriate observer comparisons
+on its two end faces. The same module's
+`MarkedCorePair.exists_stationaryUniformPayoff_eventually_shift_corePair`
+uses these tools for original four-player rewards. Given the stated
+core matrix and positive vectors in the order $0,1,2,3$, changing
+player 0's receipt at $\{1,2\}$ and $\{0,1,2\}$ by the same sufficiently
+large signed amount gives a stationary uniform-equilibrium payoff.
+The fourth player's entire row can then be chosen under a strict
+singleton inequality. The other three players' original data determine
+the threshold.
+[Checked Research theorem](../Research/Quitting/CyclicSymmetricStationaryGapIVT.lean).
+
+Within any one class, it suffices to exclude uniform escape on tables
+with a common positive own singleton reward. From any hypothetical
+counterexample, the Research theorem
+`exists_finFourUniformEscapePacket_atCommonSingleton_of_no_uniformPayoff`
+constructs such a table by replacing each absorbing reward $r_i(T)$ with
+$r_i(T)-r_i(\{i\})+t$ for a common $t>0$. Every centered reward is
+preserved exactly. The packet supplies a sequence of actual profiles
+and marked dates. At every date strictly after the mark the restarted
+profile has total unilateral deviation gain above the global minimum
+by one fixed positive amount, for all sufficiently late profiles in
+the sequence. The strengthened Research theorem
+`exists_funded_positive_surplus_escapePacket_of_no_uniformPayoff`
+selects one nonsingleton coalition $T$ with a uniform positive lower
+bound on its exit probability at every marked date. On this same table
+its participants' total reward above their own singleton levels exceeds
+$(|T|-1)m$, where $m$ is the infimum of total terminal deviation gain.
+Ruling out these packets for all completions in a class remains open.
+[Class-preserving construction](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionAtlas.lean)
+
+On a failed original table, write $s_i=r_i(\{i\})$. The Research theorem
+`quittingTerminalDebtSumInf_lt_participantPremiumBound_of_finFour_no_uniformPayoff`
+gives the strict bound
+$$
+0<m<\max_{|T|\ge2}\frac{\sum_{i\in T}(r_i(T)-s_i)}{|T|-1}.
+$$
+The maximum uses eleven coalitions. If every numerator is nonpositive,
+the table therefore has a uniform-equilibrium payoff. A positive maximum
+leaves existence open unless another theorem applies.
+[Original-table surplus and debt bound](../Research/Quitting/FinFourProducerAtlas/SamePointMinimumAtomProducerRegeneration.lean)
+
+One can select the common singleton reward so that the same packet
+also has a quantitative restriction on its four continuation
+best-response payoffs. The Research theorem
+`exists_commonSingleton_escapePacket_and_cutModulus_of_no_uniformPayoff`
+produces constants $c,v>0$. For two limits of reached continuations of
+profiles whose total deviation gain tends to its minimum, write $B_x,B_y$
+for their best-response vectors and $w_x,w_y$ for their conditional
+probabilities of perpetual play. Then
+$2cv^2(w_y-w_x)^2\le\sum_i|B_{y,i}-B_{x,i}|$.
+`FinFourUniformEscapePacket.exists_postmark_cut_separated_from_roots`
+extracts such a limit immediately after the actual mark. Its distance
+from every best-response vector at limiting reach one is at least
+$2cv^4\lambda^2$, where $\lambda>0$ bounds the marked exit mass below.
+The comparison includes a root from the same profiles. Forcing a
+return to the excluded set remains open.
+[Cut estimate and marked-date consumer](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+The Research theorem `exists_uniformPayoff_of_positiveQuit_beats_wait_upper`
+uses this source to give a sufficient condition on the original signed
+rewards. Choose an upper bound for each player's receipts at every
+absorbing coalition. At each nonblank product row with every quitting
+probability below one, test each player whose immediate Quit offer
+exceeds its own singleton payoff. If that offer strictly beats waiting
+one date with the chosen upper bound after a blank, an original
+uniform-equilibrium payoff exists. The proof finds a limiting row at
+the first rise of restart debt above the initial debt along actual
+reference profiles. A distinct rival at that row must have a positive
+centered Quit offer tied with optimal Wait.
+[Positive payoff test and physical-row construction](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+The Research theorem
+`exists_finFour_uniformPayoff_of_funded_odds_rival_exclusion`
+tests the original signed table with any fixed positive player weights.
+Only independent products with positive weighted total participant
+premium need testing. At each such product, seek one player who quits
+with positive probability. For every *other* player, show that its
+forced Quit offer is at most its own singleton payoff, or that it
+strictly prefers to wait when a blank pays its guaranteed continuation
+payoff. If such a player exists at every tested product, the game has
+a uniform-equilibrium payoff. A hypothetical counterexample instead
+supplies one product at which every active player has a distinct rival
+whose positive centered Quit offer ties with waiting. All these ties
+use the same limiting continuation of actual profiles on the repriced table.
+The criterion `singleton_le_finitePureReplyPunishmentValue_iff_centered_product_test`
+checks when the singleton itself supplies the continuation floor:
+in centered units, at each rival product either the forced Quit payoff
+or the expected passive receipt on rival exits must be nonnegative.
+[Funded-product test, common continuation and security floor](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+The Research theorem
+`exists_weighted_funded_two_products_of_no_uniformPayoff` retains
+the product of quitting probabilities at the next date as well.
+For every positive choice of weights, failure would yield two products
+$q,y$ and one vector $g$ of later best-response values. At $q$ the
+weighted participant premium is positive. Each active player has a
+distinct rival whose Quit offer exceeds its own singleton payoff and
+equals the value of waiting. All these comparisons use the same $y$:
+after a blank at $q$ each rival takes its better action at $y$, with
+$g$ after another blank. The products come from limits of consecutive
+dates on the repriced profiles; the comparisons use the original
+signed rewards. In `exists_finFour_uniformPayoff_of_two_product_rival_exclusion`,
+bounds on $g$ suffice. For every pair $q,y$ with positive weighted
+participant premium at $q$, look for an active player whose rivals
+all fail at least one test. A rival's Quit offer must exceed its own
+singleton payoff and fall within its interval for waiting. Finding
+such a player for every pair proves a uniform-equilibrium payoff.
+[Two-product source and payoff theorem](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+A reward-table consequence is
+`exists_finFour_uniformPayoff_of_opposite_joins_and_common_child_bounds`.
+Players 0 and 1 have opposite incentives to join each other. Under
+the theorem's joint loss conditions on players 2 and 3, a failure
+would require player 0's next-date best-response value to fall below
+its singleton payoff while player 1's exceeds its own. The finite
+hypotheses compare the loss that 0 can suffer when both outsiders
+quit with what 0 gains when either quits alone. They also bound
+player 1's receipt whenever both outsiders quit. Under the numerical
+margin in the declaration these requirements on the same next date
+are incompatible, proving existence for the original signed game.
+[Finite coalition inequalities and proof](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+The consequence `exists_finFour_uniformPayoff_of_outside_and_safe_participation`
+uses only weak comparisons in the original reward table. Choose distinct
+players A and B. At every joint exit each participating player outside
+this pair must earn at most its own singleton payoff. A must earn at
+least its own singleton payoff whenever A participates. If A earns at
+most as much at the joint exit $\{A,B\}$ as at B's singleton exit,
+the game has a uniform-equilibrium payoff. B's entire payoff row is
+free. The proof constructs the weights and passes to equality cases by
+continuity in the rewards. Under strict outside and pair comparisons,
+the exact security test above also suffices in place of A's
+participation bounds.
+[Direct payoff theorem and security variant](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+In `exists_finFour_uniformPayoff_of_joint_outside_loss_and_secure_mate`
+the two players outside A and B can each profit at some joint exits.
+Sum only the participating outsiders' gains above their own singleton
+payoffs. Require a strictly negative sum at every coalition containing
+both an insider and an outsider, and a nonpositive sum at every
+outsider-only coalition. If A can secure its singleton payoff and
+strictly prefers B's singleton exit to joining B, a uniform-equilibrium
+payoff exists. These comparisons still leave B's entire reward row free.
+[Joint outsider sum and security condition](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+In `exists_uniformPayoff_of_three_positiveQuit_tests`, the rewards of
+one named player can be arbitrary. When this player acts, only the
+other three players' positive offers need to pass the upper-bound test.
+When this player waits with probability one, each active player's
+immediate offer must be at most its own singleton payoff. The two
+conditions suffice on all product rows with no sure quitter.
+The finite-reward corollary `exists_uniformPayoff_of_three_designated_premiums`
+removes the product-row tests. For each of the three players $i$, let
+$s_i$ be its singleton reward and $U_i$ bound its absorbing receipts.
+Choose a rival coalition $T_i$ of at least two players containing the
+unrestricted player. Player $i$ earns at most $s_i+\delta_i$ by
+joining $T_i$, at most $s_i-\kappa_i$ by joining any other nonempty
+rival coalition, and at most $s_i-\beta_i$ by waiting when $T_i$
+quits. It suffices that $\kappa_i,\beta_i>0$,
+$\delta_i\le\kappa_i$, and
+$2(U_i-s_i)\delta_i\le\kappa_i\beta_i$ in each of those three rows.
+[Three-player test and finite reward bounds](../Research/Quitting/FinFourProducerAtlas/SourcePreservingCompletionConsumers.lean)
+
+### Two one-stage profiles required in a counterexample
+
+The Research theorem `GameTheory.BlockWitness.exists_test_of_failure`
+applies to any signed four-player table. For each nonempty player group
+$S$, failure forces two product profiles $q,u$ at which every player
+has positive probability of continuing. Let $s_i$ be player $i$'s own
+singleton reward and let $W_i$ and $Q_i$ be the one-stage payoffs from
+waiting and quitting, using $s_i$ as the continuation after a blank.
+All four comparisons hold simultaneously.
+
+1. Some $k\in S$ has $W_k(q)>s_k$ and $W_k(q)\ge Q_k(q)$.
+2. Every $i\in S$ who quits with positive probability at $q$ has
+   $Q_i(q)>s_i$.
+3. Some $h\in S$ has $W_h(u)\ge Q_h(u)$.
+4. Every $i\in S$ who quits with positive probability at $q$ and satisfies
+   $W_i(q)>Q_i(q)$ has $Q_i(u)<s_i$.
+
+The profiles may depend on $S$. Only the reward rows of the players in
+$S$ enter these comparisons. The theorem
+`GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_failed_test`
+therefore gives existence when one group rules out every pair of
+profiles. [Definitions and both theorems](../Research/Quitting/FinFourBlockWitness.lean).
+
+The Research theorem `GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_supplier_pair`
+uses only the original receipts of two selected players. For each, the
+other selected player is its designated supplier. Every nonempty rival
+coalition missing that supplier pays at most the player's own singleton
+receipt. Joining any rival coalition multiplies the passive payoff above
+or below the own singleton by one fixed factor strictly between zero and
+one. These conditions suffice for existence, with the two other reward
+rows arbitrary. `GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_supplier_cycle`
+allows a cycle of designated suppliers. [Raw receipt hypotheses and
+payoff theorems](../Research/Quitting/FinFourSupplierCycle.lean).
+
+### One ordering for all finite paths of stage equilibria
+
+The Research theorem `GameTheory.BlockWitness.exists_ranked_crossings_of_failure`
+gives a further necessary condition on every four-player counterexample.
+For each sufficiently small positive relaxation of the punishment bounds,
+there are four continuation vectors $x^i$, ranks $m_i$ allowing ties, and
+a common $\epsilon>0$. Each $x^i$ gives player $i$ at most its singleton
+reward and some player strictly less than its own singleton reward.
+
+A step replaces the continuation by the expected payoff of any exact
+one-stage Nash equilibrium evaluated there. Starting from $x^i$, every
+first step has positive absorption. After **any positive finite number**
+of steps, every player $j$ with $m_j\ge m_i$ receives at least
+$s_j+\epsilon$. This includes the whole group whenever $i$ has minimum
+rank in that group. The same margin works for all paths and lengths.
+
+The theorem `GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_block_return`
+gives existence if every eligible input for one nonempty group admits
+a positive finite path back to some group member's singleton level or
+below. The input conditions use the reward box, relaxed individual
+punishment bounds, and properness of all first-stage equilibria.
+[Exact path and return hypotheses](../Research/Quitting/FinFourBlockWitness.lean).
+
+### A last stage with positive probability of quitting
+
+In every hypothetical counterexample there is a continuation $x$ and
+an exact one-stage Nash equilibrium at $x$ in which everyone continues
+with positive probability and someone quits with positive probability.
+Its expected payoff $y$ satisfies $y_i>s_i$ for **every** player.
+Using $y$ as the next continuation leaves exactly one stage equilibrium,
+in which everyone continues for sure. Both $x_i$ and $y_i$ are at
+most player $i$'s largest terminal reward. The Research theorem
+`GameTheory.BlockWitness.exists_last_nonblank_of_failure` makes no
+claim that a strategy realizes the initial continuation $x$.
+
+Thus it suffices to find one more equilibrium with positive probability
+of quitting at each such $y$. This next equilibrium can pay some players
+less than their singleton rewards. The Research theorem
+`GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_bounded_positive_successor`
+uses both upper bounds. [Necessary condition and sufficient tests](../Research/Quitting/FinFourBlockWitness.lean).
+
+One sufficient test uses the original rewards alone. Consider each
+product $q$ where everyone continues with positive probability, someone
+quits with positive probability, and every player who sometimes quits
+has $Q_i(q)>s_i$. Choose two such active players $a,b$. Each must gain
+strictly by joining the other's singleton exit. Use the two gains to
+compute new quitting odds that make both players indifferent. For each
+outsider, the test bounds the gain from joining at these odds, after
+dividing by the pair's joint continuation probability, by
+$\max(Q_k(q)-s_k,0)$ using $s_k$ as continuation. If a pair passes
+for every eligible product, the Research theorem
+`GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_pair_restart`
+gives existence. The pair may depend on $q$.
+[Signed inequalities and payoff theorem](../Research/Quitting/FinFourPairRestart.lean).
+
+### Return to a set of continuation payoffs
+
+Start at the vector of own singleton rewards $s$ and draw a closed
+segment of any positive length in each positive coordinate direction.
+If Fin4 fails on this table, some point other than $s$ on one of those
+segments cannot return to their union. This holds for every choice
+of the four lengths, including on tables with singleton ties, by the
+Research theorem `GameTheory.BlockWitness.exists_axis_without_return_of_failure`.
+
+Here a path can use exact one-stage Nash steps, each with charge equal
+to its probability of absorption, or a geometric move a fraction $p$ toward
+player $i$'s singleton column with charge $p$. The geometric move requires
+$x_i=s_i$ and both endpoints at least $s$ coordinatewise. A return means
+either arbitrarily large total charge or a sequence of path endpoints
+converging to the set with total charge bounded away from zero.
+The returning points may lie on different segments from the starting
+point.
+
+For a single chosen direction $e_j$, a nonnegative solution of $Gw=e_j$
+for the centered singleton matrix $G$ suffices to apply
+`GameTheory.BlockWitness.exists_uniformEquilibriumPayoff_of_axis_return`.
+Its return hypothesis ranges over every point of that segment except $s$.
+[Step definitions, compact sets and axis theorems](../Research/Quitting/FinFourAxisReturn.lean).
+
+### The E3 four-player benchmark
+
+On the original E3 reward table, one four-phase cyclic profile is an exact
+terminal Nash equilibrium from every phase against unilateral behavioral
+deviations. Each phase gives a uniform-equilibrium payoff for the original
+game. The Research theorem `GameTheory.E3PeriodicSupport.exists_exact`
+locates its mixing probabilities and phase values within $10^{-9}$ of the
+specified rational center. [Exact equilibrium](../Research/Quitting/E3Exact.lean).
+
+Playing the rational center itself gives terminal regret at most
+$2\cdot10^{-12}$ and regret at most $2\cdot10^{-12}+160/T$ at each
+positive finite horizon $T$. Both bounds hold from every phase by
+`GameTheory.E3PeriodicSupport.center_profile` and
+`GameTheory.E3PeriodicSupport.center_horizon`.
+[Rational profile and finite-horizon bounds](../Research/Quitting/E3PeriodicProfile.lean).
 
 ## Semantic waist for quitting games
 

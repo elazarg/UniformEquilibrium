@@ -1427,10 +1427,59 @@ original-game nonexistence, never from an assumed auxiliary-game nonexistence.
 `finFour_singleton_r0Degree_eq_one_of_no_uniformPayoff`
 (`UniformEquilibrium/Diagnostics/Quitting/FinFourSingletonDegreeCriterion.lean`)
 additionally derives full R0 itself from nonexistence in four players.
+The unrestricted theorem
+`quittingGame_exists_uniformEquilibriumPayoff`
+(`UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean`)
+takes only a reward table. Its two main interfaces are
+`exists_restrictedExactRootPotential_of_failure`
+(`UniformEquilibrium/Quitting/Projective/FiniteFailurePotential.lean`)
+and `GameTheory.QuittingFinite.no_exactRootPotential`
+(`UniformEquilibrium/Quitting/Classification/FinitePlayer/PotentialExclusion.lean`).
+They use `quittingRestrictedBox`
+(`UniformEquilibrium/Quitting/Classification/FinitePlayer/Basic.lean`),
+where only abnormal players face a minmax lower bound.
+
+For any nonempty finite player type,
+`quittingGame_exists_uniformEquilibriumPayoff_of_all_normal`
+(`UniformEquilibrium/Quitting/Classification/NormalPlayer/Existence.lean`)
+requires only that each player's solo reward meet or exceed their behavioral
+minmax value. Under this assumption,
+`exists_exactRootPotential_of_normal_failure`
+(`UniformEquilibrium/Quitting/Projective/NormalFailurePotential.lean`)
+turns hypothetical failure into a smooth potential on the signed continuation
+box. The degree of one-stage Nash roots rules out this potential in
+`GameTheory.QuittingNormal.no_exactRootPotential`
+(`UniformEquilibrium/Quitting/Classification/NormalPlayer/PotentialExclusion.lean`).
 The unconditional four-player theorem
 `quittingGame_exists_uniformEquilibriumPayoff_fourPlayer`
 (`UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean`)
-uses the degree of one-stage Nash roots on the full signed continuation box.
+derives normality from hypothetical failure via the full normal core.
+
+<a id="fin4-one-owner-degree-criterion"></a>
+
+**Fin4 one-owner degree criterion.**
+
+`exists_uniformEquilibriumPayoff_of_oneOwner_stationaryCylinder`
+(`UniformEquilibrium/Diagnostics/Quitting/FinFourSingletonDegreeCriterion.lean`)
+uses the actual zero-discount displacement on a box where one owner's quitting
+probability can range over the unit interval and all rivals are capped at a
+common radius in `(0, 1)`. It requires positive owner displacement when any
+rival reaches the radius. On the owner's sure face it requires a rival whose
+displacement is positive, or whose displacement is negative and whose quitting
+probability is positive. The proof compares degree zero on the box with the
+origin's local degree one under failure of uniform payoff existence.
+
+`exists_uniformEquilibriumPayoff_of_oneOwner_rawJoiningCap` supplies the
+sure-face test from four strict raw joining comparisons for one fixed rival.
+`quittingDisplacement_pos_of_singletonShellBudget` bounds the owner's
+displacement when a specified rival reaches the radius. The budget charges
+each shortfall of the owner's participating receipt below a common ceiling
+at an upper bound on its Bernoulli mass. The gain budget uses the owner's
+receipt when that rival is the only other quitter.
+`exists_uniformEquilibriumPayoff_of_oneOwner_finiteShellAndCap` combines three
+such budgets, a ceiling on the owner's seven passive receipts, and four
+strict rival comparisons to give a fixed uniform payoff for the original
+signed table.
 
 `exists_uniformEquilibriumPayoff_of_finite_support_degree_test`
 (`UniformEquilibrium/Quitting/Classification/LCP/FiniteSupportDegreeCriterion.lean`)
@@ -3134,6 +3183,7 @@ compression and preservation of both masses exactly are not asserted.
 | Nonnegative-weight minimum chamber and sparse terminal-law boundary | `MathUE/LinearAlgebra/FiniteConicSparseCombination.lean`, `MathUE/LinearAlgebra/FiniteConePositiveAlternative.lean`, `UniformEquilibrium/Diagnostics/Quitting/TerminalSemanticNonnegativeWeightChamber.lean`, `UniformEquilibrium/Diagnostics/Quitting/TerminalSemanticNonnegativeWeightLawCertificate.lean`, `UniformEquilibrium/Diagnostics/Quitting/TerminalRewardSparseAlternative.lean`, and `UniformEquilibrium/Diagnostics/Quitting/TerminalSemanticLawSparseSourceImprovement.lean` | `minimumTerminalSemantic_nonnegativeWeight_chamber` gives the sharp weighted lower chamber at an ordinary positive global debt minimum; two positive weight coordinates make its debt coefficient positive. If the corresponding weighted outcome upper bound lies below the weighted singleton value, `exists_uniformEquilibriumPayoff_of_nonnegativeWeightChamber` forces zero minimum debt and invokes the unrestricted-behavior consumer. A positive-minimum joint law instead yields a finite atom with weighted surplus and the general mass floor `c D / (R T K)`; the Fin4 symmetric-bound corollaries give `D / (16R)` and the weaker packet scale `D / (32R)`. The finite-cone alternative returns either a supported positive costate or a sparse nonnegative terminal law, and the actual joint-law adapter retains the original atom identities while reweighting their masses. These results have `M` and `L`; compact minimum and joint-law selection provide `A`, while `C` is available only in the zero-minimum chamber. The sparse reweighted law is not asserted to be behaviorally realizable. The sharp Fin4 regression has exactly four supported pair atoms and is not realizable by any behavioral profile or one-date product root; the two-player regression shows that sparse positive social reward does not imply Nash play. |
 | Common-prefix unrestricted-cap stability | `UniformEquilibrium/Quitting/Root/BoundedEndpoint.lean` and `UniformEquilibrium/Quitting/Root/CommonPrefixCapStability.lean` | `abs_quittingContinuationBestResponseValue_literalRootStack_sub_max_le` bounds the complete behavioral cap behind any nonempty finite root word by the larger of singleton cash-out and the suffix cap, with error `2 * M` times lost opponent-deleted survival. `abs_quittingContinuationBestResponseValue_literalRootStack_sub_le` gives the corresponding contraction between two arbitrary suffix caps. The two `tendsto_quittingContinuationBestResponseValue_literalRootStack` theorems transport a convergent suffix cap when opponent or joint prefix survival tends to one and the limit strictly dominates singleton cash-out. These source-independent declarations have `M` and `L`; they supply no prefix source `A`, Nash property, minimum, chronology, renewal, downstream `C`, or uniform-equilibrium conclusion. |
 | Arbitrary finite-word live tails and semantic splicing | `UniformEquilibrium/Quitting/Root/FiniteWordSemanticSplice.lean`, `UniformEquilibrium/Quitting/Root/FiniteWordSurvivalSeams.lean`, and `UniformEquilibrium/Quitting/Examples/HostClearingBoundary.lean` | `isAsymptoticNash_tail_of_literalRootStack_joint_pos` divides the actual source Nash error by joint survival. `exists_diagonal_tail_limit_of_literalRootStack_nash_ratio` turns vanishing divided error into a fixed uniform payoff from a subsequence of those actual tails. Conversely, `growingWord_referenceSeams_completion` proves actual splice payoff convergence, unrestricted exploitability tending to zero, and a uniform target when the algebraic reference debt and the two transmitted discrepancies vanish. Joint survival multiplies payoff error; opponent-deleted survival multiplies only the positive cap error. Exact reference chains and positive joint floors have separate specializations. The literal two-profile host-clearing regression retains zero host debt and a unit outsider gain, so clearing one host does not control the marked profile's other caps. These are checked conditional consumers with actual-profile adapters, not a producer of the required vanishing discrepancies. |
+| Stationary terminal regret as total quitting probability tends to zero | `UniformEquilibrium/Quitting/Stationary/ApproximabilityCompactification.lean` | `r0Margin_normalizedSoloMatrix_le_of_stationaryTerminalNash` bounds the normalized singleton margin by $10(n+1)MH+3nε$ for $0<H\le1/2$, where $H$ sums all one-date quitting probabilities. The error $ε$ bounds terminal regret against all unilateral behavioral deviations. Under $R_0$ and a positive own singleton, `exists_exactStationaryEndpoint_of_stationaryApproximable_of_isR0` takes stationary terminal approximations at every accuracy to an exact Bellman fixed point of positive hazard satisfying the endpoint Nash comparisons. With all own singleton payoffs nonnegative, `exists_exactStationaryTerminalNash_of_stationaryApproximable_of_isR0` gives an exact stationary terminal Nash equilibrium, including when all own singleton payoffs are zero. |
 | Period-one Fin4 vanishing-hazard source and endpoint limits | `UniformEquilibrium/Quitting/Cycles/FourPlayerPeriodOneVanishingHazardSource.lean`, `UniformEquilibrium/Quitting/Cycles/PeriodOneVanishingHazardLimitLaw.lean`, `UniformEquilibrium/Quitting/Cycles/PeriodOneVanishingHazardTerminalCap.lean`, and `UniformEquilibrium/Quitting/Cycles/PeriodOneVanishingHazardEndpointLimits.lean` | `exists_periodOne_tropical_twoNever_escape_of_fourPlayer_noUniformPayoff` constructs one actual stationary source chronology with vanishing total hazard, convergent normalized hazard direction and payoff, a common positive minimum singleton margin, and the corresponding endpoint-regret-density limit. On the same strict subsequence, literal Quit converges to the singleton payoff, literal Never converges to the normalized opponent singleton lottery, and Never eventually attains the complete unrestricted behavioral cap. Complete debt converges to the player's direction share times the minimum margin divided by the complementary share; zero-share outsiders consequently have vanishing debt. Two fixed distinct support players have one positive Never-gain floor on those same actual profiles. The declarations have `M` and `L`, and the no-uniform-payoff constructor supplies source-family `A`. Chronological descendants are handled by the subset interface below; this source theorem alone does not produce the final paid port or a uniform-equilibrium payoff. |
 | Literal stationary subsets and sequential Never caps | `UniformEquilibrium/Quitting/Cycles/PeriodOneStationarySubsetLimits.lean`, `UniformEquilibrium/Quitting/Stationary/TerminalCoalitionLaw.lean`, and `UniformEquilibrium/Quitting/Stationary/StrictEndpointSelection.lean` | `subsetProfile_actualTerminalLaw_tendsto` and the subset endpoint limits preserve the original finite hazards of zero-share outsiders. `exists_chronological_twoNever_supportDescent` gives two sequential attained unrestricted Never caps at common-minimum source limits with at least three positive shares; `exists_chronological_Never_singletonDescent` handles support two. The updated player changes on the actual preceding child, not on a sibling. Explicit gain formulas and eventual live-probability half floors are retained. The two-owner matrix sign alternative is checked in `MathUE/LinearProgramming/TwoPointHomogeneousObstruction.lean`, including a derived negative outsider when both cross entries vanish. |
 | Tropical source descent to an off-minimum paid row | `UniformEquilibrium/Diagnostics/Quitting/PeriodOneOffMinimumPaidPort.lean` | `exists_periodOne_literalPaidCapChain_of_fourPlayer_noUniformPayoff` constructs the actual vanishing-hazard source and a same-subsequence chain of two to four literal unilateral updates. Every edge attains the mover's unrestricted behavioral cap with one common positive gain floor. The final edge is Quit0; its stationary source has total debt uniformly above the global minimum. `StationaryOffMinimumQuitNowPort.eventually_paid_initialRow` exposes date-zero reach one, positive Continue support, stationary self-continuation, and a positive local endpoint gap; the port retains own, opponent, and joint Continue half floors. This supplies `M/L/A` and the finite-descent consumer, but not minimum-source ancestry, renewal, or a terminal approximate equilibrium. |

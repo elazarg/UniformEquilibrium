@@ -48,18 +48,21 @@ theorem tendsto_quittingSingletonProbe_potential_differenceQuotient
   rw [hsource, hsuccessor]
   rfl
 
-/-- Full exact-root drift forces at least unit directional drift on every
-singleton lower face, including its intersections with upper faces. -/
-theorem IsQuittingFullExactRootPotential.singletonFace_drift
+/-- The collision adjustment only raises continuation coordinates, so drift
+on the portion of the signed box above the face point suffices. -/
+theorem quittingSingletonFace_drift_of_upperCone
     {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
     {M bound : ℝ} (hreward : ∀ terminal who, |reward terminal who| ≤ M)
     (hbound : M < bound) {potential : Payoff ι → ℝ}
-    (hpotential : IsQuittingFullExactRootPotential reward bound potential)
     (point : Payoff ι) (owner : ι)
     (hpoint : ∀ who, quittingSoloReward reward who who ≤ point who ∧ point who ≤ bound)
     (howner : point owner = quittingSoloReward reward owner owner)
     (derivative : Payoff ι →L[ℝ] ℝ)
-    (hdiff : HasFDerivAt potential derivative point) :
+    (hdiff : HasFDerivAt potential derivative point)
+    (hpotential : ∀ tail : Payoff ι, point ≤ tail → (∀ who, |tail who| ≤ bound) →
+      ∀ root, IsεQuittingRootNash reward tail 0 root →
+        potential (quittingRootSuccessorPayoff reward tail root) +
+          quittingRootAbsorptionMass root ≤ potential tail) :
     1 ≤ derivative (point - quittingSoloReward reward owner) := by
   obtain ⟨ε, hε1, hε0, hprobe⟩ :=
     exists_small_rates_quittingSingletonProbe reward hreward hbound point owner hpoint howner
@@ -75,7 +78,12 @@ theorem IsQuittingFullExactRootPotential.singletonFace_drift
     filter_upwards [self_mem_nhdsWithin, hsmall] with rate hrate hsmall
     change 0 < rate at hrate
     obtain ⟨hsourceBox, hnash, _, habsorption⟩ := hprobe rate hrate hsmall
-    have hdrift := hpotential (quittingSingletonProbeSource reward bound point owner rate)
+    have hlift : point ≤ quittingSingletonProbeSource reward bound point owner rate := by
+      intro who
+      exact le_add_of_nonneg_right (mul_nonneg
+        (div_nonneg hrate.le (sub_nonneg.mpr (hsmall.trans hε1).le))
+        (quittingSingletonProbeCorrection_nonneg reward bound point owner who))
+    have hdrift := hpotential (quittingSingletonProbeSource reward bound point owner rate) hlift
       hsourceBox (quittingSingletonProbeRoot owner rate hrate.le
         (lt_trans hsmall hε1).le) hnash
     rw [habsorption] at hdrift
@@ -94,5 +102,21 @@ theorem IsQuittingFullExactRootPotential.singletonFace_drift
     apply (le_div_iff₀ hrate).mpr
     linarith
   exact ge_of_tendsto hlimit hquotient
+
+/-- Full exact-root drift forces at least unit directional drift on every
+singleton lower face, including its intersections with upper faces. -/
+theorem IsQuittingFullExactRootPotential.singletonFace_drift
+    {reward : {S : Finset ι // S.Nonempty} → Payoff ι}
+    {M bound : ℝ} (hreward : ∀ terminal who, |reward terminal who| ≤ M)
+    (hbound : M < bound) {potential : Payoff ι → ℝ}
+    (hpotential : IsQuittingFullExactRootPotential reward bound potential)
+    (point : Payoff ι) (owner : ι)
+    (hpoint : ∀ who, quittingSoloReward reward who who ≤ point who ∧ point who ≤ bound)
+    (howner : point owner = quittingSoloReward reward owner owner)
+    (derivative : Payoff ι →L[ℝ] ℝ)
+    (hdiff : HasFDerivAt potential derivative point) :
+    1 ≤ derivative (point - quittingSoloReward reward owner) :=
+  quittingSingletonFace_drift_of_upperCone hreward hbound point owner hpoint howner
+    derivative hdiff (fun tail _ htail => hpotential tail htail)
 
 end GameTheory
