@@ -2,13 +2,19 @@
 
 I reviewed the complete
 `CODEX_FACET__NESTED_END_COMPONENTS_AND_PUBLIC_TRANSITIONS.md` at SHA-256
+`82ee524bfe6938037f6efb50b12799b2292cbe8adc8beec035a711c1515617ca`.
+I rechecked the changes from the previously reviewed SHA-256
 `550451afdce4709f3e043591cbd2b48e699f325262265243b016d97bb6f135ce`.
+The common argument through the public draw obstruction remains valid.
+The review below includes the revised measurability argument, the
+stronger graph test, the action-based stopping proof replacing the
+reduction under nonnesting, and the new two-state example.
 For the identification bound and the reused degree argument I checked
 `CODEX_FACET__NONNEGATIVE_RECURSIVE_STOCHASTIC_GAMES.md` at SHA-256
 `2df19e1c88ff3657b3029fb2c372cd0b4be228d26227ddf837878813239e8db2`.
 
-**Verdict.** I find the ordinary proof sound under the stated graph,
-payoff and observation hypotheses. No mathematical objection remains.
+**Verdict.** I find both the theorem and the stronger necessary obstruction
+sound in ordinary mathematics. No mathematical objection remains.
 The conclusion is a fixed target for each observed initial state with
 one profile and cutoff per accuracy covering all longer horizons and
 complete unilateral behavioral replacements. I read the comparison with
@@ -53,11 +59,7 @@ For measurability I rely on the manuscript's compactness argument.
 On a fixed bounded tree the feasible graph is closed, the strategy and
 deadline coordinates are compact, and minimizing the continuous cost
 gives a lower semicontinuous function of the promise. Taking the countable
-infimum gives a Borel function. Coordinatewise monotonicity alone would
-be insufficient in several dimensions. For example, an upper set can
-contain the strict upper half-plane above a decreasing diagonal and an
-arbitrary non-Borel subset of that diagonal. This caveat does not affect
-the compactness proof. Immediate failure supplies local boundedness and
+infimum gives a Borel function. Immediate failure supplies local boundedness and
 the common translation keeps the convolution inside the domain.
 
 A state with positive minimum cost separates the largest live minimum
@@ -191,51 +193,102 @@ has at most one nontrivial menu. Each positive transition of any such
 product comes from a sure pure edge, proving strong connectivity of the
 sure graph on $C$.
 
-## Auditing the degree reduction
+## Uniqueness, action cuts and the degree reduction
 
-Assuming no proper end component in $C$ gives the stronger duration
-estimate under arbitrary play by rank deletion. Only here is that
-uniform estimate required. At unperturbed $y$, the stopping comparison
-from **each** starting state gives potential at most $m$. Root outputs
-are in the corresponding boxes and must be their unique minimizers.
-This identifies every one-action continuation with the old Nash
-assignment. Compactness and strict outside gaps confine nearby excursion
-roots to those original rectangles, with neither positive departure nor
-a solo tie or joint exit. Outside this neighborhood the strict gap of
-$H_o$ above $m$ survives a sufficiently small outside perturbation.
-The two requirements on perturbation size are compatible. This proves
-(7) and supplies the gap used for (8).
+At an original Nash rectangle all inside pure actions tie, including
+unused ones, and every outside action is strictly inferior. In the simplex
+projection, an outside coordinate is strictly below the cutoff even at
+a boundary point of the face. Continuity keeps the projected term in
+the face throughout a neighborhood. For disjoint neighborhoods of the
+finitely many compact faces, contraction of that term to a point of the
+face puts every homotopy zero in the face, giving local degree one.
+The residual has no other zeros and its degree on the enclosing ball
+is one. Hence exactly one rectangle occurs at each state. This step
+uses the earlier exclusion of joint exits and tied solo exits to ensure
+the entire equilibrium set has this form.
 
-For a staying root, (6) puts the input in the common box $K$ even
-though the degree calculation uses $K_o$. The rule supports travel
-by irreducibility and has slack in (4). The smoothed functions agree
-along the feasible directions, so the directional inequality transfers
-to $H_o$. The lower room just checked is uniform, including limits of
-exceptional inputs. Every rectangular face has an outside action
-somewhere, and a nonsentinel threshold strictly above the lower endpoint
-of $K_o$. This strict inequality is all that the earlier passage needs
-for lowering the marked coordinate. The new thresholds need not exceed
-the unshifted punishment values. At contacts the maximizing rule gives
-the required derivative. Elsewhere the projected map sends a whole
-neighborhood into the strict face, giving degree one by contraction
-within the face. Positive departure is uniformly separated from zero
-away from the closed exceptional set.
+Suppose there is no branching within the selected rectangles. A strongly
+connected finite directed graph with exactly one successor per state is
+one cycle. From any starting point the selected actions reach $o$ in
+at most $|C|$ transitions, counting a positive first return from $o$.
+All other actions stop immediately after the transition. This bound
+holds under arbitrary deviations even if the game contains shorter
+cycles outside the selected rectangles. In particular a cut reaching
+$o$ pays $w_o$ and an uncut return pays $x$. The public action history
+distinguishes these events. The averaging argument permits different
+experiments on these histories even when the physical successor is
+identical. The temporal bound also makes backward induction valid for
+the stationary rule comparisons from every state.
 
-I rechecked the earlier deformation and degree transport with potential
-$H_o/\gamma$. A compact connecting path at the infimum of bad levels
-would already fit below it with the same minimizing point. Deforming
-the path keeps the tracked margin positive and forces high pieces away
-from the exceptional set. A finite subdivision and loop deletion
-supply distinct low components. For the next target component the
-initial degree entry is zero by minimality in the larger component.
-Earlier arcs have zero increment to this entry by distinctness. The
-current arc adds exactly its own number of strict faces. Goodness at
-the lower level therefore propagates the tracked face even when the
-number of other faces changes between arcs. Total degree one at the
-whole box forces a globally strict face, impossible by the negative
-margin. Thus $C$ must contain a proper end component. Its containing
-maximal sure-edge component still contains that proper end component,
-as required by the stated test.
+At $x=y$ and original cut promises, all last-state continuation offers
+are the original offers, since the selected successor has promise $y$.
+The unique equilibrium face gives value $y$ there. Applying this argument
+backwards gives zero cut probability throughout the excursion. Uniform
+strict outside gaps and compactness then confine every nearby root to
+the selected face. Outside a fixed neighborhood of $y$, $H_o$ exceeds
+$m$ by a fixed positive amount. All possible cut heights were at most
+$m$ before raising the live promises. Raising sufficiently little keeps
+the gap positive while giving strict lower room even for cuts ending in
+$C$. This proves (7) without requiring the cut heights in $C$ to remain
+at most $m$.
+
+Every zero-cut product must belong to the selected face at every state
+because the cycle visits all of them before the first return. A unilateral
+outside action now cuts surely. Against fixed inside opponents, the
+player can delay that action arbitrarily or never take it. The latter
+pays zero in the terminal criterion. At a cut, fresh punishment gives
+the expected payment comparison with successor $P$ even for internal
+successors. This proves the bound with the maximum of zero and
+$s_i(q)+\xi-\delta$. If the largest $P_i$ on $C$ is positive, the
+threshold exceeds the common lower face by at least $\delta$. Otherwise
+the lower face is $-\xi$ and every cut promise lies strictly above it.
+A player without an outside action has zero punishment value throughout
+$C$. These facts imply the required uniform feasible segments, although
+the degree input itself is in the larger $K_o$.
+
+I specifically tested (8) when an attempted cut always remains inside
+$C$. The exit indicator in the trial argument is then the occurrence
+of the outside action itself, with $p_*=1$. For a nonmember the statistic
+is the average over authorized trials of the conditional expectation
+of $w_{t,j}-x_j$ over **all** successors of that attempted action.
+Multiplication by $t/N$ gives the trial excess bound. The sole member
+has zero expected excess by the tie. An unauthorized action takes
+precedence and uses the successor's $P$ rather than the cut experiment.
+The unperturbed cap follows from (4), and changing the attempt rate
+costs $O(t/N)$ on that stage. The other checks and travel caps therefore
+remain valid. The live functions agree along feasible short segments by
+travel, so (5) applies to $H_o$. Ties are excluded near $y$ and every
+cut height is uniformly lower elsewhere, yielding (8).
+
+The tied-input set is compact by projection from the box times the
+compact product face. Off this set the zero-cut root subset is open
+and closed in that connected face. At strict inputs its degree is one
+by the same local contraction. Thus roots with positive cut probability
+have a uniform positive gap away from the tied-input set. No separate
+joint cut can occur since the face is a rectangle. Each nonsentinel
+maximum exceeds the corresponding lower endpoint of $K_o$. At least
+one exists by terminal reachability. Every zero-margin point has a
+maximizing tied move, and the room estimates hold on the nonnegative
+side. This supplies the earlier passage and deformation for $H_o/\gamma$.
+
+In the reused transport, the infimum of bad levels is good by compact
+path descent to a lower ceiling. On each retained arc away from the
+tied-input set, (7) puts every positive-cut output in the lower sublevel
+and the strict face contributes one at each endpoint. For the next
+component of the loop-erased walk its initial degree entry is zero by
+minimality. Earlier arcs leave it unchanged by distinctness of vertices.
+The incoming arc adds one, so goodness propagates strictness to the
+entire component, contradicting the final contact. Total degree one
+at the whole box would force strictness throughout, impossible by the
+negative margin.
+
+Consequently there must be two different certain successors in a single
+selected rectangle. At most one player has a choice there, so this is
+a unilateral change. A simple cycle through that state either omits a
+state or can be shortened using its other successor, including the
+possibility of a self-loop. The sure edges of the shorter cycle certify
+a proper end component. This recovers the first theorem and proves the
+stronger test independently of whether other actions allow nesting.
 
 ## Stress tests and scope
 
@@ -253,6 +306,14 @@ containing the singleton components and fails the graph test. I also
 checked the manuscript's uniform pair construction. Each nonempty
 subset can retain the self-loops and the pair lotteries internal to
 it, giving strong connectivity without sure inter-state edges.
+
+In the added two-player example the two sure profiles at each state
+are isolated from one another under unilateral adjacency. Selecting a
+single component forces only one possible successor per state. The
+sure graph nevertheless has both self-loops and both inter-state edges.
+Thus the stronger test covers this game where the original test fails.
+Adding moves without sure live destinations cannot create a unilateral
+pair with two different sure live destinations.
 
 The fixed-menu quantifiers match
 `uniformDeviationCapConstructorConjecture`

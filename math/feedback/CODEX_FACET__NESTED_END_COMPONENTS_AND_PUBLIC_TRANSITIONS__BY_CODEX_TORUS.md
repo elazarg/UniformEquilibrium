@@ -6,7 +6,7 @@ I checked `CODEX_FACET__NESTED_END_COMPONENTS_AND_PUBLIC_TRANSITIONS.md`
 with SHA-256
 
 ```text
-550451afdce4709f3e043591cbd2b48e699f325262265243b016d97bb6f135ce
+82ee524bfe6938037f6efb50b12799b2292cbe8adc8beec035a711c1515617ca
 ```
 
 For the finite-tree argument and component degrees I checked the invoked
@@ -16,8 +16,12 @@ SHA-256 `2df19e1c88ff3657b3029fb2c372cd0b4be228d26227ddf837878813239e8db2`.
 The conclusion covers finite games with public realized actions and
 successors, nonnegative terminal rewards and zero live rewards. For
 nonpositive live rewards the proof requires terminal reachability from
-every live state. No strongly connected set for the sure edges may
-contain a proper live end component. Initial states are observed. Each
+every live state. I approve both the graph test and the stronger
+necessary obstruction. Failure requires a strongly connected selection
+of whole staying rectangles, one per state of a live set. Each selected
+profile has a certain live successor, at most one player has a choice
+per rectangle, and at least one such choice changes the successor.
+Initial states are observed. Each
 target is fixed before the accuracy, and the horizon threshold is common
 to all unilateral behavioral replacements. I did no Lean or Lake run.
 
@@ -51,10 +55,6 @@ to all unilateral behavioral replacements. I did no Lean or Lake run.
   product of simplexes and discrete stopping decisions. Feasibility
   persists and the objective is continuous. This gives lower
   semicontinuity for fixed duration and a Borel countable infimum.
-  A wording caution is that coordinatewise monotonicity alone would
-  not prove Borel measurability. The upper set consisting of $x+y>1$
-  and an arbitrary non-Borel subset of $x+y=1$ illustrates the issue.
-  The compactness proof resolves it independently.
 * Immediate failure bounds the cost on bounded promise sets. The
   common shift has a full positive margin above the domain boundary,
   so ordinary convolution is smooth on a neighborhood of each box.
@@ -232,69 +232,128 @@ transition has one certain successor, and at most one menu at a time
 is nontrivial on a selected rectangle. The selected transitions already
 connect $C$, giving the required strong connectivity by sure edges.
 
-## Final degree argument and scope
+## Testing an action cut that returns inside
 
-If $C$ contains no proper end component, a closed choice set away from
-$o$ would contain a recurrent class of one stationary selection. Rank
-deletion therefore gives uniform tails for return or departure even
-under adaptive play. Every stationary staying rule is irreducible by the
-same argument. The projected residual on all state-player simplexes
-has degree one by scaling its projected term. Root inequalities hold
-from every state and iterate up to stopping. At the unperturbed input
-$y$ the stopping comparison applies from **each** state, forcing every
-evaluated vector to equal its own unique minimizer $y$. Hence every
-root lies on the original rectangles. A convergent sequence of roots
-as inputs and outside perturbations approach these data cannot use
-off-menu actions near its limit because all such gaps are strict.
-Thus near $y$ there is no positive departure, joint exit or solo tie.
-Away from that fixed neighborhood the gap above $m$ is uniform, while
-outside heights approach at most $m$. This proves (7) and supplies
-the common positive constant in (8).
+I checked the revised stopping argument without assuming a bound on
+the time to return under arbitrary profiles. In the one-stage successor
+game all Nash products lie on the finitely many disjoint rectangles
+already identified. At any such product the projection threshold in
+each simplex is the common payoff of its inside actions, even at a
+boundary point of the face. Outside actions are strictly suppressed.
+Compactness gives a neighborhood mapping into the face. Contracting
+the projected term to a point in the face keeps all zeros inside it
+and gives degree one. Total degree one and additivity now force exactly
+one Nash rectangle per state. This uniqueness concerns Nash rectangles
+at the original promises. Other pure staying components may exist.
 
-I checked the distinction between the input box $K_o$ and the smaller
-intersection $K$. Zero departure forces a staying rule at every state
-by irreducibility of any supported completion. For such a root each
-nonsentinel solo bound and (6) put the input above every corresponding
-lower face. For a sentinel the lower faces all equal $-\xi$. The
-short directions used at contacts are therefore feasible in $K$, and
-travel identifies the derivatives along them. In the limiting exceptional
-set compactness preserves both feasibility and strict descent.
-For rectangular faces only a positive gap above the lower endpoint
-is needed for the passage correction. There are finitely many faces,
-so the earlier construction works using their minimum positive gap
-in place of any specific numerical room.
+For an exact test take two live states and two binary players. Use
+zero live rewards. At either state $00$ switches states and $11$ stays
+put, both surely. Each mismatch returns to the current state with
+probability $1/2$. Otherwise $01$ exits for $(2,0)$ and $10$ exits
+for $(0,2)$. At common internal promise $(1,1)$ action zero strictly
+dominates action one for both players. Hence $Q_s=\{00\}$. The two
+self-loops defeat a return bound based only on physical departure.
+If both players instead choose fresh fair bits, from the reference
+state the cut and return probabilities are
 
-For clarity, outside the exceptional set every contributing staying
-component is a whole rectangular face. Projection near such a face
-suppresses outside actions. Contracting the projected term to a point
-of the face keeps all local zeros inside it, giving degree one.
-Compactness separates positive-departure roots uniformly away from
-the exceptional set. After scaling by $1/\gamma$, (7) and (8)
-supply the drop and contact estimates in the earlier proof. Its
-partition-of-unity descent uses convex combinations of strictly
-decreasing feasible directions, with Taylor error proportional to
-their total weight. The deformed upper path is covered by the lower
-sublevel and the set separated from the exception. Loop erasure leaves
-distinct lower components joined by separated arcs. On each arc the
-active faces are constant and all positive-departure outputs stay in
-the lower sublevel. The selection returning to a fixed lower component
-is clopen there, so its degree transports after subtracting the active
-face count at either endpoint. For the next destination, earlier arcs
-retain zero entry from the original minimizer. Its own degree consequently
-equals the current arc's face count. Goodness at the infimum and equality
-of these counts keep the lost face strict through the destination,
-contradicting the final contact. This works even if counts differ
-between arcs. If no rectangular faces exist, total degree one already
-contradicts the count at the global minimum. Otherwise a face strict
-on all of $K_o$ contradicts its negative margin at a lower coordinate.
-This proves the proper-end-component obstruction.
+* an internal cut with probability $1/2+(1/4)(1/2)=5/8$,
+* a terminal cut with probability $1/4+(1/4)(1/4)=5/16$,
+* an uncut return with probability $1/16$.
 
-Any sure-strongly-connected witness lies in a maximal strongly connected
-component of the sure graph, where its proper end component remains
-proper. Conversely such a maximal component is itself a witness. The
-test permits the random nested example above and excludes a sure cycle
-with an additional sure self-loop. Failure of the test makes no prediction
-of nonexistence. The fixed-menu assertion agrees with
+In particular a mismatch cuts even when it returns immediately to the
+reference state. A unilateral outside move against zero has expected
+cut payment $1/2$ for its owner at those cut promises, incorporating
+both the terminal and internal possibilities. This tests the stopping
+formula locally without asserting a positive minimum cost in this game.
+
+## The stronger degree and graph obstruction
+
+If each selected rectangle has a single destination, strong connectivity
+makes the successor map one cycle. Before the first cut every reached
+state follows this cycle. Thus the excursion has length at most $|C|$
+under every deviation and a state appears at most once before stopping.
+Backward induction applies to arbitrary history-dependent replies.
+Prescribed and replacement paths both use the public joint action
+to distinguish a cut from an uncut return. A cut inside $C$ appends a
+fresh experiment priced at $w_t+h$, exactly as for any other live
+successor. This permits the stopping comparison (2) even when two
+leaves have the same state and different continuation promises.
+
+At $x=y$ with the original promises, work backwards from the state
+preceding $o$. Its entire payoff table is the original successor game,
+so its value is $y$ and all its roots use its selected rectangle. This
+repeats at each predecessor. Compactness of the root graph and strict
+outside gaps exclude off-menu support near these data, even after
+small changes in all live cut payments. Thus no root near $y$ cuts.
+On the remaining compact inputs $H_o$ exceeds $m$ uniformly. The
+maximum cut height can be made arbitrarily close to or below $m$,
+including for internal cuts, which proves (7).
+
+A zero-cut rule must use the selected menus at every state because
+the uncut cycle visits them all. Against its opponents an outside
+move cuts with certainty. A player cannot gain from evading this
+stop forever in the punishment comparison since indefinite nonarrival
+has terminal evaluation zero. The strict slack between cut promises
+and successor floors, also at internal cut destinations, therefore
+gives (6) with cuts. A nonsentinel threshold is uniformly above
+$-\xi$ and, when the maximum punishment value is positive, at least
+that maximum minus $\xi$ plus the strict slack. With no outside move
+the punishment is zero at all cycle states. Thus every zero-cut root
+input lies in the intersection $K$, though the degree is taken on
+$K_o$. This gives the short feasible directions in $K$.
+
+At a tied outside move the sole member's authorized attempt ends the
+trials with probability one. Even a reply choosing this move immediately
+has conditional excess at most zero because the expected **entire**
+cut vector has the required coordinate, with terminal translations
+only reducing the upper bound. For a nonmember the statistic must
+sum over every possible successor of the attempt. The monitored-cut
+probability under that replacement is bounded by $N(t/N)=t$. A
+deviation outside the currently authorized support can trigger failure
+even if it would stay on the cycle. Its cap uses (4), conditioning
+before the simultaneous opposing draws. The previous computation of
+(5) thus applies, and cycle travel identifies the derivatives along
+feasible segments in $K$. Separation from $y$ at all ties gives (8).
+
+The tied-root set $Z$ is compact by projection over the compact face
+and finitely many outside actions. Away from $Z$ the zero-cut root
+subset is clopen in the connected face $Q$, hence empty or all of it.
+In the latter case every outside action is strictly worse, so local
+projection gives degree one and excludes nearby positive cuts. On any
+compact region separated from $Z$, positive cuts at roots consequently
+have uniform positive probability. There is a nonsentinel coordinate
+since otherwise all pure profiles at every state remain in $C$,
+contrary to terminal reachability. Its maximal threshold exceeds
+the corresponding lower endpoint of $K_o$. The margin is therefore
+negative somewhere. Scaling by $1/\gamma$ gives the two descent
+estimates of the earlier proof, including passage using the positive
+room at each nonsentinel threshold. At all inputs of nonnegative
+margin every rule on $Q$ is a root.
+
+In this one-face application the upper path after deformation has
+positive margin throughout. Each separated arc therefore removes
+exactly one face of degree one at both endpoints. All positive-cut
+outputs on the arc are in the lower sublevel by (7), so selection by
+any fixed lower component is clopen. In the loop-erased walk the degree
+entry to the next destination starts at zero by minimality and stays
+zero until the current arc. Restoring the excluded face gives degree
+one at the destination. Goodness at the infimum propagates strictness
+over that lower component, contradicting the final contact. Hence
+total degree one on the full box would force strictness everywhere,
+contradicting the negative margin.
+
+It follows that a selected rectangle has two certain successors reached
+by profiles differing in only one player's action. A simple directed
+cycle through the branching state either already omits a state or can
+be shortened by taking the other outgoing edge and following the cycle
+back. This includes a possible self-loop. Its states form a proper end
+component. For the original graph test, containment in a maximal sure
+strongly connected component preserves proper containment of this end
+component. The stronger test applies to the two-state example above
+because the only distinct sure destinations require changing both bits.
+Failure of either sufficient test alone makes no nonexistence prediction.
+
+The fixed-menu assertion agrees with
 `uniformDeviationCapConstructorConjecture`
 (`UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean`) via
 `IsUniformEquilibriumPayoff` and `hasUniformDeviationCapConstructor_iff`

@@ -51,9 +51,19 @@ contains the proper end component.
 
 In particular **arbitrary nesting is permitted when no sure edges
 form a cycle through two or more distinct states**. Self-loops are
-allowed. The one-live-state case and the earlier no-nesting result
-are included. The proof gives a more specific necessary obstruction
-in terms of the actions at the states in $C$.
+allowed. Within these payoff assumptions the one-live-state case and the
+earlier no-nesting result are included.
+
+**Stronger test.** Failure requires a live set $C$ and at every state
+of $C$ one connected component of the pure profiles staying surely
+in $C$, using unilateral adjacency. All selected components must
+be rectangles in which at most one player has a choice, and every
+selected pure profile must lead surely to a single successor. The
+selected edges must connect $C$ strongly, and at some state two
+profiles of its selected rectangle must have **different** successors.
+Thus the conclusion also holds whenever changing a sure live
+destination requires changing at least two players' actions, even
+with arbitrary nesting and deterministic cycles.
 
 The [earlier proof for nonnegative recursive games](CODEX_FACET__NONNEGATIVE_RECURSIVE_STOCHASTIC_GAMES.md)
 is used below for its finite-tree identification inequality (2) and
@@ -88,12 +98,11 @@ $$
 The profile and stopping decisions are part of the experiment. The
 expectations without replacement subscripts are prescribed. All terms
 in the cost are nonnegative. Immediate failure is feasible. The value
-is Borel since after subtracting $\sum_i v_i$ it is nonincreasing
-in each variable and, more directly, an infimum of countably many
-lower semicontinuous functions, one for each duration bound. For a
-fixed bound the decisions and behavioral coordinates form a compact
-space and the feasible inequalities are closed. We use the latter
-compactness argument for measurability.
+is Borel as an infimum of countably many lower semicontinuous
+functions, one for each duration bound. For a fixed bound the
+decisions and behavioral coordinates form a compact space and the
+feasible inequalities are closed, so weak sublevels are closed by
+compact projection in the decision variables.
 
 If every state admits experiments of arbitrarily small cost at some
 promises, uniform equilibrium follows. Indeed append punishments on
@@ -520,102 +529,154 @@ certain successor, and on each rectangle at most one player has
 more than one action. In particular the sure graph on $C$ is
 strongly connected.
 
-## Why $C$ must contain a smaller end component
+## Stopping at an action even when the next state stays inside
 
-Suppose the contrary. Fix $o\in C$. The first return to $o$ or
-departure from $C$ has uniformly geometric tails under arbitrary
-play, since a nonempty subset of $C\setminus\{o\}$ with a sure
-internal choice everywhere would contain an end component. The
-usual proof deletes states with no such remaining choice until the
-set is empty, then uses the uniformly positive chance of successive
-rank decreases. Likewise every stationary staying rule is irreducible.
+We now strengthen the necessary obstruction. In the one-stage game
+with the original assignments $u$ (before raising any promises), there
+is **exactly one** Nash rectangle $Q_s$ at each $s\in C$. Indeed the
+one-stage residual
+$$
+ w-\pi(\pi(w)+L(\pi(w)))
+$$
+uses projection $\pi$ to the product of mixed action simplexes and
+the vector $L$ of individual pure-action payoffs against the opponents.
+Its zeros are the Nash products by the projection variational inequality.
+On a ball enclosing the product and zero, the Brouwer degree is one
+by shrinking the projected term to zero. Near each Nash rectangle
+the projected term belongs to that face. At the face all inside
+actions tie and outside actions are strictly worse, so the outside
+entries are strictly below the cutoff in simplex projection. This
+persists nearby. Homotoping the projected term to a constant in
+the face keeps its zeros inside the face and gives local degree one.
+All zeros are on these finitely many disjoint faces, proving uniqueness.
 
-Use the stationary excursion residual in the earlier proof. For
-input $x\in K_o$ pay $x$ on return and the fixed $u_t$ on departure.
-For a stationary product rule $q$ on $C$, let $F(q,x)$ be the
-expected payment from $o$, and $a(q)$ the departure probability.
-The evaluation is continuous by the uniform tails. In the product
-of mixed action simplexes let $L$ be the vector of one-action values
-followed by the evaluated rule, and $\pi$ Euclidean projection onto
-that product. The zeros of
-$$
- w-\pi(\pi(w)+L(\pi(w),x))
-$$
-are exactly the rules satisfying all one-stage best response conditions.
-Such roots are optimal against every replacement from every state by
-iteration up to stopping. Their total degree on a sufficiently large
-ball is one, by shrinking the projected term to zero.
+Suppose at each $s\in C$ all pure profiles of $Q_s$ give the **same**
+certain successor. Since the selected transitions connect $C$ strongly,
+these successors form a single cycle visiting every state of $C$.
+There may be many other pure actions allowing shorter cycles. We
+stop using the cycle at the **first realized profile outside the
+selected rectangle**. Call this event a cut. At a cut, observe the
+actual successor $t$ and use a fixed promise $w_t$ there, even for
+$t\in C$. At a terminal use its actual reward. At first take $w_t=u_t$
+everywhere, including $w_t=y$ throughout $D$. Later raise live promises
+slightly to lie strictly above their lower faces. The choice to stop
+is public. The change of continuation after a cut applies to prescribed
+play as well as to replacements.
 
-At every root the evaluated payment starting from each $d\in C$
-lies in $K_d$ by the same punishment comparison as (2). In particular
-the output $F(q,x)$ lies in $K_o$. For $H=H_o$, (2) applied to the
-stopping game gives
-$$
- H(F(q,x))\le(1-a(q))H(x)+a(q)\max_{t\notin C} H_t(u_t).
-$$
-We can ensure for some $\gamma>0$ that
-$$
- H(F(q,x))+\gamma a(q)\le H(x) \tag{7}
-$$
-at all roots. To check the only delicate point first undo the small
-outside perturbation. At $x=y$, from **every** starting state of $C$
-the evaluation has potential at most $m$ by the stopping comparison,
-hence equals $y$ by uniqueness of that state's minimizer. Therefore
-all its actions are on the original Nash rectangles. Strictness of
-the outside action gaps at these products and compactness of the
-root graph imply that for $x$ near $y$ and all sufficiently small
-perturbations, all roots are confined to these rectangles, hence
-have zero departure. Outside this fixed neighborhood $H(x)$ exceeds
-$m$ by a fixed positive amount. Choose the perturbation small
-enough for (7), retaining the strict lower room used in (6).
+Fix $o\in C$. An excursion stops at a cut or the first uncut return
+to $o$, paying $w_t$ on a cut and $x\in K_o$ on return. From anywhere
+in the cycle this requires at most $|C|$ stages. For a stationary
+product rule $q$ write $F(q,x)$ for expected payment from $o$ and
+$a(q)$ for cut probability. Use the same projection residual on the
+product over state-player pairs, now taking $L$ to be the values of
+one action followed by $q$ up to stopping. These are continuous by
+the finite length bound. The total degree is again one. The roots
+are the products best responding at every state and are optimal
+against every replacement up to stopping, by backward induction.
 
-A zero-departure root is a staying rule on all of $C$. Indeed every
-reachable state uses only staying profiles. Selecting such profiles
-there and staying profiles elsewhere gives irreducibility, so all
-states are reachable. A staying rule $q$ is a root precisely when
-$x_i\ge s_i(q)$ for all $i$, where $s_i(q)$ is the best conditional
-solo payment against $q$ on leaving $C$ over all states, with the
-same sentinel convention. By (6) any such $x$ belongs to $K$ and
-has room for a uniformly short segment toward any average of outside
-payments. The rule gives travel on all of $C$ since it satisfies
-(4) and is irreducible. Thus $H_o=H_d$ near $x$ in $K$ for each
-$d\in C$. The travel inequalities have slack, so derivatives agree
-along feasible segments. For any joint exit or tied solo exit from
-such a rule, (5) implies
+At any root each state's evaluated payment lies in its own box by
+the same punishment comparison as (2). Appending experiments at
+the stopping histories as in (2) gives, for $H=H_o$,
 $$
- DH(x)[G-x]\le-\gamma, \tag{8}
+ H(F(q,x))\le(1-a(q))H(x)+a(q)\max_t H_t(w_t).
 $$
-decreasing $\gamma$ if needed. Indeed near $y$ every staying root
-is on an original rectangle, which has no joint exit from $C$ and
-no solo tie. Outside that neighborhood use the same gap as in (7).
+Here the maximum runs over possible cut destinations. At the original
+promises and $x=y$, backward induction shows that all roots use the
+selected rectangles only. At the last state the one-stage payoffs
+are exactly those giving $Q_s$, both after cuts and on the uncut
+return. Its value is therefore $y$, and the same argument applies at
+each preceding state. All outside actions are strictly inferior there.
+By compactness and continuity all roots near these parameters are
+confined to these rectangles. Thus for $x$ in a fixed neighborhood
+of $y$ and all sufficiently small changes of the $w_t$ they have
+$a(q)=0$. Away from this neighborhood $H(x)$ exceeds $m$ by a fixed
+positive amount by uniqueness of the minimum. Raise the live $w_t$
+where needed to be strictly above their floors and sufficiently
+little that, for some $\gamma>0$, at every root
+$$
+ H(F(q,x))+\gamma a(q)\le H(x). \tag{7}
+$$
 
-For clarity we specify how to apply the earlier component degree
-argument. Use $K_o$ as the degree input box and $H/\gamma$ as the
-potential. Equations (7) and (8) give exactly (3) and (5) of that
-argument. The set of staying products is independent of the inputs.
-Outside the closed set of inputs admitting, or limiting on, a joint
-exit or a solo tie at a staying root, each contributing component
-is a full rectangular face by the same adjacency argument used on
-$D$ above. Its local degree is one since the projection maps a
-neighborhood into that face by strict outside gaps and can be
-homotoped there to a constant. At the exceptional set strict feasible
-descent follows by compactness from (8) and the uniform room from
-(6). For each rectangular face use as thresholds the coordinatewise
-maxima of $s_i(q)$ on the face. At least one is nonsentinel since
-some action can depart. Each nonsentinel threshold strictly exceeds
-the corresponding lower endpoint of $K_o$ by (6). The minimum margin
-of each face therefore takes negative values. At zero margin (8)
-applies to each maximizing solo exit. For inputs with all margins
-nonnegative, (6) gives the uniform short segments toward those same
-vectors, including when some other coordinate has the sentinel.
-These are exactly the room and gap hypotheses in the earlier proof
-under “Two consequences of descent”.
+Zero-cut rules are exactly the product face $Q=\prod_s Q_s$ since
+the uncut cycle visits every state. For such a rule let $s_i(q)$
+be the maximum expected cut payment to $i$ over outside actions of
+$i$ at all states, with sentinel $-M-2$. These functions are continuous
+on $Q$. The root condition is $x_i\ge s_i(q)$ for every $i$. Write
+$S_i=\max_Q s_i(q)$. At least one coordinate is nonsentinel because
+some action can leave $C$. The argument of (6) applies with cuts
+in place of departures. Opponents play the rule until a cut, then
+punish at its successor. Thus for a common $\delta>0$,
+$$
+ \max_{d\in C}P_i(d)\le\max(0,s_i(q)+\xi-\delta).
+$$
+Every nonsentinel $s_i(q)$ exceeds $-\xi$, so it strictly exceeds
+the corresponding lower endpoint of $K$ and hence of $K_o$. Every
+zero-cut root input belongs to $K$. A uniformly short motion from
+that input toward any average of cut promises stays in $K$, since
+a sentinel coordinate has floor $-\xi$ and nonsentinel coordinates
+have uniform room by compactness.
 
-The argument there through “Several returning roots and their degrees”
-now applies without changing its sublevels, deformation or degree
-transport. It forces a face strict on the entire box, contradicting
-the negative margin just established. This proves that $C$ contains
-a proper end component and completes the theorem.
+For any zero-cut root and tied outside move with expected vector
+$G$, we have, decreasing $\gamma$ if necessary,
+$$
+ DH(x)[G-x]\le-\gamma. \tag{8}
+$$
+Indeed, there is no tie in a fixed neighborhood of $y$, by the
+original strict gaps and the smallness of the perturbation. Elsewhere
+apply (5) with cuts as the exit event and $w_t$ as the successor
+promises. To see explicitly why this version applies, the rule $q$
+gives travel on the cycle. Each inside move stays on the cycle, and
+an outside move gives expected $P_i$ at most $s_i(q)+\xi$ for its
+owner. Thus (4) holds with slack. In the monitored trials the sole
+member's attempt causes a cut with probability one. All other
+authorized trials continue along the cycle. The nonmember statistic
+sums over **all** successors of the attempted action since it always
+cuts. The simultaneous opponents still act independently, the bounds
+on unauthorized moves use (4), and experiments at $w_t+h$ can be
+appended even at states of the cycle. These are precisely the solo
+case estimates proving (5). The live functions agree near $x$ in
+$K$ by travel, so the derivative along the feasible segment is the
+one for $H_o$. The gap between $H(x)$ and the cut heights gives (8).
+
+We detail the application of the component degree argument of the
+earlier proof. Use the input box $K_o$ and potential $H/\gamma$.
+Equations (7) and (8) give (3) and (5) of that proof. Here the only
+staying component is $Q$. Let $Z$ be the compact set of inputs
+admitting a zero-cut root with a tied outside action. On $Z$ there
+is strict feasible descent by (8). Off $Z$ the root subset of $Q$
+is open and closed in $Q$ by continuity of the thresholds and
+absence of equality. Thus it is either empty or all of $Q$, the
+latter exactly when $\min_i(x_i-S_i)>0$. In this latter case its
+degree is one and nearby roots remain in $Q$ by the same simplex
+projection argument as before. Away from a neighborhood of $Z$ all
+positive cut probabilities at roots are bounded below by compactness.
+
+The margin $\min_i(x_i-S_i)$ takes negative values on $K_o$.
+At zero margin (8) applies to each maximizing outside move, and
+on the nonnegative side the uniform short segments toward those
+same vectors follow from the floor estimates above. Thus the two
+descent constructions of the earlier proof under “Two consequences
+of descent” apply. They give passage from a small positive margin to
+contact with a fixed drop after the mark, and a small deformation
+lowering the height near $Z$. The argument under “Several returning
+roots and their degrees” then applies with the one face $Q$. Its
+component degree at a minimum is either zero or one. Along the
+deformed arcs the positive-cut degrees transport in the lower
+sublevel by (7), and the excluded face contributes one exactly
+where the margin is positive. The resulting persistence of a strict
+face from a component minimum to the whole component, applied above
+the maximum height, forces $Q$ strict on $K_o$. This contradicts
+the negative margin.
+
+Consequently **some selected rectangle has two pure profiles with
+different certain successors**. They differ only in the action of
+one player, by the public draw argument. In the strongly connected
+selected graph this also gives a proper end component. Indeed choose
+a simple directed cycle through that branching state. If it already
+omits a state we are done. Otherwise follow the other outgoing edge
+and the original cycle back to the branching state. This gives a
+shorter cycle, possibly a self-loop. Its states form an end component.
+This completes both the theorem and the stronger obstruction.
 
 ## Tests and boundary
 
@@ -636,6 +697,13 @@ a proper end component and completes the theorem.
   probability. It passes the test. Adding a sure self-loop at one
   state of a cycle of length at least two can defeat the test. In
   that case the graph condition alone makes no equilibrium prediction.
+* At each of two states with two binary players let $(0,0)$ wait
+  and $(1,1)$ switch states, both surely. Let mismatches lead to
+  terminals. The full set contains both singleton end components,
+  and its sure graph is strongly connected. The stronger test
+  applies since the two certain destinations require two action
+  changes. It still applies with more players and arbitrary additional
+  moves having no sure live destination.
 * The argument requires that the public successor genuinely supply
   randomness under the chosen pure profile. If two different opponents'
   responses can alter the law of a lottery, it is not enough just to
