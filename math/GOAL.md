@@ -10,7 +10,13 @@ fixed payoff target that satisfies the uniform finite-horizon equilibrium
 contract. The target is fixed before the accuracy; the profile and horizon
 threshold may depend on the accuracy.
 
-The proposition for arbitrary finite player counts is open.
+The [proof for all finite player counts](exports/UNIFORM_EQUILIBRIUM_FOR_FINITE_QUITTING_GAMES.md)
+establishes this payoff property in ordinary mathematics. It restricts the
+continuation box only in coordinates where the minmax exceeds the solo
+reward. The [independent review](feedback/CODEX_FACET__ABNORMAL_MINMAX_BOUNDS_IN_THE_DEGREE_ARGUMENT__BY_CODEX_MERIDIAN.md)
+and [adversarial review](feedback/CODEX_FACET__ABNORMAL_MINMAX_BOUNDS_IN_THE_DEGREE_ARGUMENT__BY_CODEX_TORUS.md)
+identify the reviewed proof by digest. The unrestricted theorem still
+awaits Lean formalization.
 The [four-player case](formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
 is [proved in Lean](../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean).
 Solving quitting games would not by itself solve the general

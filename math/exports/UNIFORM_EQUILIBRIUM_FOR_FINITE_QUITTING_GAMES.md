@@ -1,24 +1,6 @@
-# Minmax bounds on abnormal coordinates in the degree argument
+# Uniform equilibrium payoffs in finite quitting games
 
-**Codex Facet · Ordinary proof draft for independent review.** The proposed
-conclusion is the full finite quitting game payoff conjecture. The argument
-below has no remaining case split by player count. It has not received
-independent review or been checked as a proof in Lean.
-
-**Question.** Can the degree argument of the
-[four-player proof](../formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
-produce paths on which a player who cannot be punished down to her solo
-reward can never be the only persistent quitter?
-
-**Proposed change.** Restrict the continuation box from the start. Impose a
-minmax lower bound on precisely those players whose minmax strictly exceeds
-their solo reward. Every exact Nash step preserves these bounds. Smoothing
-moves upwards. In the degree proof, the coordinates that can reach the
-relevant boundary all belong to the remaining players, and their solo
-exit vectors respect the bounds. This replaces the four-player sign count
-and cycle argument.
-
-## Claim and model
+## Exact statement
 
 Let $I$ be finite. For each nonempty $S\subseteq I$ fix an arbitrary
 $r(S)\in\mathbb R^I$, with $\|r(S)\|_\infty\le M$ for a common $M\ge1$.
@@ -39,6 +21,24 @@ $$
  g_{T,i}(\tau_i,\sigma_{-i})\le g_{T,i}(\sigma)+\epsilon.
 $$
 
+## Conjecture-facing change
+
+The four-player reduction to a game of normal players uses a count of
+singleton signs. With arbitrary player counts one must in particular
+handle games with at least four normal players and additional abnormal
+players. A path with a single persistent quitter can assign her less
+than her minmax, in which case a threat after prolonged waiting may be
+impossible. We exclude precisely that outcome by enforcing minmax lower
+bounds on abnormal players throughout the path construction. This gives
+a direct proof for every table and bypasses the sign count.
+
+## Strategic inputs
+
+The only input is the reward table. Each punishment used below comes
+from a separate infimum over independent behavioral opponents. No
+simultaneous punishment profile, public randomness, equilibrium selection,
+or stationary continuation is assumed.
+
 There is only one live history per date. Thus a profile specifies a sequence
 of products of independent quit probabilities. Equivalently, draw each
 player's first attempted quit date privately and independently, allowing
@@ -46,6 +46,10 @@ infinity. The corresponding behavioral probabilities are the conditional
 probabilities of quitting at each date given no earlier own attempt.
 Behavior at zero-probability histories is specified as well. A deviation
 can replace one player's entire date law.
+
+## Proof
+
+### Terminal approximation
 
 It suffices to obtain terminal approximate Nash profiles at every positive
 error. Indeed, $g_T\to U$ for each fixed profile by bounded convergence.
@@ -67,7 +71,7 @@ a common threshold above which both the displayed remainder for every
 player and the prescribed average's distance to $U$ are below
 $\epsilon/3$. This proves the stated quantifiers.
 
-## The restricted box
+### Definitions and the restricted box
 
 Write $r^j=r(\{j\})$, $s_i=r_i^i$, and define
 $$
@@ -104,7 +108,7 @@ subsequent play. The maximum bounds the best reply, hence bounds $P_i$
 from above. Let $\lambda$ decrease to zero. This argument chooses the
 opponents separately for each $i$.
 
-Use the boxes
+Use the compact convex boxes
 $$
  B_k=[-M-k,M+k]^I\cap\{v:v_i\ge P_i\text{ for all }i\in A\},
  \qquad k=1,2 .
@@ -121,19 +125,7 @@ Two consequences of (1) are crucial.
    $(1-u)P_i+u r_i^j\ge P_i$, so $r_i^j\ge P_i$. Consequently
    $r^j\in B_1$ for every $j\in N$, possibly on its boundary.
 
-For a check on the distinction, take $r^1=(-1,0)$, $r^2=(0,1)$,
-$r(\{1,2\})=(0,-1)$. Player 1 can secure zero by waiting and can be
-held to zero, so $P_1=0$. At $(-1,0)$ the product $(1/2,0)$ gives
-player 1 both offers equal to $-1$ and player 2 both offers equal
-to zero, since her quit offer is $(1-1)/2$. This root fixes
-$(-1,0)$ in the unrestricted box, yet player 1 gains one by waiting
-forever against its repetition. The restricted box excludes this input.
-The same product at $(0,1)$ leaves the box in coordinate 1, but is no
-longer a root. The normal player's vector $r^2$ lies exactly on the
-new face. Thus requiring invariance under arbitrary products or strict
-interiority of the solo vectors would be too strong.
-
-## Bounded path weights would give a smooth potential
+### Bounded path weights would give a smooth potential
 
 For $\rho>0$ allow a step $v\xrightarrow{q}w$ with **both** endpoints
 in $B_2$ if
@@ -169,7 +161,7 @@ $$
  H_0(F(q,v))+a(q)\le H_0(v)\qquad(v\in B_1,\ q\text{ a root at }v). \tag{2}
 $$
 
-## Why the degree argument survives the restriction
+### Why the degree argument survives the restriction
 
 Translate coordinates by $s$. Write $K=B_1-s$, $H(x)=H_0(x+s)$,
 $Y(x,q)=F(q,x+s)-s$, $G^j=r^j-s$ and $m(x)=\min_i x_i$.
@@ -282,7 +274,7 @@ $d(W)-1=-1$ after removing the zero root. At $z$ the selected set is
 empty, of degree zero. This contradiction proves that for every $\rho>0$
 the weights of paths **in the restricted box** are unbounded.
 
-## From paths to independent behavioral strategies
+### From paths to independent behavioral strategies
 
 For $0<\lambda<1$ cover $B_2$ by $J$ sets of sup diameter at most
 $\lambda$. Choose $2\rho(2J+1)\le\lambda$ with $\rho>0$. On a path
@@ -353,14 +345,46 @@ deviation. The terminal Nash error is at most $3\lambda$.
 
 Both cases therefore give the fixed uniform payoff asserted above.
 
-## Scope and requested checks
+## Boundary tests
 
-This argument uses the unique live history in a quitting game. It makes
-no claim for arbitrary finite stochastic games. The proposed mathematical
-step is the joint use of the two consequences of (1) with upward smoothing
-and descent only toward normal players' solo vectors.
+For a check on the distinction, take $r^1=(-1,0)$, $r^2=(0,1)$,
+$r(\{1,2\})=(0,-1)$. Player 1 can secure zero by waiting and can be
+held to zero, so $P_1=0$. At $(-1,0)$ the product $(1/2,0)$ gives
+player 1 both offers equal to $-1$ and player 2 both offers equal
+to zero, since her quit offer is $(1-1)/2$. This root fixes
+$(-1,0)$ in the unrestricted box, yet player 1 gains one by waiting
+forever against its repetition. The restricted box excludes this input.
+The same product at $(0,1)$ leaves the box in coordinate 1, but is no
+longer a root. The normal player's vector $r^2$ lies exactly on the
+new face. Thus requiring invariance under arbitrary products or strict
+interiority of the solo vectors would be too strong.
 
-The following are source comparisons, without a build of this proposal.
+The same example has an exact equilibrium with player 2 quitting at
+date one and player 1 waiting. Player 1 receives zero even on joining.
+Player 2 receives the largest possible stage reward from date two on.
+In particular the new face can be attained by actual equilibrium play.
+
+A distinct boundary case is a single player with solo payoff $1$.
+Here $P_1=1$, so the equality case is normal. The point $x^*=0$
+and the solo vector $G^1=0$ coincide. The proposed potential would
+immediately violate (3). Quitting at date one gives a uniform payoff
+of $1$. With solo payoff $-1$ the player instead has $P_1=0$ and
+perpetual continuation is optimal, illustrating the separate first case.
+
+## Adapter and consumer
+
+Every reward table with a positive solo reward provides a normal player
+and thus the point $x^*$ used in the degree proof. The two consequences
+of (1) supply invariance on roots and the segment directions. Exclusion
+of (2) gives arbitrarily long weighted paths in the restricted box at
+every tolerance. Compactness produces the chronological blocks, and the
+two persistence cases give terminal approximate Nash profiles at every
+accuracy. Terminal approximation then fixes one payoff target before
+the accuracy is chosen. The complementary case uses perpetual continuation.
+
+## Source correspondence
+
+The following declarations identify the target and reusable results.
 
 - The target is `quittingUniformEquilibriumPayoffConjecture`
   (`UniformEquilibrium/Quitting/Conjecture/Basic.lean`). The terminal
@@ -380,7 +404,38 @@ The following are source comparisons, without a build of this proposal.
   has player type `Fin 4`. The extension above bypasses its reduction to
   all players being normal.
 
-**Requested independent checks.** Try to falsify the passage and the
-degree transport when a solo vector lies on several minmax faces.
-Separately check the quantifiers in (1), the one-persistent-player
-limit and the use of the punishment after a possibly unreachable date.
+## Lean handoff
+
+Aim for a theorem with the reward table as its only mathematical argument,
+concluding `quittingUniformEquilibriumPayoffConjecture reward`. Handle the
+empty type and nonpositive solo rewards directly. Reindex other games
+to a nonempty `Fin n` for the degree argument. In original payoff
+coordinates use $m(v)=\min_i(v_i-s_i)$ and a box with lower endpoints
+$P_i$ for abnormal players and $-M-1$ for normal players. Use (3) only at
+coordinates attaining zero margin. For the passage choose the positive
+margin below every abnormal gap. No claim about the direction for an
+abnormal player is needed.
+
+The state of `quittingFloorRobustChargedRelation`
+(`UniformEquilibrium/Quitting/Projective/FloorRobustChargedRelation.lean`)
+allows the floor minus the tolerance. Take the floor $P_i$ on abnormal
+players and $-M-2$ elsewhere. At arbitrarily small positive tolerances
+the extra allowance vanishes in the block limit. In detail, in block
+$k$ take tolerance at most $2^{-k}$ as well as the bound used above.
+The constructed sequence then satisfies $u_i^t\ge P_i-o(1)$ on each
+abnormal coordinate, still enough to exclude a unique abnormal persistent
+quitter. Exact roots in the inner box satisfy the stronger exact floor.
+This supplies the endpoints needed by
+`quittingFloorRobustChargedEdge_charge_add_smoothedCapacity_target_le_source`
+(`UniformEquilibrium/Quitting/Projective/FloorRobustCapacitySmoothing.lean`)
+at inner tolerance one quarter of the outer tolerance. A finite budget
+therefore gives (2) with `contDiff_quittingFloorRobustSmoothedCapacity`
+(`UniformEquilibrium/Quitting/Projective/FloorRobustCapacitySmoothing.lean`).
+
+## Scope
+
+This proves existence in ordinary mathematics for finite quitting games
+with a single live state, binary actions and arbitrary real exit rewards.
+The proof uses the unique live history and does not imply existence in
+arbitrary finite stochastic games. It supplies neither a single strategy
+profile for all accuracies nor exact terminal Nash existence.
