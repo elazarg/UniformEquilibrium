@@ -1367,6 +1367,7 @@ import UniformEquilibrium.Quitting.Boundary.Repair.DisjunctionCounterexampleRepa
 import UniformEquilibrium.Quitting.Cycles.ThreeBranchDisjunction
 import UniformEquilibrium.Quitting.Classification.TwoPlayer.Existence
 import UniformEquilibrium.Quitting.Classification.ThreePlayer.Existence
+import UniformEquilibrium.Quitting.Classification.FourPlayer.Existence
 import UniformEquilibrium.Quitting.Classification.ThreePlayer.CyclicPassiveCoarseFloors
 import UniformEquilibrium.Quitting.Classification.ThreePlayer.StationaryOrSmallHazard
 import UniformEquilibrium.Quitting.Classification.ThreePlayer.StationaryOrSmallHazardTransport

@@ -4,10 +4,16 @@ Maintainer: `CODEX_ROOT`
 
 ## Fin4 handoff
 
-**Fin4 is open.** The checked Research theorem
+**All 21 classes are covered by one mathematical proof.**
+The [signed-box argument](../formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+also applies directly to ties and singular tables.
+[Lean proof](../../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean). The gaps in this map describe coverage by individual
+methods, including those that supply explicit strategies or bounds.
+
+The checked Research theorem
 `finFourUniformPayoff_iff_strictClasses` reduces all signed four-player
 quitting games to all reward completions in 21 strict singleton sign classes.
-No complete class has been settled. The positive results below have
+The positive results below have
 independent ordinary mathematical reviews. The Lean bridge and the coverage
 ledger use different class labels; the [strict-class guide](#strict-class-research-guide)
 gives the correspondence. [Lean declaration](../../Research/Quitting/FinFourCompleteSingletonReduction.lean)
@@ -978,7 +984,11 @@ formalized packets, general mathematical lemmas and game-semantic interfaces.
 
 ## Status and finish line
 
-Fin4 is open. The exact question is whether every reward table has terminal profiles with arbitrarily small maximum gain from a unilateral deviation. Compactness selects one payoff target before the accuracy. A refutation needs one table and one positive gain floor that works against every profile, including every nonperiodic behavioral calendar. [Terminal payoff selection](../../UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean) · [Exploitability gap](../../UniformEquilibrium/Quitting/Terminal/ExploitabilityGap.lean)
+[Four-player existence](../../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean)
+also implies that every reward table admits terminal profiles with
+arbitrarily small unilateral gain. The following branches record what
+each alternative method would require on its own.
+[Terminal payoff selection](../../UniformEquilibrium/Quitting/Terminal/TargetTail/TerminalUniformPayoffSelection.lean) · [Exploitability gap](../../UniformEquilibrium/Quitting/Terminal/ExploitabilityGap.lean)
 
 | Scope | What is established | What would finish this route |
 | --- | --- | --- |

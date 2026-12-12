@@ -27,6 +27,39 @@ Current proposition and capstone declarations are generated in
 [`STATUS.md`](STATUS.md). The declaration index does not substitute for a Lean
 build.
 
+## Four-player existence
+
+[`quittingGame_exists_uniformEquilibriumPayoff_fourPlayer`](../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean)
+proves existence on every real table on `Fin 4`. The reward table is the
+only input. A single payoff target works for all accuracies, and the
+profile for each accuracy covers all sufficiently long horizons and
+every unilateral behavioral deviation.
+
+Failure would give a continuously differentiable potential on the
+signed box of continuation payoffs. At every exact one-stage Nash
+equilibrium it must decrease by at least the probability of quitting.
+[`GameTheory.FourPlayer.no_exactRootPotential`](../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean)
+excludes that potential using the following results.
+
+- The [hazard equation](../UniformEquilibrium/Quitting/Classification/FourPlayer/HazardField.lean)
+  has precisely the one-stage Nash products as zeros. When all continuation
+  payoffs are strictly above the corresponding singleton rewards, the
+  all-Continue root is isolated with local degree one.
+- [`exists_uniform_passage`](../UniformEquilibrium/Quitting/Classification/FourPlayer/Passage.lean)
+  turns descent near a singleton face into a path with a uniform drop
+  in the potential.
+- [`exists_crossing`](../MathUE/Topology/CriticalLevel.lean) gives two paths
+  meeting at a common point. [`selectedDegree_eq_of_joinedIn`](../MathUE/Topology/SelectedDegree.lean)
+  transports the degree of all roots returning to one lower component
+  on one path and the degree of the nonblank returning roots on the other.
+  Both degrees vanish at the common point, contradicting the contribution
+  of all-Continue. [`no_potential`](../MathUE/Topology/CriticalLevelDegree.lean)
+  formalizes this contradiction.
+
+The following reductions remain useful for more explicit constructions
+and for testing the scope of individual methods. None is needed to
+cover additional four-player cases.
+
 ## Fin4 singleton sign reduction
 
 The Research theorem

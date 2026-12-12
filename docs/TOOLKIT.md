@@ -1427,7 +1427,10 @@ original-game nonexistence, never from an assumed auxiliary-game nonexistence.
 `finFour_singleton_r0Degree_eq_one_of_no_uniformPayoff`
 (`UniformEquilibrium/Diagnostics/Quitting/FinFourSingletonDegreeCriterion.lean`)
 additionally derives full R0 itself from nonexistence in four players.
-The general four-player conjecture remains open.
+The unconditional four-player theorem
+`quittingGame_exists_uniformEquilibriumPayoff_fourPlayer`
+(`UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean`)
+uses the degree of one-stage Nash roots on the full signed continuation box.
 
 `exists_uniformEquilibriumPayoff_of_finite_support_degree_test`
 (`UniformEquilibrium/Quitting/Classification/LCP/FiniteSupportDegreeCriterion.lean`)

@@ -8,12 +8,13 @@ result is already proved in Lean.
 
 ## Fin4 handoff
 
-Start with [uniform equilibrium for signed four-player quitting games](UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md).
-This proof covers all original reward tables. The main Lean task is to
-exclude a continuously differentiable potential on the entire signed
-box. The existing four-player failure implication then supplies the
-semantic conclusion. The [Lean handoff](UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md#lean-handoff)
-and three reports cover the proof and its dependencies.
+The [signed four-player proof](../formalized/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+is covered by [`quittingGame_exists_uniformEquilibriumPayoff_fourPlayer`](../../UniformEquilibrium/Quitting/Classification/FourPlayer/Existence.lean).
+The mathematical manuscript is frozen in the version reviewed below.
+The Lean proof uses original payoff coordinates and chooses a lower
+level strictly below the infimum of the witnessing levels.
+[`no_potential`](../../MathUE/Topology/CriticalLevelDegree.lean) combines the
+degree calculation with the two paths meeting at a common point.
 
 - [Reach’s review](../feedback/HALCYON__UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES__BY_ASTRA_REACH.md)
 - [Independent referee report](../feedback/HALCYON__UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES__BY_ASTRA_REFEREE.md)

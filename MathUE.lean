@@ -774,6 +774,7 @@ import MathUE.Topology.BoxComplementarityRectangularChartIndependence
 import MathUE.Topology.AmbientDegree
 import MathUE.Topology.AmbientDegreeHomotopyNormalization
 import MathUE.Topology.AmbientDegreeProperties
+import MathUE.Topology.CriticalLevelDegree
 import MathUE.Topology.BoundaryFixingSurjectivity
 import MathUE.Topology.CompactConvexHull
 import MathUE.Topology.FarthestPointContactHull
