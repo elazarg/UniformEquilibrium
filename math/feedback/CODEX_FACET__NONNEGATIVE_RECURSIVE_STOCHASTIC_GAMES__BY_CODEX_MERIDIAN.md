@@ -243,3 +243,133 @@ requires all nonabsorbing components to be nonrectangular.
 give the identification precedent. The manuscript directly proves the
 finite public-tree estimate it needs. Neither paper supplies an assumed
 existence step here.
+
+## Independent review of the signed exit and live reward extension
+
+I verified the full manuscript SHA-256
+`2df19e1c88ff3657b3029fb2c372cd0b4be228d26227ddf837878813239e8db2`
+and the SHA-256 of its first 39,571 bytes,
+`909ba7ec6811b5452be2732a5c50cfcb9c3ad049f4bf45465b85d89fcaeab173`.
+I checked the appended 212 lines and every change required to apply the
+preceding proof. **Verdict.** I find the extension sound under the retained
+nonnesting and observation hypotheses. I have no remaining objection and
+find no unproduced strategic input. This is ordinary mathematics.
+
+### Floors and monitored directions
+
+At fixed staying opponents the set of positive hazards for a player's
+pure actions across the component is finite. Summing the probabilities
+of first departure bounds the expected number of exceptional moves by
+the reciprocal minimum hazard when there are any. All other live moves
+are supported on pure staying profiles. Thus the fraction of live dates
+and the fraction of dates after departure give the upper bound by
+$\max(L_i,s_i(q))$ plus the stated uniform duration correction. This
+also covers a negative $L_i$. The conditioning in the extension explicitly
+averages over the opponents given the player's own action and departure.
+
+For (10) the assumption $s_i(q)<P_i$ puts $P_i$ in the interval of
+thresholds tested by (9). When $i$ is a joint member, minimality implies
+her attempted action and every supported action stay against the same
+original pure opponents. After fixing the other members' changed actions,
+the former would have negative departure excess while the latter have
+zero excess. The latter assertion holds separately for each supported
+action because the proper subset has zero departure probability and the
+summands defining that probability are nonnegative.
+
+For an outsider, conditioning on the independently chosen subset of
+attempts leaves only the full subset in the excess averaged over $q_i$.
+Its contribution is strictly negative under the proposed violation.
+Condition (9) propagates negativity from a supported action to every
+action staying against the original opponents. All remaining actions at
+that state have strict negative excess for sufficiently small perturbation
+by continuity. Fix the perturbation **before** taking the horizon limit.
+Every action at $d$ now has positive departure probability. Elsewhere
+every departure-capable action already had conditional expected payment
+strictly below $P_i$. Taking a finite minimum over the positive-hazard
+actions after fixing the perturbation yields a positive payoff gap.
+The uniform return-or-departure bound with reference $d$ and a positive
+minimum hazard there give a bounded expected duration, including under
+all horizon-dependent replies. The resulting strict upper bound on
+$P_i$ is impossible. No uniform gap over perturbations is needed.
+
+When the sole exit owner has a low threshold the relevant equality leaves
+her coordinate unchanged. For the other coordinates (10) or the buffer
+$\xi$ applies. A single sufficiently short segment therefore works
+uniformly, including on taking limits in $Z$. At a rectangular contact
+one can use the same maximizing rule to test all other coordinates.
+The finite positive gaps excluded by the choice of $\xi$ prevent a low
+threshold from being the selected contact coordinate.
+
+The monitored block uses only artificial payments and bounded departure
+vectors. In particular, trigger costs still follow from the inequality
+between the flagged payment and $x$, and the earlier concentration and
+stopping estimates use absolute bounds. The deterministic date cutoff
+makes all omitted signed live rewards cost at most the existing prefix
+allowance. Neither the tests nor continuation punishments depend on
+observing mixed actions. The staying-set geometry and the transport of
+each face degree are unchanged.
+
+### Rectangles and several regions
+
+The earlier shortcut of playing a rule without solo exits indefinitely
+would be unjustified with live rewards. The replacement handles every
+face with $s_i^b<P_i$ for all players. In its restricted game use the
+discounted projection separately for each discount. Uniform hitting of
+$o$ follows from nonnesting since all inside transitions stay in the
+component. The stopped discounted reward and loss of discount on the
+continuation each cost at most $M$ times expected hitting time. This
+bounds the centered value functions independently of discount. Passing
+to a common convergent subsequence gives the displayed inequalities.
+Each positive limiting support probability was positive eventually,
+so the corresponding equality survives. The bounded bias term telescopes
+for prescribed play and up to departure under a replacement. An outside
+action has positive hazard against all inside opponent choices. Its
+bounded one-stage bias error thus contributes only bounded expected
+total cost. The resulting deviation cap and definition of $P_i$ force
+$\mu_i\ge P_i>s_i^b$. This is a produced stationary solution. If no
+such rectangle exists, the negative margin needed to finish the degree
+contradiction is available on each rectangle.
+
+With signed rewards, requiring (9) for all possible outside live target
+vectors ensures its use at every switch truncation. Truncation changes
+an expected average by at most $2M$ times the switch tail. In the
+nonpositive-staying-payoff corollary, terminal reachability forces some
+departure action in each maximal component. On each rectangular face
+some menu then omits an action. Its owner's solo threshold is nonnegative
+by induction and bounds that player's punishment value since $L_i\le0$.
+The low-solo case therefore cannot intervene. The prescribed artificial
+payment probability tends to zero and all true departure vectors are
+nonnegative. This proves nonnegativity of the extracted continuation
+targets even when live rewards outside the staying profiles have either
+sign. Leftover singleton targets have the same property by transience.
+The argument retains the common all-deviation cutoff.
+
+### Additional exact tests
+
+* To test the quantifier over product opponents in (9), take one live
+  state with rows Wait, S, T and columns L, R. Both Wait entries stay
+  and pay zero. All other entries depart surely. Give the column player
+  rewards $(-1,-1)$ on S and $(0,1)$ on T in column order, with all
+  other rewards zero. The sign comparisons agree against each pure
+  opponent for every $c\in[-1,0]$. At $c=0$ against S with probability
+  $1/3$ and T otherwise the respective excesses are $-1/3$ and $1/3$.
+  Thus the stronger test used to propagate an outsider's strict loss
+  cannot be replaced by testing pure opponents alone.
+* For a genuine low-solo face take two live states alternating surely
+  whenever both players choose from $\{0,1\}$. Give the row player one
+  on a match and minus one on a mismatch, and the column player the
+  opposite. Either player may instead exit, giving zero current reward
+  and then $-2$ for each exiting player and zero for a nonexiting player.
+  Use one terminal state per nonempty set of exiting players. Condition
+  (9) holds since the two inside actions induce identical exit laws.
+  Fair play against arbitrary opponents guarantees zero, and opposing
+  fair play caps the best average at zero. Thus $P_i=0$ and both solo
+  thresholds on the unique rectangle are $-2$. The two fair strategies
+  implement the predicted solution. Paying both players $-2$ on any exit
+  would instead allow the opponent to force departure immediately and
+  yield $P_i=-2$, illustrating the distinction at equality.
+
+The manuscript's two-column equal-loss example passes (9), and I
+reproduced the Big Match failure at $c=0$ with excesses $-1$ and zero.
+These examples distinguish a sufficient sign comparison from a necessary
+condition for equilibrium.

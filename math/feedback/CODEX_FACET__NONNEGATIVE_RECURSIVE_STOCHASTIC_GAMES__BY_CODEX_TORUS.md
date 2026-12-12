@@ -265,3 +265,156 @@ The working-tree `Math.Topology.CriticalLevel.no_potential`
 zero root. This static comparison grants no formalization status to the
 new proof. The present argument does not settle nested end components,
 general signed terminal rewards, or arbitrary stochastic games.
+
+## Additional review of signed exits and action-dependent live rewards
+
+**Verdict.** I find the appended extension sound under its stated tests,
+with no outstanding mathematical objection. This verdict includes the
+interaction with the full proof above. The complete extended manuscript
+has SHA-256
+
+```text
+2df19e1c88ff3657b3029fb2c372cd0b4be228d26227ddf837878813239e8db2
+```
+
+I verified that the first 39,571 bytes have the digest recorded at the
+start of this review. The remaining 212 lines extend the model within
+the no-nesting hypothesis. For one maximal end component they require
+(9) for the fixed outside rewards. For several regions the signed result
+requires (9) for **every** outside live target assignment in the bounded
+box, with actual terminal rewards fixed. The additional reachability
+case assumes nonnegative terminal rewards, nonpositive rewards on pure
+staying profiles in maximal end components, and a positive-probability
+action path to a terminal state from every live state. The general
+finite stochastic-game claim remains outside the review.
+
+### Testing feasibility of directions
+
+For fixed staying opponents the minimum positive immediate hazard of a
+pure decision is positive when there are any such decisions. Summing the
+hazards bounds their expected count through departure uniformly over
+adaptive replies. At all other moves the pure realizations stay almost
+surely. Thus the live reward excess over $L_i$ contributes at most
+$2M/(b_*T)$ to the average. Conditional on the history, the deviator's
+own action and departure, the expected subsequent reward is at most
+$s_i(q)$. The remaining horizon is determined at that point. This gives
+$P_i\le\max(L_i,s_i(q))$ with signed rewards, without conditioning on
+opponents' current realized actions. No uniformity of $b_*$ over all
+staying rules is required.
+
+When $s_i(q)<P_i$ the test can be used at $c=P_i$ because
+$-M\le P_i\le L_i$. For a joint member, minimality gives common staying
+opponents and zero departure for each old supported action when just
+the other members change. A strictly unfavorable joint exit would
+therefore violate (9). For a nonmember, independent perturbations give
+the exact average
+$\beta^{|J|}b(G_i-P_i)$ over her original action distribution.
+Negativity forces one supported action to have negative $D_i$. Each
+action with original zero hazard shares the original opponents' pure
+support with this action. Hence (9) forces strict negativity for all
+of them against the same perturbed distribution. All originally
+positive hazards already have strict negativity and retain it for small
+enough $\beta$. This order works even if the particular supported
+negative action depends on $\beta$.
+
+After fixing the perturbation, every action at $d$ has positive hazard.
+There is a uniform chance, in a bounded number of dates, either to exit
+or to hit $d$ and exit at the next decision. This follows from deletion
+away from $d$ followed by its minimum hazard. Restarting that estimate
+bounds expected duration under all replies. Finiteness gives a common
+strict gap below $P_i$ in the conditional mean of every possible exit
+decision. Live rewards and the timing of a negative terminal reward
+cost at most $2M$ times expected duration divided by $T$. Hence even
+horizon-dependent replacements would be capped strictly below $P_i$,
+the contradiction needed for (10).
+
+To try weakening (9), consider one state where two actions of $i$ both
+stay against opponent move 0. Against move 1 they depart with respective
+probabilities $1,1/4$, paying $-1$ on departure. Against move 2 they
+depart with probabilities $1/4,1$, paying $1$. Failures to depart return
+to play. Set live rewards zero so $L_i=0$ and take $M=1$. For each pure
+opponent move the negativity tests agree at every $c\in[-1,0]$. Against
+equal mixing of moves 1 and 2 at $c=0$ the two values are $-3/8$ and
+$3/8$. The actual hypothesis detects this failure.
+
+For a tied solo member the direction is exactly zero in her own
+coordinate. Every other coordinate is either at least $\xi$ above its
+lower face or points toward a value at least $P_i$. This gives a
+segment of uniform positive length because the directions are bounded.
+Its feasibility passes to limits in $Z$. At a rectangular contact the
+chosen gap in $\xi$ rules out a low maximizing coordinate. At nearby
+positive margins the maximizing coordinate still has room and (10)
+controls the others using that same maximizing rule. This verifies
+the passage step even though the full exit vector can lie outside $K$.
+
+### Trying to defeat both stationary cases
+
+A staying rule with no solo exits can now be exploitable. Take three
+players with two binary decision makers and a third player with one
+action. At one live state the live rewards at $00,10,01$ are respectively
+$(-2,-2,3),(1,-1,2),(-1,1,4)$. These profiles stay. At $11$ pay zero
+for that stage and then $(2,2,-2)$ forever. The first two players
+have $L_i=1$ and all their departure rewards are 2, so (9) holds.
+At $00$ there is no solo exit but either active player can permanently
+change her live payoff from $-2$ to 1. The extension correctly discards
+the original shortcut. In fact $P_1=P_2=1$ by playing 1 and testing
+against perpetual opposing 0, and $P_3=-2$ by immediate joint departure.
+The joint direction at $x=(1,1,-2-\xi)$ points inward at the third
+player's floor.
+
+For a low-solo rectangle, take two live states switching deterministically
+on all binary action pairs. Each live move pays $(1,-1)$ on matching
+bits and $(0,0)$ otherwise. Give player 1 an extra action which pays
+$(-1,-1)$ immediately and forever against either opposing action.
+The sole rectangular component has $s_1^b=-1$ and the sentinel for
+player 2. Test (9) holds by equality of the exit data for inside actions.
+Fair mixing gives $P_1=1/2$ and the extra action forces $P_2=-1$.
+Thus both thresholds are strictly below the punishment values, even
+though the second player's stationary mean is negative and the chain
+is periodic. Fair inside play has means $(1/2,-1/2)$ and is a direct
+check on the low-solo conclusion.
+
+In general discounted stationary projection on the restricted product
+has total degree one. For each fixed discount evaluation is continuous
+by geometric truncation. From a state $d$ let $D$ be the first hitting
+time of $o$ under the chosen product. The discounted prefix contributes
+at most $M\mathbb E D$ in absolute value and the loss from discounting
+the value at $o$ costs at most another $M\mathbb E D$. The bound is
+uniform in the discount and product by the return-time estimate. One
+joint subsequence therefore gives limiting products, centered values
+and average rewards. Support equality follows for each action positive
+in the limit. Telescoping the bias inequalities is valid against an
+adaptive sequence of inside actions. Each outside move costs at most
+$2M+2\|h_i\|_\infty$ extra and their expected number is bounded by
+the reciprocal minimum positive hazard. With $h_i=0$ outside, stopping
+at departure or the horizon thus gives the uniform upper bound
+$\max(\mu_i,s_i^b)+O(1/T)$. If outside moves are absent there is no
+exceptional term. Since $s_i^b<P_i$, necessarily $\mu_i\ge P_i$,
+so the prescribed inside profile works against all replacements.
+
+### Interaction with monitoring, degree and truncation
+
+The monitoring block compares artificial payments. Its statistics
+control signed excess relative to $v_j$, using second moments and
+the negative charge on triggers. Neither this argument nor the leaf
+identity requires zero live rewards. On genuine play the deterministic
+cutoff costs at most $2D_0L/T$ on completed histories, and unfinished
+histories retain the unconditional probability bound. The absolute
+payment box still contains the lower floors. The fresh punishment starts
+at the reference state on each completed flagged return. This gives
+the same horizon cutoff before all replacements.
+
+The remaining rectangular faces have a nonsentinel threshold at least
+$P_i$ somewhere and hence negative margin at the lower endpoint of that
+coordinate. The zero-set and degree transport use the same excursion
+equation as before, so the changes are confined to the feasibility and
+stationary arguments checked above. Signed truncation changes each
+average by at most $2M$ times the switch tail. For the reachability
+variant every maximal component has an available departure. Each
+rectangle then omits some action and its owner has a nonnegative solo
+threshold at least her punishment value by $L_i\le0$. This excludes
+the low-solo alternative. Genuine departure vectors are nonnegative by
+induction, while artificial payments have vanishing prescribed mass.
+The bounded live prefix vanishes at long horizons for each fixed list.
+Thus each limiting target is nonnegative, as needed at the next switch
+budget. This argument uses no additional strategic witness.

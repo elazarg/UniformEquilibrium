@@ -752,3 +752,215 @@ above uses neither that restriction nor their existence theorem.
 stop inside a smaller end component, with continuation guarantees
 at each possible stopping state? The switch bound alone gives no
 control on transitions within a maximal end component.
+
+## Extension to action-dependent live rewards and signed exits
+
+The preceding proof also gives a test for general rewards. In particular
+it does not require players with only one way to stay against any given
+opponents to satisfy a sign condition. In applying (4) above, the
+conditioning is on history, the deviator's own action and departure,
+averaging over the simultaneous actions of the opponents. For signed
+exits and zero live rewards (4) remains true. The inference giving
+room for the direction in (5) is what needs a replacement.
+
+### A test on one region
+
+Keep the finite model, public observations and the assumption on end
+components. First consider one maximal live end component $C$ with
+arbitrary stage rewards $g_i(d,a)$ and fixed arbitrary rewards $r_i(z)$
+starting the date **after** a transition out of $C$. Take $M\ge1$
+bounding absolute values. Let $L_i$ be the largest live reward for
+$i$ among pure staying profiles in $C$. For a pure action $a_i$ at $d$,
+a product distribution $u$ of the other actions there and a scalar $c$,
+put
+$$
+ D_i(d,a_i,u,c)=
+ \sum_{z\notin C}p(z\mid d,a_i,u)(r_i(z)-c).
+$$
+
+**Test.** Whenever actions $a_i,a'_i$ at the same state both stay
+against some common pure opponents, require for every product $u$
+and every $-M\le c\le L_i$ that
+$$
+ D_i(d,a_i,u,c)<0\quad\Longleftrightarrow\quad
+ D_i(d,a'_i,u,c)<0 . \tag{9}
+$$
+The comparison uses the same $u$ on both sides, which may differ from
+the opponents witnessing the two staying actions. This is a condition
+on the table involving finitely many real polynomial systems. For
+example it holds if both actions have identical exit probabilities
+to each outside state against each pure opponents' profile. It also
+holds if every possible departure from either action pays $i$ at
+least $L_i$. The test may be vacuous for some players.
+
+**Proposition.** Under (9) the uniform equilibrium payoff conclusion
+holds in this auxiliary game. For a game with a single live state
+this includes arbitrary signed outcomes and live rewards subject only
+to (9), with no restriction if there are no staying profiles.
+
+We prove the proposition by giving all changes to the proof above.
+The punishment, excursion, invariant box, identification and potential
+arguments use only absolute bounds, including for live rewards. The
+challenge is to make the directions feasible and to rule out a face
+strict everywhere in the box.
+
+### Feasibility at a lower face
+
+Against any fixed staying $q_{-i}$, a move with positive immediate
+departure probability has probability at least a fixed $b_*>0$ of
+departure when taken, by finiteness of the player's pure moves and
+states. The expected number of such moves through any horizon before
+or at departure is bounded by $1/b_*$ by summing conditional hazards.
+If there are none the count is zero. Every other move uses only staying
+profiles. Therefore the argument for (4) now gives
+$$
+ P_i\le\max(L_i,s_i(q)).
+$$
+The additional live reward at the exceptional moves contributes at
+most $2M/(b_*T)$ to the upper bound on the average. We claim that
+for every exit from $q$ with conditional vector $G$, **except when
+$i$ is itself the sole member of the exit**,
+$$
+ s_i(q)<P_i\quad\Longrightarrow\quad G_i\ge P_i . \tag{10}
+$$
+
+Suppose instead that $s_i(q)<P_i$ and $G_i<P_i$. We have $P_i\le L_i$.
+Write $d,J,\alpha_J$ for the exit data.
+
+For a joint exit with $i\in J$, the action $\alpha_i$ stays against
+$q_{-i}(d)$ by minimality, as does every action in the support of
+$q_i(d)$. There are thus common pure opponents witnessing the pair.
+Against the other members' changes with nonmembers at $q$, the
+quantity in (9) at $c=P_i$ is strictly negative for $\alpha_i$ and
+zero for any supported action by minimality. This contradicts (9).
+
+For $i\notin J$, let the opponents play $q_{-i}$ except that at $d$
+members of $J$ independently make their specified changes with small
+probability $\beta>0$. Against these opponents the average of $D_i$
+over $q_i(d)$ at $c=P_i$ is $\beta^{|J|} b(G_i-P_i)<0$. Hence some
+supported action has negative $D_i$. By (9) so does every action
+staying against the original $q_{-i}(d)$, since they share pure
+opponents from its support. Every other action already had strictly
+negative $D_i$ at $\beta=0$, so by finiteness all are strictly negative
+for small positive $\beta$. At other states every action with positive
+departure probability also has strictly negative $D_i$.
+
+Fix this perturbation. At $d$ every action now has positive probability
+of leaving. Every departure has conditional expected reward to $i$ at
+most $P_i-\delta$ for some $\delta>0$ by finiteness, conditioning as
+above. From anywhere, hitting $d$ or departing has uniform geometric
+tails by the excursion argument with reference state $d$. Together
+with the positive lower bound on hazard at $d$, this gives a uniform
+bound on expected time to departure under every reply. Hence the
+perturbed opponents cap the limsup of the best finite-horizon average
+at $P_i-\delta$, contradicting the definition of $P_i$.
+
+For a solo exit by $i$ we need the conclusion only if it is used
+in (5) with $x_i=G_i$. In that case $x_i=s_i(q)$ may be below $P_i$,
+but the direction is zero in coordinate $i$. Thus the precise form
+needed of (10) is for joint exits and for coordinates other than the
+sole member of a solo exit.
+
+For any $x\ge s(q)$ in $K$ and any direction used in (5), coordinate
+$i$ is therefore either at least $\xi$ above its floor, moving toward
+a value at least $P_i$, or unchanged. This gives uniform room for
+a short segment, also in the limit defining $Z$. The entire monitored
+block proof goes through since payments are bounded, $v\ge x$ and
+$l\le x$, independently of the signs. In particular only (5) for
+solo **equalities** is used.
+
+### The case of a rectangle with low solo rewards
+
+Do not stop at a staying rule without solo exits. Instead suppose some
+rectangular component $D_b$ has $s_i^b<P_i$ for all $i$. Restrict all
+players to its menus at every state. All combinations stay, and every
+stationary product in the restricted game has an irreducible chain.
+There exists a stationary product $q$ with mean rewards $\mu_i$ and
+bounded functions $h_i$ on $C$ satisfying for all inside actions
+$$
+ \mu_i+h_i(d)\ \ge\
+ g_i(d,a_i,q_{-i})+\sum_{z\in C}p(z\mid d,a_i,q_{-i})h_i(z),
+$$
+with equality on the support.
+
+Indeed for discount factor $\delta<1$ tending to one take stationary
+equilibria of the restricted discounted game. For each $\delta\in(0,1)$
+their existence follows by the projection argument for $R_x$, with
+continuous discounted evaluation of a stationary rule and one-step
+rewards plus $\delta$ times continuation. Use unnormalized values
+$V_i^\delta$. The differences $V_i^\delta(d)-V_i^\delta(o)$ are
+bounded uniformly. Stop at the first hit of $o$ from $d$ and use
+$1-\delta^n\le n(1-\delta)$ and
+$|V_i^\delta(o)|\le M/(1-\delta)$ to bound the difference by $2M$
+times the uniform expected hitting time. Take subsequential limits of
+the products, differences and $(1-\delta)V_i^\delta(o)$. Subtraction
+of $\delta V_i^\delta(o)$ on both sides of the one-step inequalities
+yields the displayed inequalities with these limits. Telescoping gives
+the prescribed averages $\mu_i+O(1/T)$.
+
+Against this $q_{-i}$ each outside action has positive departure
+probability, by rectangularity and adjacency. The expected count
+through departure is uniformly bounded as before. Extend $h_i$ by
+zero on departure. The displayed inequalities telescope up to departure
+or horizon, with a bounded extra cost for each outside action. Thus
+the expected total live reward is at most $\mu_i$ times expected
+live duration through the horizon plus a bounded error. Subsequent
+reward is bounded in conditional expectation by $s_i^b$ per remaining
+date. Every deviator's average is at most
+$\max(\mu_i,s_i^b)+O(1/T)$ uniformly, so $P_i\le\max(\mu_i,s_i^b)$.
+Since $s_i^b<P_i$, this implies $\mu_i\ge P_i$ and proves that $q$
+itself gives a uniform equilibrium payoff.
+
+In the remaining case every rectangular face has some $s_i^b\ge P_i$,
+so $m_b$ takes negative values on $K$. Choose $\xi$ arbitrarily small
+below all strictly positive gaps $P_i-s_i^b$ for these finitely many
+faces and coordinates. At a contact the minimizing index necessarily
+has $s_i^b\ge P_i$. Along the short segments in the passage proof the
+same uniform room holds by (10) for all **other** coordinates, using
+the maximizing rule on that face. The minimizing coordinate has room
+$\xi$ or more before moving toward $s_i^b$. All statements about
+zero sets, projection on faces, deformation and component degrees
+are unchanged. This proves the proposition.
+
+### Several regions
+
+The same proof gives the original theorem with arbitrary live and
+terminal rewards bounded by $M$ if (9) holds in each maximal end
+component for every assignment of outside live continuation vectors
+in $[-M,M]^I$, keeping actual terminal rewards fixed. Indeed all
+truncated targets lie in that box. Leftover singletons retain the
+uniform departure estimate. The switch truncation error is now
+bounded by $2M$ times the tail probability.
+
+A different sufficient condition allows **arbitrary nonpositive live
+rewards and nonnegative terminal rewards** when a terminal state can
+be reached along some positive-probability action path from every
+live state. For this statement it suffices that rewards at pure staying
+profiles in maximal end components be nonpositive. Every such component
+has a departure action. Inductively outside continuation vectors in
+the switch truncation are nonnegative. Then (9) holds, and on each
+rectangular face there is some outside action, since otherwise every
+profile would stay. Its owner has $s_i^b\ge0$ and $P_i\le s_i^b$ by
+the bound with $L_i\le0$. Thus the low-solo rectangle case is never
+needed. The long paths give nonnegative targets, since the prescribed
+probability of artificial payments vanishes and all genuine departures
+pay nonnegative vectors. Leftover singletons have nonnegative targets
+as well. This closes the induction and the switch limit.
+
+### Examples and remaining boundary
+
+With actions Wait, Stop for the row and L, R for the column, let Wait
+always stay and Stop always depart for $(1,-1)$ or $(2,-1)$ respectively.
+Give the two Wait profiles arbitrary signed live rewards. Only the
+column has two staying actions against a common opponent, and its
+exit payment and probability agree for both. Thus (9) holds even
+with live rewards strictly above both players' terminal rewards.
+The row's rewards need not be the same at the two exits.
+
+In the zero-sum Big Match, Wait pays row zero at L and one at R,
+and Stop absorbs for row one at L and zero at R. For column take
+$c=0=L_2$ and opponent Stop. Then the two sides in (9) test $-1$
+and zero. This is exactly the choice between a harmful departure
+and a harmless one that (9) excludes. This example only shows the
+boundary of the sufficient condition. Both the failure of (9) and
+nested end components remain possible in the general conjecture.
