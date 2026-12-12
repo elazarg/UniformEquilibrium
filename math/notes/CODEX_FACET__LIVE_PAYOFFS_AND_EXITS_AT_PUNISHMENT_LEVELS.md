@@ -627,3 +627,230 @@ target, when that player can avoid the departure without being
 detected? A different problem remains when an exit reaches other
 live states whose punishment levels are only caps and supply no
 known equilibrium continuation.
+
+## Ties between different punishment vectors
+
+We can drop the uniqueness requirement in the exposed-level result.
+The issue is that a move can change the level with positive probability
+while preserving it in expectation. We first treat such moves as
+finite experiments, without assuming that anyone can deliver the
+punishment vector at their destinations.
+
+**Theorem.** For every strictly positive weight $b$, let
+$$
+ D_b=\operatorname*{argmax}_{t\in S} b\cdot P(t).
+$$
+If $D_b$ contains any live state, at least one of its live states
+admits a uniform equilibrium payoff dominating its own punishment
+vector. Thus in a smallest counterexample **every** live vector
+is dominated by a convex combination of terminal payments with
+strict improvement in at least one coordinate.
+
+### Experiments that preserve the vector
+
+At $s$ allow a positive, bounded number of stages with a public
+stopping rule. Record only $P(t)$ at the final state $t$. The
+intermediate rewards are ignored for this calculation. Terminal
+arrivals may always stop immediately. A terminal starting state can
+use one self-loop. Call a law $\mu$ on $S$ attainable from $s$ here
+if for every small $\eta>0$ there is such an experiment satisfying
+
+* the prescribed final law is within $\eta$ of $\mu$ in total variation,
+  and $\sum_t\mu(t)P(t)=P(s)$,
+* every unilateral replacement by $i$ has expected final payment at
+  most $P_i(s)+\eta$,
+* the deterministic duration bound is at most $A\eta^{-k}$ with
+  finite constants $A,k$ independent of $\eta$.
+
+This use of polynomial time is a bound on stages as accuracy improves.
+It makes no claim about the time to compute a strategy.
+
+Draw the arrows $s\to t$ for positive mass in any such law. Every
+arrow from $D_b$ stays in $D_b$, by equality of the weighted means
+and maximality. There is at least one law from each state of $D_b$.
+Indeed any Nash product for the one-stage game paying $P(s')$ gives
+expected vector at least $P(s)$ by (1), hence exactly $P(s)$ there.
+
+We use a closed strongly connected component $C$ of this graph
+with at least one outgoing law at each of its states. On $C$ the
+vectors $P(s)$ are constant. Choose finitely many witnessing laws
+to cover a strongly connected family of arrows and average at each
+state. This gives an abstract irreducible chain on which each
+coordinate is harmonic and hence constant. The averaging is used
+only in this inference. Write $p$ for the common vector.
+
+For each $s,d\in C$ we can travel from $s$ to $d$ in a polynomial
+number of stages with the following guarantee. Under prescription
+success has probability at least $1-\eta$. At a failure stop at
+the current state $t$. For any unilateral replacement,
+$$
+ \mathbb E_i[\mathbf1_{\rm failure}(P_i(t)-p_i)]\le\eta . \tag{7}
+$$
+Success ends at $d$. Indeed at each state choose a law with a
+positive chance of decreasing graph distance to $d$. All these laws
+stay in $C$. In the ideal chain failure to hit in $N$ steps has a
+geometric bound. Use $N$ of order $1/\eta$ large enough to make it
+less than $\eta/2$. Approximate each step by an experiment of accuracy
+$\eta/(2N)$. Stop on leaving $C$ at the end of an experiment or on
+reaching the step bound. Coupling under prescription gives the
+probability bound, and summing the conditional excess bounds over
+the experiments gives (7) since internal endpoints have level $p$.
+This includes replies which force a failure with high probability.
+Intermediate states within an experiment need not belong to $C$.
+We may use zero stages for travel to the present state.
+
+### Live implementation with this travel
+
+The live conclusion of (3) remains valid on $C$. Here are details
+to handle travel that may be expensive and can itself partly fail.
+Use the rational combination and class blocks in the staying proof.
+In round $n\ge1$ allow each trip error $\eta_n=c\alpha/n^2$, for
+$c>0$ small enough that all trip errors together sum to at most
+$\alpha/2$. Include the initial trip. All durations of trips in
+round $n$ are bounded by $O_\alpha(n^k)$ for a fixed $k$. Use
+the rational block proportions with total block length a common
+denominator times $n^l$, where the integer $l>k+2$.
+
+For prescribed estimates imagine a failed trip has reached its
+destination, restarting the next block there, and ignore alarms.
+The travel fraction tends to zero, and an incomplete round is a
+vanishing fraction of elapsed time. Each block average converges
+almost surely along the successive rounds to its class mean. For
+instance in a finite irreducible class solve the Poisson equation
+for the centered expected reward, possible since the mean is zero.
+Telescoping gives a bounded difference plus bounded martingale
+increments, so the block average has mean squared error inverse
+in block length up to a constant. Summability proves the assertion
+even for periodic chains. The full average therefore tends to the
+rational combination. Couple with actual play until failure.
+
+Use average tests as before except strictly inside trips, with a
+large starting time so the total prescribed probability of failure
+or a test alarm is at most $\alpha$. Check at successful trip ends,
+and give failure precedence. Assign and punish on these events.
+Unauthorized actions in the class blocks still trigger immediate
+punishment. Trips use their own complete experiments, with no extra
+interruption inside them.
+
+For every replacement the prefix preceding the last tested time
+has the same bound as before. The extra untested length at horizon
+$T$ or at a stop by $T$ is at most a constant plus $o(T)$ uniformly,
+since the largest trip begun by $T$ has that bound by the deterministic
+block schedule. On a failed trip begun at a given history the excess
+of the punishment level over $p_i$ contributes in expectation at most
+$T\eta_n$ to the total, plus at most $2M$ times that trip's duration
+bound times its conditional failure probability. Indeed replace the
+remaining horizon at the failure by that at entry, using (7), with
+the remaining horizon truncated below at zero. Sum over entry
+histories. The duration error is at most $2M$ times the largest
+bound for a trip begun by $T$ because actual failures are disjoint.
+The other term is at most $T\alpha/2$. Wrong assignment and short
+punishment tails have the same bounds as before, including when a
+trip fails at a terminal. This proves the live conclusion.
+
+### Exits from a closed component
+
+No direct exit paying $p$ is possible from $C$. Its one-stage law
+would witness an arrow leaving $C$. More substantially, write $E_0$
+for just the joint and tied solo exits relative to $C$. Then
+$$
+                p\notin \overline{\operatorname{co}}E_0 . \tag{8}
+$$
+Here the destinations can be arbitrary live or terminal states.
+
+Suppose instead that $p$ belongs. We construct an attainable law
+supported off $C$. Consider the conditional **laws** of the exits
+on the finite set $S\setminus C$. Their closed convex hull is
+compact and its image by taking the expectation of $P$ contains
+$p$. Choose a law $\nu$ there with this mean. For every small $e>0$
+take a mixture within $e$ of $\nu$, using at most $|S|+1$ exit
+types by Carathéodory. The types can be chosen with all positive
+hazards $b_m$ at least a fixed power of $e$ up to constants.
+Indeed the choices of state, subset and specified actions have
+finite ranges. The conditions on products, hazards, conditional laws,
+weights and approximation are semialgebraic with real parameters.
+The supremum of possible minimum hazards in mixtures with error
+less than $e$ is a positive semialgebraic function of $e$. By
+one-variable growth it is bounded below by a positive constant
+times a power of $e$. Take at least half the supremum. Remove weights
+below $e/(|S|+1)$ and renormalize, changing the law by at most $e$.
+In particular the mean differs from $p$ by $O(e)$.
+
+Use the monitored exit construction with target $v=p$, these types,
+and $A=\log(8/e)$. Stop on a trial that leaves $C$ and record the **level**
+at the successor, without needing a strategy there. Each intervening
+trip runs its complete experiments as in (7), even through intermediate
+states outside $C$. Have live tests
+and exhaustion stop at their current state, paying $p$ if still
+inside. Use travel (7) between trials with error $e/(4n(|S|+1))$
+per trip, ending the experiment on failure. Thus (7) adds at most
+$e/4$ to a reply cap. Unauthorized trial moves stop with the actual
+successor level. The statistic, immediate excess calculation and
+all prefix bounds still apply because they used only the level on
+departure. Every sole member now has zero excess on a switch.
+
+We check the duration and errors when the chosen types vary.
+Use $\rho=e^2\min_m b_m$. All inverse weights, hazards and tolerances
+are bounded by powers of $1/e$ up to constants. Choose $n$ an
+appropriately large power of $1/e$ rounded up. Then
+$\max_m\beta_m\le e$ and $1/n\le e^2$. For tested members
+$n\beta_m\ge\sqrt{n A\theta_m/b_m}$ since $r_m\ge2$ and the
+base of the power is at most one. Thus $1/(n\beta_m)$ can be made
+smaller than any fixed power of $e$ by increasing the exponent of
+$n$. The maximal discrepancy probabilities are bounded by a constant
+times $1/(n\rho^2)$ for nonmembers and $1/(n\beta_m\rho^2)$ for
+tested members. The one-increment errors in the excess estimates
+are bounded by a constant times $A/(n b_m)$ for nonmembers and
+$A/(n b_m\beta_m)$ for tested members. These bounds and the fixed
+number of types show that the test errors can all be made $O(e)$.
+The cap excess is $O(e\log(8/e))$, including the mismatch of the
+mean from $p$. The duration is polynomial even with the trip cutoffs.
+
+The prescribed final law approaches $\nu$ at a polynomial rate.
+Without flags or travel failures, in a round the probability of an
+exit of type $m$ is $(A\theta_m/n)$ times a preceding survival
+factor in $[1-A/n,1]$. Conditional on ending in a round, the type
+law is therefore within $O(A/n)$ of the chosen weights. Exhaustion,
+travel failures and discrepancies together cost $O(e)$ in total
+variation. Taking $e$ sufficiently small, for example $e=\eta^2$
+for all sufficiently small $\eta$, proves attainability of $\nu$
+from a state of $C$. This contradicts closure and proves (8).
+
+### The face argument
+
+Suppose $D_b$ has a live sink $C$. Every direct exit would have
+conditional vector at least $p$ and weighted sum at most $b\cdot p$,
+forcing equality of the vectors, already excluded. Every member of
+$E_0$ has weighted sum at most $b\cdot p$ as well. Thus its closed
+convex hull could meet the upper orthant only at $p$, excluded by
+(8). The dichotomy forces the live alternative, implemented above.
+
+If $D_b$ has live states but no live sink, each live state there
+can reach a terminal in the graph. Use the same shortest-path
+construction with attainable laws as for (7), ending on any terminal.
+The ideal final mean is the starting vector by harmonicity of $P$
+for each selected law and the geometric stopping tail. Approximation
+and truncation give prescribed expected payment within $O(\eta)$
+of this vector and every reply has expected payment at most the
+starting coordinate plus $O(\eta)$ by conditional summation. On the
+rare prescribed live failures use identification and uniform punishment.
+The finite duration comparison proves the desired payoff.
+
+Finally let $s$ be live in a smallest counterexample. We already
+proved weak terminal dominance. If no convex combination strictly
+improves at least one coordinate while weakly dominating $P(s)$,
+then $P(s)$ is Pareto efficient in the terminal polytope. There is
+a strictly positive supporting weight there. Indeed the cone generated
+by the finitely many terminal differences from $P(s)$ is closed and
+disjoint from the probability simplex of nonnegative unit-sum vectors,
+so strict separation supplies such a weight. Weak terminal dominance
+of every live state makes this weight maximal also at $s$ among
+all states, contradicting the theorem.
+
+One can use the same graph even away from the top face. Every live
+sink with no solution must admit either a direct exit with some strict
+gain or a mixture in $\overline{\operatorname{co}}E_0$ that weakly
+improves $p$ and strictly improves at least one coordinate. In the
+latter case (8) rules out equality, but does not by itself supply
+obedience when an exiting player gets less on a solo exit than on
+the proposed mixture.

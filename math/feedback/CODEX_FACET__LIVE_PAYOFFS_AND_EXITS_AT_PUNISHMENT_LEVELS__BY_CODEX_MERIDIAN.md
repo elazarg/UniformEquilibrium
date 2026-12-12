@@ -231,3 +231,157 @@ The fixed-menu semantic quantifiers match
 (`UniformEquilibrium/ProofView/Concepts/Stochastic/Welfare/PunishmentLevel.lean`)
 is horizon-specific. The public counter supplies separate uniform
 mathematics here. This was a static source check without Lean compilation.
+
+## Review of ties between different punishment vectors
+
+I verified SHA-256
+`2b452c1dcdeafebf2261136b6af4992079326a116bdbae9e002070c0f8c9cfea`
+for the full manuscript and
+`d72668d20a1a74e11a8db247c7cd0c49bf890d9b1a0259f2c9fcb06201e4dd82`
+for its first 31,161 bytes. Reversing only the clarification of the
+trial stopping rule in memory recovered the previously reviewed digest
+`538c176051cd5c774e621e96578445b8a8e2089321fc8db784fc0ea91f266891`.
+The final wording explicitly preserves full travel experiments through
+intermediate states outside the component, as required for (7).
+I checked the 227 appended lines, including
+the new experiments, both uses of travel, the law approximation and the
+counterexample consequence against the preceding proof.
+
+**Verdict.** I find the tied-face theorem and its consequences sound.
+No mathematical objection or additional strategic input remains for
+these results. The existence statement is for at least one live
+maximizer when a live maximizer exists. Strict terminal dominance in
+a smallest counterexample means weak improvement in every coordinate
+and strict improvement in at least one.
+
+### Attainable laws and travel
+
+The positive weight and the limit Bellman equation force every
+one-stage Nash successor law at a maximizing state to preserve its
+whole vector in expectation. Such a law is attainable in one step.
+Any attainable law from a maximizing state stays on the maximizing
+face by its exact mean. Inside a closed strongly connected component,
+one needs just finitely many witnesses to cover connecting paths.
+The abstract average is irreducible and harmonic in each coordinate,
+which proves constancy. Implementation uses individual witnesses
+chosen by distance, so it does not require a lottery over the plans.
+
+With $N=O(1/\eta)$ and step error $\eta/(2N)$, the prescribed law
+can be coupled to the ideal itinerary until the first disagreement
+at cost at most $\eta/2$. The ideal hitting tail is geometric.
+Conditionally at every actual entry the expected change in a deviator's
+level over the experiment is at most the step error. Sum through the
+bounded number of experiments. On success and on internal timeouts
+the level remains $p$, proving (7). Fixed finitely many witnesses give
+a polynomial stage bound. Intermediate visits to other states are
+allowed. It would be incorrect to interrupt those witnesses on such
+visits.
+
+For the infinite live strategy the rational mixture is fixed before
+choosing the growth exponent of the blocks. The cumulative scheduled
+block length through round $n$ is of order $n^{l+1}$, whereas travel
+is at most $O_\alpha(n^{k+1})$. The largest trip begun by horizon $T$
+is $o(T)$ even under a replacement, since completing prior rounds
+requires their deterministic blocks. In the ideal process the centered
+block sum is a bounded bias difference plus martingale increments
+of bounded second moment. This gives summable block-average error
+probabilities at each fixed tolerance. Together with the vanishing
+travel fraction and incomplete-round bound it justifies the uniform
+late-prefix test. The ideal restart after failure is used solely
+for a coupling up to the first failure.
+
+I tested the effect of a player who correlates the length of a failed
+trip with its signed excess. At entry let $R$ be the remaining horizon,
+$D$ the deterministic duration bound, $d$ the actual duration, $F$ the
+failure event and $X=P_i(t)-p_i$. Conditional on this entry,
+$$
+ \mathbb E[\mathbf1_F (R-d)_+ X]
+ \le R\eta_n+2MD\Pr(F).
+$$
+This follows by replacing $(R-d)_+$ by $R$ first, using (7) and
+$|X|\le2M$. It holds even when the trip ends after the horizon.
+One must use the comparison on all failures before charging wrong
+assignments separately. First failures are disjoint, so the duration
+error costs only the largest such bound times $2M$. The other errors
+sum to at most $T\alpha/2$. The previously proved countable assignment,
+bounded untested suffix and uniform punishment estimates apply.
+
+### Attaining an exit law and excluding equality
+
+The closed convex hull of the conditional laws is compact on the finite
+state space and its linear image contains the proposed mean $p$ if
+(8) fails. Carathéodory is applied to the approximating **laws**. Thus
+one keeps a single limiting law even when the exit witnesses change
+with accuracy. For each list length and discrete choice of types,
+positive hazards allow the conditional probabilities to be encoded
+by polynomial equations. The admissibility, minimality, ties, mixture
+weights and total variation constraints are semialgebraic, allowing
+real parameters including the limiting law. Taking a finite union and
+then the supremum preserves definability. Its positive bounded
+one-variable minimum-hazard supremum has a power lower bound near
+zero. A half-supremum choice avoids any attainment assumption.
+Deleting light weights loses at most $e$ of mass.
+
+More explicitly let $b_m\ge c e^d$ with $d\ge0$ and take $n$ of order
+$e^{-q}$. With retained weights at least $e/(|S|+1)$, sufficiently
+large $q$ gives $\beta_m\le e$ for every type and
+$n\beta_m\ge c' e^{-(q-1)/2}$ for every tested member. Also
+$\rho^{-1}=O(e^{-2-d})$. These bounds allow all four maximal-test
+and last-increment errors in the manuscript to be made $O(e)$ by a
+single finite exponent. A sole switcher is never subject to the
+member variance estimate. There are only a bounded number of types
+and $O(n)$ trips, each with polynomial duration in $n/e$. The
+aggregate deviation excess from failed trips uses (7) once per
+entry with the prescribed error budget. The stopped-count argument
+from the earlier proof still applies because a failure between two trials
+preserves the difference of at most one in their counts. Exiting to
+another live state now records its level, which is exactly what an
+attainable experiment requires.
+
+The unchecked type weights in a completed exit round differ from the
+chosen mixture by $O(A/n)$ in total variation after normalization,
+since every preceding survival factor is in $[1-A/n,1]$. A coupling
+up to the first discrepancy, exhaustion or failed trip controls the
+additional prescribed error. With $e=\eta^2$ the $O(e\log(8/e))$
+cap error and the law error are eventually below $\eta$, at polynomial
+stage cost. The resulting off-component law contradicts closure.
+A direct exit with conditional payment $p$ already gives the same
+contradiction in one step.
+
+### Face conclusion and boundary cases
+
+On the maximizing face any direct exit from a live sink would have
+conditional vector at least $p$ and therefore equal to $p$. With
+direct exits excluded, the closed convex hull of the remaining exits
+can dominate $p$ only by equality. Equation (8) rules that out. The
+original separation proof of (3) required no travel. Its live solution
+now uses the polynomial travel argument above. If there is no live
+sink, the ideal terminal-hitting law has the starting mean by bounded
+harmonicity. Conditional summation bounds the approximate experiment
+for every reply. Only prescribed failure has to be rare for the
+identification and punishment estimate.
+
+For a check that the tied case is substantive, take one live state
+with a single action profile, zero current reward and equal chances
+of the terminals $(2,0)$ and $(0,2)$. The live level is $(1,1)$,
+which no positive weight exposes uniquely among distinct levels.
+The weight $(1,1)$ ties all three states. The one-step law reaches
+terminals and preserves the vector exactly, implementing the level
+without selecting either terminal payoff separately.
+
+If weak terminal dominance admits no strict improvement, the live
+vector itself belongs to the terminal polytope. A nonzero nonnegative
+vector in the finitely generated cone of terminal differences would
+normalize to a strictly improving mixture. Separation of that closed
+cone from the unit simplex therefore gives a strictly positive supporting
+weight. Weak dominance at every other live state makes the original
+state a maximizer too, which contradicts the new theorem in a smallest
+counterexample.
+
+Finally, away from the top face an isolated singleton sink may have no
+attainable law. In that case a one-stage Nash product for successor
+levels must strictly improve some coordinate, since equality would
+itself provide a law. It must leave that singleton with positive
+probability, giving the asserted strict-gain direct exit. Thus this
+edge case does not require an outgoing-law assumption. The more general
+sink restriction still leaves the stated solo incentive problem open.

@@ -258,3 +258,182 @@ state-dependent menus directly. The finite-horizon `punishmentLevel`
 (`UniformEquilibrium/ProofView/Concepts/Stochastic/Welfare/PunishmentLevel.lean`)
 is a different definition. The uniform cap was proved in the manuscript
 without assuming a formal identification of the two levels.
+
+## Additional review of tied maximizing levels
+
+**Verdict.** I find the strengthened ordinary theorem sound under the
+manuscript's convention that a trip uses its complete experiments. I
+verified the full SHA-256
+
+```text
+538c176051cd5c774e621e96578445b8a8e2089321fc8db784fc0ea91f266891
+```
+
+and the unchanged 31,161-byte prefix with the digest above. For each
+strictly positive weight with a live maximizer, the conclusion gives
+a uniform equilibrium payoff dominating the punishment vector at
+**some** maximizing live state. In a smallest counterexample each
+live punishment vector must admit a weakly dominating mixture of
+terminal vectors with at least one strict improvement. The mixture
+is a geometric restriction and no public lottery is assumed. No
+additional strategic input is required by these claims.
+
+### Attainable laws and the travel convention
+
+Any attaining law preserves its starting vector in expectation. On
+the maximizing face it must remain there. A one-stage successor Nash
+product supplies at least one such law by the coordinatewise lower
+bounds and strict positivity of the weight. In a closed strongly
+connected component choose finitely many witnesses for paths and
+at least one law per state. The abstract average transition matrix
+is irreducible. Each coordinate of $P$ is harmonic for it, hence
+constant by the finite maximum principle. The players never need
+to sample the abstract averages.
+
+The finitely many laws used for shortest-path travel have a common
+polynomial bound and a common positive chance to advance. With
+$N=O(1/\eta)$ ideal steps and individual error $\eta/(2N)$, the
+prescribed coupling error is at most $\eta/2$. The duration is at
+most $N A(2N/\eta)^k$. Conditional on each reached history the
+replacement induces a permissible reply to that experiment. Summing
+the conditional expected level increments gives (7), since the level
+on success equals the starting level. No bound on the replacement's
+failure probability is needed.
+
+**Stopping test.** The final text specifies “Stop on a trial that
+leaves $C$” in the monitored construction. The explicit instructions
+for travel use (7), allowing intermediate states outside
+$C$. Stopping at the first physical departure during an experiment
+would fail. For example, take two players with moves $H,L$ at live
+states $s,d,t$. The profile $HH$ advances around $s\to d\to t\to s$
+and each other profile stays put. Every stage pays $(1,1)$ at $s,t$
+and zero at $d$. Either player can prevent motion by choosing $L$,
+so $P(s)=P(t)=(1,1)$ and $P(d)=0$. Two prescribed $HH$ stages give
+an exact attainable law from $s$ to $t$, with no reply exceeding
+one. The top component $\{s,t\}$ is closed, but that trip visits
+$d$ surely. This illustrates why the full travel convention matters.
+
+### Adaptive timing
+
+For fixed accuracy, if round $n$ has trip bounds $O_\alpha(n^k)$
+and regular block lengths proportional to $n^l$, every path beginning
+that round has spent at least a constant times
+$\sum_{j<n}j^l$ in earlier blocks. Thus the largest trip begun by $T$
+is $O_\alpha(1+T^{k/(l+1)})=o(T)$ uniformly under all replacements.
+A path that triggers a stop no longer starts trips. Successful ends
+are checked, so an incomplete trip, a first failed trip or a triggering
+stage cannot hide a linear fraction of unchecked rewards. The finite
+initial monitoring window contributes a fixed additional allowance.
+On prescribed play the block variance estimate follows from the
+bounded Poisson bias and orthogonal martingale increments. Summability
+over rounds and finitely many block types gives almost sure convergence.
+The extra travel fraction and the incomplete last round vanish even
+in the auxiliary process resetting failed trips.
+
+The sensitive case is a replacement arranging early failures at high
+levels and late failures at low ones. Conditional on entering a trip,
+write $R$ for remaining dates, $D$ for its duration, $B$ for the
+deterministic duration bound and $Z=P_i(t)-p_i$ at failure. Then
+$$
+ \mathbb E_i[\mathbf1_F (R-D)_+Z]
+ \le R\mathbb E_i[\mathbf1_F Z]+2MB\Pr_i(F)
+ \le T\eta_n+2MB\Pr_i(F).
+$$
+This includes failures after the tested horizon. Dropping the duration
+term could lose signed cancellation. Summing over trip entries costs
+at most $T\alpha/2$ plus $2M$ times the largest bound, since only
+one trip can actually fail. This calculation uses all failures,
+including those later assigned incorrectly. The unconditional wrong
+assignment bound then pays the extra difference there. Terminal
+failures already pay their level. Live failures use the restarted
+uniform punishment with a single short-tail allowance. This verifies
+the live implementation at the original horizon quantifiers.
+
+### Polynomial approximation and interception of exits
+
+The conditional successor laws have compact closed convex hull in a
+finite simplex. Its image by the level map contains $p$ under the
+assumption refuted in (8). Fix **one** preimage $\nu$ throughout.
+Carathéodory gives bounded list length for approximants. With $P$ and
+$\nu$ fixed as real parameters, membership of the exit data, positive
+denominators, the conditional-law equations and total variation error
+are semialgebraic. The supremum of the minimum hazard is definable by
+real quantification even without attainment. It is positive for every
+small error, so one-variable growth and taking half the supremum give
+$b_m\ge c e^D$ for some fixed $D\ge0$. Removing the tiny weights and
+renormalizing costs at most their total removed mass in total variation.
+
+I checked simultaneously the estimates for varying exit types. Put
+$J=|S|+1$, $r_*=|I|$, and $n=\lceil e^{-K}\rceil$ with
+$K>4D+r_*+14$. The retained weights satisfy $\theta_m\ge e/J$.
+For small $e$, with $A=\log(8/e)$,
+$$
+ \beta_m^{r_m}\le C A e^{K-D},\qquad
+ n\beta_m\ge\sqrt{n A e/J}\quad(r_m\ge2),\qquad
+ \rho\ge c e^{2+D}.
+$$
+Thus $\beta_m\le e$. The larger of the two maximal discrepancy
+bounds is $O(e^{(K-1)/2-4-2D})$, and both last-increment errors
+are $O(Ae^{(K-1)/2-D})$ or smaller. Each is $O(e)$. The cumulative
+test allowance is at most $A e^2$. The constants for individual
+statistics can be taken uniformly since levels are bounded and the
+player and state sets are fixed. The finite number of trips, at most
+$nJ$ with one trip per trial including the initial approach, gives
+total error at most $e/4$ and polynomial duration by (7).
+
+For the adaptive check, trips end the entire procedure on failure.
+Equation (7) bounds the unconditional excess at these stops summed over
+all entries. Successful trips do not change the order of the trials.
+The stopped count differences therefore remain at most one, even if
+a replacement changes travel times. All monitored terminal calculations
+in the earlier proof now use the actual successor level, so a live
+destination requires no delivered equilibrium payoff. The unauthorized
+trial bound follows from (2) and $O(\max_m\beta_m)$ change of the
+opponents' law. Tied sole members have zero excess at $v=p$. These
+checks give the required $O(e\log(8/e))$ cap error. In the unrestricted
+prescribed sample the within-round exit weights are multiplied by
+factors between $1-A/n$ and one. Normalizing costs $O(A/n)$ in total
+variation. The prescribed coupling with actual trials loses $O(e)$
+from failures, flags and exhaustion. With $e=\eta^2$, both errors
+are below $\eta$ eventually and duration is polynomial in $1/\eta$.
+The resulting law would leave $C$ surely, contradicting closure.
+
+### Consequences
+
+A direct exit paying $p$ is already an attainable one-step law. On
+the top face all direct exits would have to pay $p$. Strict positivity
+also forces any dominating point of the remaining exit hull to equal
+$p$, ruled out by (8). Thus a live sink admits the live solution.
+When every sink there is terminal, the ideal stopped chain preserves
+the starting level in expectation by harmonicity and bounded stopping
+limits. With approximate laws, stop on a live endpoint outside the
+face or on truncation as in (7). Telescoping the conditional reply
+bounds and identifying rare prescribed live failures gives the stated
+payoff. Neither route requires equality of the different maximizing
+vectors before passing to a sink.
+
+Finally, weak terminal dominance without any strict improvement would
+put the live vector in the terminal polytope. The finitely generated
+cone of terminal differences is closed. Its intersection with the
+nonnegative unit simplex would, by normalization of the coefficients,
+give a dominating mixture with a strict improvement. If disjoint,
+strict separation gives a vector positive on every coordinate and
+nonpositive on the whole cone. Weak terminal dominance at the other
+states makes the live vector a global maximizer for this weight. The
+tied-face conclusion contradicts minimality. I found no further
+objection to the extension.
+
+### Verification of the final wording
+
+The final 43,525-byte manuscript has SHA-256
+
+```text
+2b452c1dcdeafebf2261136b6af4992079326a116bdbae9e002070c0f8c9cfea
+```
+
+Reversing just the clarification in the monitored exit paragraph
+in memory reproduced the 43,410-byte manuscript and its full digest
+above. This confirms that the only change specifies which trials
+stop and preserves complete intervening experiments. It resolves
+the stopping ambiguity in the example. My verdict applies to these
+final bytes without any remaining objection.
