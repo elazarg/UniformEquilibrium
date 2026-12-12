@@ -1,7 +1,11 @@
 # Four-player quitting-game frontier
 
-The four-player uniform-equilibrium conjecture is open. No table with a
-certified positive gap against every behavioral profile is known in the project.
+The [signed four-player proof](exports/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+establishes a uniform-equilibrium payoff for every four-player quitting
+game in reviewed ordinary mathematics. The new degree argument awaits
+Lean formalization. [Reviews and formalization plan](exports/README.md#fin4-handoff).
+The route-specific gaps below concern alternative proofs, stronger
+conclusions or the extent of current Lean coverage.
 
 “Tracked theorem” below means a result represented by the named Lean declarations.
 “Mathematical result” identifies an additional proved reduction or exclusion
@@ -2814,7 +2818,7 @@ Its displayed calibration has an existing quiet-child stationary equilibrium;
 an actual nonredundancy witness against the other existence criteria remains
 unestablished. Thus the raw implication is proved in reviewed mathematics,
 but its extra counterexample-class coverage is not claimed and it is not an
-export. The unrestricted Fin4 problem remains open.
+export.
 
 Standard Q alone is not an existence theorem.
 Neither a fixed small periodic class nor the proper-child extension tests
@@ -2847,7 +2851,7 @@ one accepted instance or an equivalent unrestricted proof.
 | Total-debt source | Consume the least-literal-Never separated-gap minimum: either two owners bridge between the first root and later responses, or one owner bridges and another has only later maximizers. Every debt is positive and the first collision has no sure quitter. Retain the arbitrary-carrier tail constraint and account for the positive born cap under periodic replay. The source supplies neither a Nash row, minimizing tail, nor temporal return. |
 | Interior cyclic families | Select vanishing error relative to every player-deleted period absorption, or consume the fully vanishing-hazard regime by another whole-game argument. Absolute period-error convergence already excludes singleton concentration but does not control full terminal debts. |
 | Forward play | Produce the bounded absorption-relative packets or the punishment-vector sure root from the remaining table. |
-| Global obstruction | Exclude every full robust polynomial/positive invariant barrier, or construct one for an explicit table. |
+| Global obstruction | Formalize the [signed-box proof](exports/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md) excluding every continuously differentiable potential on exact Nash steps. |
 | Matrix classification | Consume tables surviving full and quotient degree tests, guarded crossed-response tests, and the matrix-free oriented-pair test, using actual all-behavior realization. |
 
 These are alternative routes, not successive mandatory steps. There is no

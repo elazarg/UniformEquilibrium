@@ -10,6 +10,19 @@ positive accuracy, some behavioral profile both approaches that target and
 caps every unilateral behavioral deviation over every sufficiently long finite
 horizon. The profile may depend on the accuracy; the target may not.
 
+## Uniform equilibrium for every four-player quitting game
+
+**Every four-player quitting game with arbitrary real rewards has a
+uniform-equilibrium payoff.** The result covers all 60 reward entries,
+including ties. One payoff target works at every accuracy against
+unrestricted unilateral behavioral deviations.
+
+The [mathematical proof](https://github.com/elazarg/UniformEquilibrium/blob/main/math/exports/UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md)
+uses Brouwer degree to rule out a smooth potential that would have to exist
+if the theorem failed. The proof has undergone [three internal AI reviews](https://github.com/elazarg/UniformEquilibrium/blob/main/math/exports/README.md#fin4-handoff).
+Lean verifies the reduction to the potential. Formalization of the degree
+argument is in progress.
+
 ## The constant-payoff theorem
 
 In every finite two-player zero-sum stochastic game, Lean proves that both players

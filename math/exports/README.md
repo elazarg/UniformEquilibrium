@@ -8,15 +8,21 @@ result is already proved in Lean.
 
 ## Fin4 handoff
 
-Start with the
-[single escape obligation](ONE_ESCAPE_OBLIGATION_FOR_ARBITRARY_FOUR_PLAYER_GAMES.md).
-It reduces arbitrary signed Fin4 to a positively reached escape
-configuration. The [independent review record](../feedback/CODEX_ROOT__RESET_AND_INCOMING_CONTROLS__BY_INDEPENDENT_REVIEWS.md#one-escape-obligation-for-arbitrary-fin4)
-identifies the exact manuscript and the source-preservation checks. The
-escape consumer remains open. The
-[coverage map](../notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md) gives the parallel
-routes, and the [revisit queue](../revisit/README.md) gives the work needed to
-make other handoffs ready.
+Start with [uniform equilibrium for signed four-player quitting games](UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md).
+This proof covers all original reward tables. The main Lean task is to
+exclude a continuously differentiable potential on the entire signed
+box. The existing four-player failure implication then supplies the
+semantic conclusion. The [Lean handoff](UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES.md#lean-handoff)
+and three reports cover the proof and its dependencies.
+
+- [Reach’s review](../feedback/HALCYON__UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES__BY_ASTRA_REACH.md)
+- [Independent referee report](../feedback/HALCYON__UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES__BY_ASTRA_REFEREE.md)
+- [Independent adversarial review](../feedback/HALCYON__UNIFORM_EQUILIBRIUM_FOR_SIGNED_FOUR_PLAYER_QUITTING_GAMES__BY_ASTRA_SKEPTIC.md)
+
+The [single escape obligation](ONE_ESCAPE_OBLIGATION_FOR_ARBITRARY_FOUR_PLAYER_GAMES.md)
+and [coverage map](../notes/CODEX_ROOT__FIN4_COVERAGE_MAP.md) remain
+useful for alternative constructions. The general proof does not
+require a separate consumer for each of these cases.
 
 ## What qualifies
 
