@@ -1,22 +1,14 @@
-# Open status in the external literature
+# Uniform equilibrium in the external literature
 
-This page records the durable headline from the project's detailed source
-audit. It concerns the external mathematical literature, not what this
-repository has proved.
+Yannik Ole Schiffner's [December 2026 Lean proof](https://doi.org/10.5281/zenodo.25130585)
+establishes uniform equilibrium payoff existence for finite stochastic games
+with public states and actions, including state-dependent menus.
+The [external proof audit](../audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md)
+records the rebuild, the comparison with this project's exact conjecture
+and the distinction between the external theorem and project imports.
 
-The primary-source audit last verified the following boundary in August 2026:
-
-| Players | Absorbing games | General finite stochastic games |
-| --- | --- | --- |
-| Two, zero-sum | Settled | Settled |
-| Two, non-zero-sum | Settled | Settled |
-| Three | Settled | Open |
-| Four or more | Open, including quitting games | Open |
-
-The general multiplayer question and the finite-quitting specialization are
-distinct. A positive result for quitting games would not by itself settle the
-general problem; a genuine quitting counterexample would refute both universal
-claims.
+This covers absorbing and quitting games by specialization. The general
+proof does not reduce stochastic games to quitting games.
 
 Exact citations and source-confidence notes are in
 [`00_BIBLIOGRAPHY.md`](00_BIBLIOGRAPHY.md) and
@@ -25,5 +17,4 @@ dated audit, including post-2020 searches and unresolved citation gaps, is
 preserved in
 [`../audits/OPEN_STATUS_LITERATURE_AUDIT.md`](../audits/OPEN_STATUS_LITERATURE_AUDIT.md).
 
-For current repository status use [`../STATUS.md`](../STATUS.md), not this
-literature page.
+For declarations integrated into this repository see [`../STATUS.md`](../STATUS.md).

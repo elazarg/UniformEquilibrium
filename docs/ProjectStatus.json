@@ -8,7 +8,7 @@
       "declaration": "uniformDeviationCapConstructorConjecture",
       "source": "UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean",
       "umbrella": "UniformEquilibrium.lean",
-      "scope": "General finite stochastic-game existence; padding state-dependent actions is not silently semantics-preserving."
+      "scope": "Open under the project imports. The standalone Schiffner audit proves this proposition with external imports by specializing the action sets directly."
     },
     {
       "id": "zero-sum-weighted-constant-payoff",
@@ -742,6 +742,6 @@
   ],
   "quitting_frontier": {
     "ledger": "docs/QuittingProofFrontier.json",
-    "summary": "The restricted continuation box and the degree of one-stage equilibria give uniform-payoff existence for all finite quitting games. The chronological and paid producer questions in the ledger concern alternative constructions. Neither is required for existence. The general finite stochastic-game conjecture remains open."
+    "summary": "The restricted continuation box and the degree of one-stage equilibria give uniform-payoff existence for all finite quitting games. The chronological and paid producer questions in the ledger concern alternative constructions. Neither is required for existence. The [Schiffner audit](audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md) checks general existence using an external proof."
   }
 }

@@ -10,6 +10,14 @@ positive accuracy, some behavioral profile both approaches that target and
 caps every unilateral behavioral deviation over every sufficiently long finite
 horizon. The profile may depend on the accuracy; the target may not.
 
+## Finite stochastic games
+
+Yannik Ole Schiffner's [external Lean proof](https://doi.org/10.5281/zenodo.25130585)
+covers finite games with publicly observed states and actions. A
+[standalone verification](docs/audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md)
+derives this repository's exact general conjecture from his theorem. The
+default project build has no dependency on that external library.
+
 ## Uniform equilibrium for every finite quitting game
 
 **Lean proves that every finite quitting game with arbitrary real exit
@@ -51,8 +59,6 @@ For Proposition 8, follow the [descent in the level](MathUE/Topology/CriticalLev
 The lower component must again have degree one and meet the region
 where the minimum margin is nonpositive. The same positive drop must
 work at every step, so iteration eventually passes below the minimum.
-
-The general existence question for finite stochastic games remains open.
 
 ### Four-player proof
 
@@ -100,7 +106,7 @@ This table is generated from [`docs/ProjectStatus.json`](docs/ProjectStatus.json
 
 | Claim | Status | Exact declaration | Scope |
 | --- | --- | --- | --- |
-| Finite stochastic games with state-independent action sets | Open proposition | [`uniformDeviationCapConstructorConjecture`](UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean) | General finite stochastic-game existence; padding state-dependent actions is not silently semantics-preserving. |
+| Finite stochastic games with state-independent action sets | Open proposition | [`uniformDeviationCapConstructorConjecture`](UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean) | Open under the project imports. The standalone Schiffner audit proves this proposition with external imports by specializing the action sets directly. |
 | Constant payoff for finite zero-sum stochastic games with small variation of powered stage weights | Unconditional theorem | [`exists_markov_constant_payoff_of_power_variation`](UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean) | For some game-dependent exponent 0 < p < 1, as the total variation of the pth powers of the normalized stage weights tends to zero, Markov strategies secure the limiting discounted value against every behavioral opponent. Under joint play the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states. |
 | All finite quitting games | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff`](UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean) | Every finite player type and arbitrary real exit rewards. One fixed payoff target works at every accuracy against all unilateral behavioral deviations over all sufficiently long horizons. |
 | Two-player finite quitting games | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff_twoPlayer`](UniformEquilibrium/Quitting/Classification/TwoPlayer/Existence.lean) | All reward tables and all unilateral behavioral deviations. |

@@ -11,7 +11,7 @@ a result as *proved in Lean here* only after the relevant Lean check has complet
 
 | Claim | Status | Exact declaration | Scope |
 | --- | --- | --- | --- |
-| Finite stochastic games with state-independent action sets | Open proposition | [`uniformDeviationCapConstructorConjecture`](../UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean) | General finite stochastic-game existence; padding state-dependent actions is not silently semantics-preserving. |
+| Finite stochastic games with state-independent action sets | Open proposition | [`uniformDeviationCapConstructorConjecture`](../UniformEquilibrium/Conjecture/UniformExistenceConjecture.lean) | Open under the project imports. The standalone Schiffner audit proves this proposition with external imports by specializing the action sets directly. |
 | Constant payoff for finite zero-sum stochastic games with small variation of powered stage weights | Unconditional theorem | [`exists_markov_constant_payoff_of_power_variation`](../UniformEquilibrium/SpecialCases/ZeroSum/WeightedConstantPayoff.lean) | For some game-dependent exponent 0 < p < 1, as the total variation of the pth powers of the normalized stage weights tends to zero, Markov strategies secure the limiting discounted value against every behavioral opponent. Under joint play the expected accumulated payoff approaches the elapsed fraction times that value, uniformly over all fractions and initial states. |
 | All finite quitting games | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff`](../UniformEquilibrium/Quitting/Classification/FinitePlayer/Existence.lean) | Every finite player type and arbitrary real exit rewards. One fixed payoff target works at every accuracy against all unilateral behavioral deviations over all sufficiently long horizons. |
 | Two-player finite quitting games | Unconditional theorem | [`quittingGame_exists_uniformEquilibriumPayoff_twoPlayer`](../UniformEquilibrium/Quitting/Classification/TwoPlayer/Existence.lean) | All reward tables and all unilateral behavioral deviations. |
@@ -96,7 +96,7 @@ a result as *proved in Lean here* only after the relevant Lean check has complet
 
 ## Current quitting proof search
 
-The restricted continuation box and the degree of one-stage equilibria give uniform-payoff existence for all finite quitting games. The chronological and paid producer questions in the ledger concern alternative constructions. Neither is required for existence. The general finite stochastic-game conjecture remains open.
+The restricted continuation box and the degree of one-stage equilibria give uniform-payoff existence for all finite quitting games. The chronological and paid producer questions in the ledger concern alternative constructions. Neither is required for existence. The [Schiffner audit](audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md) checks general existence using an external proof.
 
 The live formal-leaf ledger is [`QuittingProofFrontier.json`](QuittingProofFrontier.json). Its source and evidence paths are checked by `python scripts/check_docs.py`.
 

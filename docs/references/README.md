@@ -27,7 +27,7 @@ Its durable citation work is now in
 | [`10_ZERO_SUM_VALUE.md`](10_ZERO_SUM_VALUE.md) | Zero-sum uniform **value** results and their exact hypotheses |
 | [`20_NONZERO_SUM_EQUILIBRIUM.md`](20_NONZERO_SUM_EQUILIBRIUM.md) | Non-zero-sum uniform **equilibrium** existence results |
 | [`30_COUNTEREXAMPLES.md`](30_COUNTEREXAMPLES.md) | Counterexamples and benchmarks that constrain any proof |
-| [`40_OPEN_STATUS.md`](40_OPEN_STATUS.md) | Durable external open boundary and the detailed audit locator |
+| [`40_OPEN_STATUS.md`](40_OPEN_STATUS.md) | External theorem status and proof audits |
 | [`50_FORMALIZATION_STATUS.md`](50_FORMALIZATION_STATUS.md) | Routing for current internal and paper-by-paper formalization coverage |
 
 ## Evidence conventions

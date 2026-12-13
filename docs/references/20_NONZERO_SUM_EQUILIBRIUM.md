@@ -1,12 +1,11 @@
 # Non-zero-sum: uniform equilibrium existence
 
-This is the literature the conjecture in `Uniform.lean` actually lives in.
-
-**The one-sentence shape.** The frontier is a two-axis lattice. Along the
-**player** axis: `n = 2` is fully settled, `n = 3` is settled for absorbing
-games only, `n ≥ 4` is open even for quitting games. Along the
-**solution-concept** axis, weakening Nash to *correlated* closes the problem at
-every `n`.
+Schiffner's [archived Lean proof](https://doi.org/10.5281/zenodo.25130585)
+covers any finite number of players with independent behavioral strategies
+and public observation of states and actions. See the
+[theorem and verification report](../audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md).
+The literature notes below refer to the results available to the August
+2026 survey.
 
 Markers: see [README](README.md). Evidence from the 2026-08-02 research passes.
 

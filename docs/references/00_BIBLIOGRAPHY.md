@@ -405,6 +405,14 @@ number**. And their bibliography **mis-cites Sorin** as "IJGT 98:296–303, 1984
 
 ## Proof-assistant formalization
 
+**Yannik Ole Schiffner (2026)**, *Uniform equilibrium in finite stochastic games*.
+The [Zenodo supplement](https://doi.org/10.5281/zenodo.25130585) dated December 12,
+2026 contains the Lean sources and an independent statement in finite tables.
+The [author's repository](https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean)
+identifies the manuscript as [SSRN 7816902](https://ssrn.com/abstract=7816902).
+The [external proof audit](../audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md)
+concerns the archived code. `—`
+
 **Hölzl & Nipkow 2012** — AFP entry *Markov Models*, submitted 2012-01-03.
 `isa-afp.org/entries/Markov_Models.html`. Measure-theoretic MDP semantics and
 reachability; **no** reward, discount, average, optimality, or game notions.
