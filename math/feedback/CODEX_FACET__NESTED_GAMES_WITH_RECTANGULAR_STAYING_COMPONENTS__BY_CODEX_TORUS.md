@@ -168,3 +168,43 @@ through all stages. The actual bounded calendar duration and
 L's identification and uniform punishments convert these
 stopped estimates to the required expected averages. The
 finite common live start set allows a single threshold.
+
+## Exact checks of strictness
+
+In the missing-corner game the limiting levels are $(1,0)$
+and Wait against R and Return at the other state give the
+permitted edges. At a fixed positive R-probability $q$ the
+limiting pure stationary values in the auxiliary game at $s$
+are $1-\delta+\delta q B$ and $-1$ for bias difference
+$B=b_1(t)-b_1(s)$. Taking $q$ down to zero after the discount
+limit gives the upper bound $1-\delta$ even for a different
+finite $B$ at each scale. This confirms the corrected citation
+to the [written review of A](CODEX_FACET__ABSORBING_TESTS_AT_INDIVIDUAL_STATES__BY_CODEX_MERIDIAN.md).
+
+In the changed game Try against L pays a terminal one, exactly
+the original discounted continuation value at $t$. The two
+successor expectations at $s$ still intersect at
+$q=D/(2+D)$. Thus $1-D=(1-d)(2-D)/(2+D)$ and
+$D^2+dD=2d$. The spread is asymptotic to $\sqrt{2d}$.
+The staying profiles at $s$ are Wait times either opponent
+move, and all profiles stay at $t$. Both components are
+rectangles, travel still works at zero slack, and singletons
+are end components inside the full live set.
+
+Now $q=\delta$ gives limiting pure stationary values
+$1-\delta+\delta^2 B$ and $1-2\delta$. For every fixed finite
+$B$ their maximum is at most $1-\delta/2$ at sufficiently
+small positive scales, ruling out A's alternative test as
+well. As an independent check, for $B>0$ the exact auxiliary
+limit in this changed game is
+$$
+ \min_{q\in[0,1]}\max(1-\delta+\delta qB,1-2q)
+ =1-\frac{2\delta}{2+\delta B}.
+$$
+The discounted stationary values converge uniformly in $q$
+because Wait always returns and Try now always terminates.
+The growing bias $(1-d)D/d$ therefore restores the desired
+level at each fixed scale. This exhibits genuine enlargement
+relative to both tests of A. The example also has a direct
+solution, as stated. The theorem gives no conclusion when
+the common-level, travel or rectangularity hypothesis fails.
