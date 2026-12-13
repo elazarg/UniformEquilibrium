@@ -113,8 +113,8 @@ requires solo quits by $i+1$ of mass at least $s_jL/(2b)-O(\epsilon)$.
 While $U_{i-1}>L/4$, solo quits by $i-1$ cost only $O(\epsilon)$
 mass by (4). The former exits pay $-c$ to $i$, the latter $b$.
 Consequently the surviving weighted value of $i$ increases as
-claimed. Since $s_k\le s_j$ and both exceed a fixed positive bound
-up to equality, the choice of $d_0$ gives (6) uniformly in the profile.
+claimed. Since $s_j\ge s_k\ge\beta$, the choice of $d_0$ gives (6)
+uniformly in the profile.
 
 I tested whether simultaneity, repeated modes or interleaving the
 players' growth can defeat the count. Only a solo quit by $i+1$
