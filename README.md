@@ -1,22 +1,72 @@
 # UniformEquilibrium
 
-`UniformEquilibrium` is a Lean research project aimed at solving—or, failing
-that, sharply characterizing—the uniform-equilibrium conjecture family for
-finite stochastic games. It develops formal constructions, obstructions,
-examples, and existence results on top of the pinned `GameTheory` submodule.
+`UniformEquilibrium` studies uniform equilibrium payoffs in finite stochastic
+games. It develops formal constructions, obstructions, examples, and existence
+results in Lean on top of the pinned `GameTheory` submodule.
 
 A uniform-equilibrium payoff is one fixed payoff target such that, for every
 positive accuracy, some behavioral profile both approaches that target and
 caps every unilateral behavioral deviation over every sufficiently long finite
-horizon. The profile may depend on the accuracy; the target may not.
+horizon. The profile may depend on the accuracy. The target is fixed.
 
 ## Finite stochastic games
 
-Yannik Ole Schiffner's [external Lean proof](https://doi.org/10.5281/zenodo.25130585)
-covers finite games with publicly observed states and actions. A
-[standalone verification](docs/audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md)
-derives this repository's exact general conjecture from his theorem. The
-default project build has no dependency on that external library.
+**Yannik Ole Schiffner proved existence for every finite stochastic game
+with publicly observed states and actions.** His [Lean proof](https://doi.org/10.5281/zenodo.25130585)
+allows state-dependent action sets. At each accuracy the same profile works
+from every initial state, both for all sufficiently long horizons and for
+all sufficiently patient discounted evaluations.
+
+Five ideas explain how the proof handles games that can keep returning
+to the same states.
+
+* **Identifying a deviator.** A public test marks an event of probability
+  $p$ under prescribed play. A deviation may make it much more likely.
+  With $n$ players, one rule bounds the probability that the event occurs
+  **and** the rule blames the wrong player by $\sqrt{(n-1)p}$ under every
+  unilateral deviation. This lets the other players target a punishment.
+* **A smooth potential for continuation payoffs.** Each promise stays
+  attached to the realized joint action and next state. A one-stage
+  inequality charges both variation in the promise and entry into a state
+  with a known solution.
+* **Occupation measures.** A recurrent class can keep the promise constant,
+  so the potential alone allows equality. The proof checks which long-run
+  frequencies of play deliver the promised rewards while respecting
+  incentives and allowing travel between states.
+* **Rigidity at a saddle.** In the communicating region of the proof's
+  no-lottery lemma, a mean-preserving perturbation would lower the
+  potential. This forces the next state to be deterministic given a
+  supported joint action and permits at most one player to mix there.
+* **Brouwer degree and simultaneous descent.** The degree tracks one-stage
+  equilibria as the potential level falls. Several states can reach the
+  same critical level together. Their continuation choices affect one
+  another. Counting rectangles of actions at saddles lets the proof
+  select compatible components across states.
+
+The [standalone audit and Lean comparison](docs/audits/SCHIFFNER_UNIFORM_EQUILIBRIUM.md)
+derive this repository's exact general conjecture. Nanoda independently
+checked 67,101 declarations, including the comparison. The audit used Lean
+4.36.0 with three Mathlib lemma names adapted from the archived release.
+The default project build has no dependency on the external library.
+
+### What carries over to open games?
+
+The useful part is the guarantee at each public outcome. It gives both
+a promised payoff and a bound against replacing an entire strategy.
+This lets us attach stochastic games to a finite prefix, even one with
+private information that is fully disclosed before the handoff.
+
+Two research notes give ordinary mathematical proofs.
+
+* [Mixed open games](docs/design/MIXED_OPEN_GAMES.md) shows why knowing
+  every best response at each fixed input can still leave the best
+  response to a random input undetermined. Changing only how those
+  responses are combined cannot restore the proposed category laws.
+  A joint law of the input and continuation gives a compositional alternative.
+* [One persistent private bit](docs/design/PERSISTENT_PRIVATE_BIT.md)
+  extends KFOL's disclosed rounds. A public posterior and two conditional
+  payoff vectors suffice when the only secret is a bit. With three possible
+  states, the relative probabilities of vanishingly rare states can matter.
 
 ## Uniform equilibrium for every finite quitting game
 
