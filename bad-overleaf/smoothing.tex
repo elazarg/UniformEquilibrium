@@ -1,0 +1,73 @@
+\section{A smooth function from bounded path weights}\label{sec:smoothing}
+
+If the hypothesis on paths in \cref{prop:paths} fails, then for
+some $0<\rho\le1$ a common finite bound applies to all path weights
+in $B$. We can decrease $\rho$ since this only restricts the allowed
+steps. Let $B_*=[-M-1,M+1]^I$.
+
+\begin{proposition}\label[proposition]{prop:smooth}
+If the weights of all paths for this $\rho$ are bounded, there is a
+smooth function $H_0:\R^I\to\R$ such that for every $x\in B_*$ and
+every equilibrium $q$ at $x$,
+\begin{equation}\label{eq:potential}
+ H_0(F(q,x))+a(q)\le H_0(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $x\in B$ let $\Phi_n(x)$ be the maximal weight of a path starting
+at $x$ with at most $n$ steps. Include the empty path of weight zero.
+For each length, the constraints \eqref{eq:step} define a closed
+subset of a finite product of compact boxes and cubes. The weight is
+continuous, so the maximum exists. Moreover $\Phi_n$ is upper
+semicontinuous. For each real $b$, the set $\{\Phi_n\ge b\}$ is
+the projection onto the starting point of a finite union of compact
+sets of paths of weight at least $b$.
+
+It follows that $\Phi=\sup_n\Phi_n$ is Borel measurable and, by
+hypothesis, bounded. For every allowed step,
+\begin{equation}\label{eq:capacity}
+ \Phi(x)\ge a(q)+\Phi(y)\qquad(x\xrightarrow{q}y),
+\end{equation}
+since we can prepend the step to any path starting at $y$.
+The supremum over lengths need not be attained.
+
+We wish to smooth \eqref{eq:capacity} while preserving its full
+decrease on exact steps. Fix $x\in B_*$, an equilibrium $q$ there,
+and $y=F(q,x)$. Convexity gives $y\in B_*$. We claim that for
+\emph{every} $h\in[0,\rho]^I$,
+\begin{equation}\label{eq:translated}
+ x+h\xrightarrow{q}y+h
+\end{equation}
+is allowed in $B$. Indeed, $F(q,x+h)=y+c(q)h$, so the output
+error is exactly $a(q)\norm h$. In row $i$, abbreviating $c=c(q)$,
+the two gains from switching to a pure action change by
+\begin{align*}
+ [Q_i(q)-F_i(q,x+h)]-[Q_i(q)-F_i(q,x)]&=-c h_i,\\
+ [C_i(q,x+h)-F_i(q,x+h)]-[C_i(q,x)-F_i(q,x)]
+   &=(c_{-i}(q)-c)h_i .
+\end{align*}
+The first change is nonpositive. The second is bounded above by
+$\rho a(q)$ because $c_{-i}(q)-c=q_i c_{-i}(q)$ is the probability
+that $i$ quits alone. The original gains were nonpositive, proving
+\eqref{eq:translated}. The direction of translation matters. A
+negative $h_i$ could increase the gain from quitting by order
+$|h_i|$ even when $a(q)$ is arbitrarily small.
+
+Extend $\Phi$ by zero off $B$ and take a smooth probability density
+$\psi$ compactly supported in $(0,\rho)^I$. Set
+\[
+ H_0(x)=\int_{\R^I}\psi(h)\Phi(x+h)\,dh .
+\]
+Changing variables to $z=x+h$ places all derivatives on
+$\psi(z-x)$, so $H_0$ is smooth. The translated endpoints in
+\eqref{eq:translated} belong to $B$ for the whole support of $\psi$.
+Integrating \eqref{eq:capacity} for those steps proves
+\eqref{eq:potential}.
+\end{proof}
+
+Thus a counterexample with all players normal would yield a single
+smooth function satisfying \eqref{eq:potential} on the entire box.
+The freedom to start a path at any vector is essential here. In the
+next section we will vary the continuation along paths that need
+have no interpretation as sequences of play.

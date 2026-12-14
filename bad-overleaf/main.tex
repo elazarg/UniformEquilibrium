@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{184B65}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Uniform equilibrium payoffs in four-player quitting games}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\solo}[1]{r^{#1}}
+\newcommand{\cl}[1]{\overline{#1}}
+\DeclareMathOperator{\clip}{clip}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=5000
+\widowpenalty=5000
+\title{Uniform equilibrium payoffs in four-player\\quitting games}
+% Insert the author names and affiliations here before submission.
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+Every four-player quitting game with arbitrary real rewards admits a
+uniform equilibrium payoff in independent behavioral strategies.
+We also prove existence for any finite number of players when each
+player's payoff from quitting alone covers her minmax value.
+We study finite sequences of one-stage games in which the error allowed
+at each stage is proportional to its probability of absorption.
+If a common bound on the sums of these probabilities held at some
+positive error tolerance, a one-sided
+smoothing of the maximal remaining sum would give a smooth function
+decreasing along every exact Nash step. We exclude such a function by
+tracking the Brouwer degree of equilibria whose payoffs lie in a fixed
+component of a strict sublevel set. A separate argument using the
+singleton rewards shows why four players suffice to dispense with the
+minmax hypothesis.
+\end{abstract}
+
+\section{Introduction}
+
+In a quitting game each player faces the same decision at every live
+date. She can quit, thereby ending play, or continue, leaving the other
+players the opportunity to end it. The reward depends on the entire set
+of players who quit at the first exit date. Even if a proposed strategy
+calls for only one player to randomize at a time, another player can
+try to quit on the same date. Thus the rewards for simultaneous exits
+can affect incentives even when those exits have zero probability under
+the proposed strategies.
+
+Our main result gives one payoff vector for each four-player game.
+For every desired accuracy, the players can choose independent
+behavioral strategies that approximate this vector and bound all
+unilateral gains at every sufficiently long finite horizon. The choice
+of strategies may depend on the accuracy. We allow all signs and ties
+among the rewards, including those for simultaneous exits.
+
+Solan \cite{Solan99} proved existence for three-player absorbing games.
+Solan and Vieille \cite{SV01} developed a recursive approach to quitting
+games and gave a four-player example illustrating the role of periodic
+play. Simon \cite{Simon07,Simon12} studied orbits of one-stage
+equilibrium correspondences and related the case of normal players
+to a question in topological dynamics. A player is normal if her reward
+from quitting alone is at least her minmax value. Solan and Solan
+\cite{SS20} obtained existence with a public signal for general quitting
+games and ordinary approximate equilibria under a condition on a
+matrix of singleton rewards. Ashkenazi-Golan, Krasikov, Rainer and
+Solan \cite{AKRS24} used cumulative absorption to describe limits of
+strategy profiles, including limits in which many small probabilities
+of quitting accumulate.
+
+Two difficulties motivate our proof. First, the one-stage equilibrium
+in which everyone continues can be repeated indefinitely without
+producing any absorption. We therefore measure a finite sequence by
+the sum of its \emph{conditional} probabilities of absorption.
+Second, absorption under prescribed play can have probability one
+while a single deviation leaves positive probability of perpetual
+play. This is where the minmax condition enters.
+When at least two players have divergent sums of quitting probabilities,
+absorption survives every unilateral deviation. With just one such
+player, we instead construct an approximate equilibrium with a
+punishment after a finite deadline.
+
+The topological part of the proof addresses the first difficulty.
+View a continuation payoff as the input to a one-stage game and a
+Nash payoff as its output. Suppose that some smooth function decreases
+by at least the absorption probability at every such step. Then the
+outputs stay in the same strict sublevel set as the input, although
+they may move between components. We assign to each component the
+degree of the equilibria returning to it. At a minimum of the function
+on the component, only the all-Continue product can return. At a carefully
+chosen lower level, the same calculation forces equilibria with positive
+absorption to have degree $-1$ in a specified component. We transport
+this degree back to a minimum, where the relevant set is empty.
+
+\Cref{sec:model} states the results and gives the passage from terminal
+to uniform payoffs. \Cref{sec:normal} isolates the player-count argument.
+\Cref{sec:paths,sec:smoothing} derive the smooth function from a
+hypothetical failure of equilibrium in a game of normal players.
+\Cref{sec:degree} gives the contradiction. We include proofs of all
+game-theoretic reductions.
+
+\input{model}
+\input{normal}
+\input{paths}
+\input{smoothing}
+\input{degree}
+
+\begin{thebibliography}{9}
+\bibitem{AKRS24}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan (2024).
+\href{https://doi.org/10.1007/s10107-022-01807-6}{Absorption paths and
+equilibria in quitting games}.
+\emph{Mathematical Programming} \textbf{203}, 735--762.
+
+\bibitem{Deimling}
+K. Deimling (1985).
+\emph{Nonlinear Functional Analysis}. Springer, Berlin.
+
+\bibitem{Simon07}
+R. S. Simon (2007).
+\href{https://doi.org/10.1016/j.aam.2006.07.002}{The structure of
+non-zero-sum stochastic games}.
+\emph{Advances in Applied Mathematics} \textbf{38}, 1--26.
+
+\bibitem{Simon12}
+R. S. Simon (2012).
+\href{https://doi.org/10.1287/moor.1110.0524}{A topological approach
+to quitting games}.
+\emph{Mathematics of Operations Research} \textbf{37}, 180--195.
+
+\bibitem{Solan99}
+E. Solan (1999).
+\href{https://doi.org/10.1287/moor.24.3.669}{Three-player absorbing games}.
+\emph{Mathematics of Operations Research} \textbf{24}, 669--698.
+
+\bibitem{SS20}
+E. Solan and O. N. Solan (2020).
+\href{https://doi.org/10.1287/moor.2019.0996}{Quitting games and linear
+complementarity problems}.
+\emph{Mathematics of Operations Research} \textbf{45}, 434--454.
+
+\bibitem{SV01}
+E. Solan and N. Vieille (2001).
+\href{https://doi.org/10.1287/moor.26.2.265.10549}{Quitting games}.
+\emph{Mathematics of Operations Research} \textbf{26}, 265--285.
+\end{thebibliography}
+\end{document}

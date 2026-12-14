@@ -1,0 +1,288 @@
+\section{The degree of equilibria returning to a component}\label{sec:degree}
+
+\begin{proposition}\label[proposition]{prop:impossible}
+For every finite nonempty set of players and every reward table,
+there is no continuously differentiable function $H_0$ on a
+neighborhood of $B_*$ satisfying \eqref{eq:potential}.
+\end{proposition}
+
+Assume such a function exists. It is convenient to put the point of
+indifference between quitting alone and continuing at the origin.
+For the rest of this section use the coordinates
+\[
+ K=B_*-s,\quad H(x)=H_0(x+s),\quad
+ Y(x,q)=F(q,x+s)-s,\quad m(x)=\min_i x_i .
+\]
+A \emph{root at $x$} means an equilibrium of the one-stage game
+at $x+s$. These coordinates apply only to continuation vectors
+and one-stage payoffs. The payoff of perpetual play in the original
+game remains zero.
+
+The origin and every column $G_{\cdot j}=\solo j-s$ lie in the
+interior of the box $K$. For all products $q$, $Y(x,q)$ belongs
+to $K$ if $x\in K$, by convexity. Our assumption gives
+\begin{equation}\label{eq:drift}
+ H(Y(x,q))+a(q)\le H(x)\qquad(x\in K,\ q\text{ a root at }x).
+\end{equation}
+The all-Continue product $q=0$ is a root precisely for $m(x)\ge0$,
+in which case $Y(x,0)=x$. Every other root strictly decreases $H$.
+
+\subsection{At and near the boundary of the positive orthant}
+
+\begin{lemma}\label[lemma]{lem:local}
+For $x\in K$ with $x\ge0$ and $x_j=0$,
+\begin{equation}\label{eq:derivative}
+ DH(x)[G_{\cdot j}-x]\le-1 .
+\end{equation}
+For every $\xi>0$ there exists $\delta>0$ such that for all $x\in K$
+with $m(x)\ge\xi$, every nonzero root at $x$ satisfies $a(q)\ge\delta$.
+\end{lemma}
+\begin{proof}
+Suppose first that $x_i>0$ for $i\ne j$. With only $j$ quitting,
+at probability $u>0$ small enough, every other player strictly
+prefers to continue by continuity. Player $j$ is indifferent.
+The resulting root has absorption probability $u$ and output
+$(1-u)x+uG_{\cdot j}$. Subtract $H(x)$ in \eqref{eq:drift},
+divide by $u$, and let $u\downarrow0$. At a point with further
+zero coordinates, approach it by increasing those coordinates
+slightly in $K$ and apply continuity of $DH$.
+
+At $q=0$ the advantage of continuing over quitting for $i$ is $x_i$.
+When $m(x)\ge\xi$ compactness gives a common neighborhood of zero
+on which all players strictly prefer to continue. The only possible
+root there is zero. Off this neighborhood in the unit cube the
+continuous function $a$ has a positive minimum.
+\end{proof}
+
+The margin $\xi$ cannot in general be dropped. For example, with
+two players let $s_1=s_2=0$, $r_1^2=r_2^1=-1$ and
+$r(\{1,2\})=0$. At $x=(u,u)$ for $0<u<1$, both players can quit
+with probability $u/(1+u)$. The quit offer is zero and the continue
+offer is $-u/(1+u)+u/(1+u)=0$. These nonzero roots converge to zero
+as $u\downarrow0$. We will fix the margin before choosing a sublevel.
+
+\subsection{Degrees of groups of roots}
+
+Let $\Omega=(-1,2)^I$. On its closure use the residual
+\[
+ R_x(q)=q-\clip\big(q+Q(q)-C(q,x+s)\big),
+\]
+extending the offers polynomially to all real $q$. All zeros are
+in $[0,1]^I$ and are precisely the roots at $x$. For example, at
+$q_i=0$ the projection fixes this coordinate exactly when continuing
+is optimal. At $q_i=1$ the analogous condition is optimality of
+quitting. Interior coordinates require equality of the offers.
+
+We use Brouwer degree at zero, with the normalization, excision,
+additivity and homotopy properties in \cite[Chapter 1]{Deimling}.
+The total degree satisfies
+\begin{equation}\label{eq:total}
+ \deg(R_x,\Omega,0)=1 .
+\end{equation}
+Indeed multiplying the clipped map by a parameter decreasing from
+one to zero gives a homotopy to the identity residual. Its zeros
+remain in the unit cube. Moreover, for $m(x)>0$ the clipped map is
+identically zero on a neighborhood of $q=0$ in the ambient space.
+The all-Continue root then has local degree one.
+
+We give the precise invariance argument used to group roots. It
+allows the zeros within a group to be nonisolated.
+
+\begin{lemma}\label[lemma]{lem:degree}
+Let $x:[0,1]\to K$ be continuous and set
+\[
+ Z=\{(t,q)\in[0,1]\times\cl\Omega:R_{x(t)}(q)=0\}.
+\]
+If $E$ is relatively open and closed in $Z$, the degree of the roots
+in $E_t=\{q:(t,q)\in E\}$ is independent of $t$.
+\end{lemma}
+\begin{proof}
+At a fixed $t_0$ the two classes $E_{t_0}$ and $(Z\setminus E)_{t_0}$
+are disjoint compact subsets of $\Omega$. Enclose them in open sets
+$U,V$ with disjoint closures contained in $\Omega$. The degree of
+the first class is $\deg(R_{x(t_0)},U,0)$, independent of the
+isolating neighborhood by excision. An empty class has degree zero.
+
+The same neighborhoods enclose their respective classes for all
+$t$ sufficiently near $t_0$. Otherwise a sequence with $t\to t_0$
+and a root outside its assigned neighborhood has a convergent
+subsequence. Since both classes are closed in the compact graph,
+the limit belongs to the same class at $t_0$, a contradiction.
+This also shows that an empty class stays empty locally.
+There are no zeros on $\partial U$ throughout this parameter
+interval. Homotopy invariance gives local constancy, and connectedness
+of the interval gives constancy.
+\end{proof}
+
+For $h\in\R$ set
+\[
+ K_h=\{x\in K:H(x)<h\}.
+\]
+Each point of $K_h$ has arbitrarily small convex relative
+neighborhoods in $K_h$, obtained by intersecting $K$ with small
+balls. Thus components are path connected and relatively open in
+$K$. They are closed relative to $K_h$.
+
+For a component $V$ of $K_h$ and input $x\in V$, define $d(V)$ as
+the degree of the roots whose outputs $Y(x,q)$ belong to $V$.
+All outputs lie in $K_h$ by \eqref{eq:drift}. Along any path in
+$V$, the preimage of $V$ under the output map on the zero graph
+is therefore both open and closed there. By \cref{lem:degree} the
+definition is independent of the input in $V$.
+
+\begin{lemma}\label[lemma]{lem:min}
+Let $z$ minimize $H$ on $\cl V$ for a component $V$ of $K_h$.
+Then $z\in V$, $m(z)\ne0$, and
+\begin{equation}\label{eq:min}
+ d(V)=
+ \begin{cases}
+  0 &\text{if }m(z)<0,\\
+  1 &\text{if }m(z)>0.
+ \end{cases}
+\end{equation}
+No nonzero root at $z$ has output in $\cl V$.
+\end{lemma}
+\begin{proof}
+The closure is compact, and the minimum is strictly less than $h$
+because $V$ is nonempty. Relative closedness in $K_h$ gives $z\in V$.
+For every nonzero root, \eqref{eq:drift} puts the output strictly
+below this minimum. If $m(z)=0$, choose $j$ with $z_j=0$.
+By \eqref{eq:derivative} a short segment towards $G_{\cdot j}$
+decreases $H$. This segment lies in $K$ by convexity and initially
+in $V$ by relative openness, contradicting minimality. Here the
+freedom to move into negative coordinates is important.
+For $m(z)<0$ there is no all-Continue root. For $m(z)>0$ this root
+returns to $z$ with local degree one. This proves \eqref{eq:min}.
+\end{proof}
+
+\subsection{A uniform descent to the boundary}
+
+We need to reach a lower sublevel while still keeping a positive
+distance from the boundary $m=0$. The remainder of the descent
+will identify which component of that lower sublevel to use.
+
+\begin{lemma}\label[lemma]{lem:passage}
+There exist $\eta,\gamma>0$ with the following properties.
+\begin{enumerate}
+\item Every minimizer $z$ in \cref{lem:min} with $m(z)>0$ satisfies
+$m(z)>\eta$.
+\item From any $x\in K$ with $m(x)=\eta$ there is a path in $K$ to
+a point with $m=0$, with a marked point $b$ on the path.
+Up to and including $b$ we have $m\ge\eta/2$ and $H\le H(x)$.
+From $b$ through the endpoint we have $H\le H(x)-\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $D\ge1$ bounding $\norm{G_{\cdot j}-x}$ for all $j\in I$
+and $x\in K$, and let $L\ge1$ be a Lipschitz
+constant of $H$ on $K$ in the sup norm. For each $j$ the derivative
+along the segment $(1-u)x+uG_{\cdot j}$ is continuous in $(x,u)$.
+By \cref{lem:local} it is at most $-1$ on the compact set
+$x\in K$, $x\ge0$, $x_j=u=0$. Compactness and finiteness of $I$
+therefore give $\eta_0>0$ and $0<u_0<1$ such that
+\begin{equation}\label{eq:uniform-derivative}
+ \frac{d}{du}H((1-u)x+uG_{\cdot j})\le-\tfrac12
+ \quad\text{for }0\le u\le u_0,\quad
+ x\in K,\ x\ge0,\ x_j\le\eta_0 .
+\end{equation}
+In particular, the intermediate points in this estimate need only
+belong to $K$. Choose
+\[
+ 0<\eta<\min\{\eta_0,u_0/(4L)\},\qquad
+ u_1=\min\{u_0/2,\eta/(2D)\},\qquad \gamma=u_1/2 .
+\]
+A minimum in a relatively open component with
+$0<m(z)\le\eta$ is impossible by local descent in
+\eqref{eq:uniform-derivative}.
+
+Now take $x_j=m(x)=\eta$. Follow the segment in
+\eqref{eq:uniform-derivative}, marking $b$ at parameter $u_1$.
+Through $b$ the displacement is at most $\eta/2$, and from $b$
+onward the drop is at least $\gamma$. Stop if the minimum coordinate
+first reaches zero. Otherwise at $u_0$ all coordinates are positive
+and the $j$th is $(1-u_0)\eta$, since $G_{jj}=0$. Move that coordinate
+alone to zero. The increase anywhere along this last segment is at
+most $L\eta<u_0/4$, whereas the preceding drop was at least $u_0/2$.
+The net drop is at least $u_0/4\ge\gamma$ throughout.
+\end{proof}
+
+\subsection{The critical level}
+
+\begin{proof}[Proof of \cref{prop:impossible}]
+Consider the first level at which a component of degree one can
+reach a point with a nonpositive coordinate. More precisely, let
+\[
+ \mathcal L=\{h\in\R:\text{some component $V$ of $K_h$ has }
+       d(V)=1\ \text{and meets }\{m\le0\}\},\qquad
+ t=\inf\mathcal L .
+\]
+For $h>\max_K H$ the whole box is a single component, and
+\eqref{eq:total} gives its degree one. Thus $\mathcal L$ is nonempty
+and $t$ is finite since $t\ge\min_K H$.
+
+We first claim that every component $W$ of $K_t$ meeting
+$\{m\le0\}$ has degree zero. If it had degree one, a minimizer
+$z$ on its closure would lie in $W$ and have $m(z)>0$ by
+\cref{lem:min}. Join a point of $W$ with $m\le0$ to $z$ by a path
+in $W$. The maximum of $H$ on this compact path is strictly below
+$t$, so the path lies in some $K_{h'}$ with $h'<t$. Its component
+there is contained in $W$ and still has $z$ as a minimizer on
+its closure. By \cref{lem:min} this component has degree one,
+contradicting the infimum. Since zero and one are the only possibilities,
+the claim follows. In particular $t\notin\mathcal L$.
+
+Fix $\eta,\gamma$ from \cref{lem:passage}. Take $\delta>0$ from
+\cref{lem:local} for the margin $\xi=\eta/2$. Choose
+\[
+ h\in\mathcal L,\qquad t<h<t+\min\{\gamma,\delta\}
+\]
+and a witnessing component $V$ of $K_h$. A minimizer $z$ on
+$\cl V$ lies in $V$ and satisfies $m(z)>\eta$.
+Along a path in $V$ from a point with $m\le0$ to $z$, let $x$
+be the last point with $m(x)=\eta$. The remaining path from $x$
+to $z$ has $m\ge\eta$.
+
+Starting at $x$, follow the path in \cref{lem:passage} with marked
+point $b$. It stays in $V$ because $H\le H(x)<h$. From $b$ to
+its endpoint with $m=0$ the entire path lies in $K_t$, since
+$H\le H(x)-\gamma<t$. Thus $b$ belongs to a component $W$ of $K_t$
+meeting $\{m=0\}$. We have $W\subseteq V$ by connectedness and
+$d(W)=0$ by the claim.
+
+Now traverse the path from $b$ back to $x$ and then on to $z$.
+At every input $y$ along it, $m(y)\ge\eta/2$ and $H(y)<h$. Every
+nonzero root $q$ there satisfies
+\[
+ a(q)\ge\delta,\qquad H(Y(y,q))\le H(y)-\delta<h-\delta<t .
+\]
+On the zero graph over this path the nonzero roots form a relatively
+open and closed part, since $a$ separates them from zero.
+Their outputs all belong to $K_t$. Hence the nonzero roots with
+output in the \emph{one fixed component} $W$ also form a relatively
+open and closed part. This remains true when the input leaves $W$.
+By \cref{lem:degree} their degree is constant along the path.
+
+At $b$ the degree of all roots returning to $W$ is $d(W)=0$.
+The all-Continue root returns to $b$ with degree one, so by additivity
+the nonzero roots targeting $W$ have degree $-1$. At $z$ no nonzero
+root can have output even in $\cl V$, by \cref{lem:min}. The same
+degree is therefore zero. This contradiction proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:normal,thm:four}]
+Suppose first that every player is normal. If a uniform equilibrium
+payoff failed to exist, \cref{prop:paths} would give a positive
+tolerance at which all path weights are bounded. Then
+\cref{prop:smooth} would supply the function excluded by
+\cref{prop:impossible}. This proves \cref{thm:normal}.
+In a four-player game, failure would force every player to be normal
+by \cref{prop:normal}, contradicting \cref{thm:normal}.
+\end{proof}
+
+The player count enters through the sign count in \cref{sec:normal}.
+With four normal players and an additional abnormal player, a matrix
+having a positive entry in each row and a negative entry in each column
+need no longer have the three-cycle form. The degree argument still
+forces arbitrarily large path weights. The outstanding strategic issue
+in that case is how to handle a unique persistent player whose reward
+from quitting alone falls below her minmax value.

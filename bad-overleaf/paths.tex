@@ -1,0 +1,135 @@
+\section{From finite sequences to behavioral play}\label{sec:paths}
+
+Return to an arbitrary finite nonempty $I$. We work on a fixed box
+$B=[-M-2,M+2]^I$. In a one-stage game the continuation is specified
+first and the current payoff is computed from it. The order of this
+calculation is the reverse of chronological play.
+
+For $\rho>0$ allow the step $x\xrightarrow{q}y$ in $B$ if
+\begin{equation}\label{eq:step}
+ \norm{y-F(q,x)}\le\rho a(q),\qquad
+ e_i(q,x)\le\rho a(q)\quad(i\in I).
+\end{equation}
+A path is a finite sequence of such steps with the output of each step
+equal to the input of the next. Its \emph{weight} is the sum of the
+$a(q)$ along the path. This is the sum of conditional probabilities
+before accounting for survival to each date. It can exceed one.
+Inputs and outputs here are vectors in $B$. Their interpretation as
+payoffs will follow from the construction.
+
+\begin{proposition}\label[proposition]{prop:paths}
+Suppose that $N=I$. If for every $\rho>0$ there are paths of
+arbitrarily large weight in $B$, the game admits a uniform equilibrium
+payoff.
+\end{proposition}
+
+The proportionality to $a(q)$ in \eqref{eq:step} allows many dates
+with very little absorption. We first extract words whose total
+error is small and whose end values are close. The two requirements
+can be met together because we choose the tolerance after bounding
+the weight needed to find a return.
+
+\begin{lemma}\label[lemma]{lem:word}
+Under the path hypothesis of \cref{prop:paths}, there is a sequence
+of products $q^t$ and vectors $u^t\in B$, $t\ge1$, such that
+\begin{align}
+ &\sum_{t\ge1} a(q^t)=\infty,\label{eq:divergence}\\
+ &\sum_{t\ge1} d_t<\infty,\quad
+ d_t=\norm{u^t-F(q^t,u^{t+1})}+\max_i e_i(q^t,u^{t+1}).
+ \label{eq:summable}
+\end{align}
+\end{lemma}
+\begin{proof}
+Fix $0<\eta<1$ and cover $B$ by $J$ sets of diameter at most $\eta$
+in the sup norm. Choose $\rho>0$ with $2\rho(2J+1)\le\eta$.
+On a path of weight at least $2J$ mark the initial vector and the
+first vectors where cumulative weight reaches or exceeds
+$2,4,\ldots,2J$. Each increment is at most one, so successive marks
+are separated by weight at least one and the last mark has cumulative
+weight at most $2J+1$. Two marks lie in a common cover set. The
+subpath between them has weight in $[1,2J+1]$, endpoints within
+$\eta$, and sum of the two errors in \eqref{eq:summable} at most
+$\eta$ when read in reverse.
+
+Take such reversed words for a sequence $\eta\downarrow0$. By
+compactness, along a subsequence both endpoints converge to a common
+vector $u$. Thin this sequence so that for word $k$ the error sum and
+the distances of its endpoints to $u$ are all at most $2^{-k}$.
+Concatenate the words in this order, retaining at each date the
+vector at the start of that date in chronological order. Thus only
+the continuation on the final date of each word changes. The change
+has norm at most $2^{-k}+2^{-k-1}$.
+
+For fixed $q$, each of $F$, the two pure offers, and their
+coordinatewise maximum is $1$-Lipschitz in the continuation.
+The change in $d_t$ is therefore at most three times the continuation
+change. These additional errors are summable, and every word has
+weight at least one.
+\end{proof}
+
+\subsection{Deviations that can prevent absorption}
+
+\begin{proof}[Proof of \cref{prop:paths}]
+Take the sequence in \cref{lem:word}. Write
+$D_k=\sum_{t\ge k} d_t$. Call player $i$ persistent if
+$\sum_t q_i^t=\infty$. At least one player is persistent, by
+$a(q)\le\sum_i q_i$ and finiteness of $I$. Starting from any date
+$k$ the prescribed play absorbs almost surely, since
+\[
+ \prod_{t=k}^L c(q^t)\le
+ \exp\left(-\sum_{t=k}^L a(q^t)\right)\longrightarrow0.
+\]
+Write $U^k$ for its terminal payoff from that date. The finite
+iteration of \cref{sec:model}, with the bounded continuation term
+vanishing in the limit, gives
+\begin{equation}\label{eq:approx-value}
+ \norm{U^k-u^k}\le D_k.
+\end{equation}
+
+\smallskip
+\noindent\emph{At least two persistent players.}
+For every $i$ some other player $j$ is persistent, so even under a
+deviation by $i$ survival through $L$ has probability at most
+$\exp(-\sum_{t=k}^L q_j^t)\to0$. The definition of $d_t$ gives
+\[
+ \max\{Q_i(q^t),C_i(q^t,u^{t+1})\}\le u_i^t+d_t.
+\]
+Iterating bounds every deviation from $k$ by $u_i^k+D_k$.
+By \eqref{eq:approx-value} the tail beginning at $k$ is a terminal
+$2D_k$-equilibrium. Since $D_k\to0$, \cref{lem:terminal} applies.
+
+\smallskip
+\noindent\emph{Just one persistent player $p$.}
+The sum $R_k=\sum_{t\ge k}\sum_{i\ne p}q_i^t$ tends to zero.
+With probability at least $1-R_k$ no other player ever attempts to
+quit from date $k$, while $p$ quits almost surely. Thus
+\[
+ \norm{u^k-\solo p}\le D_k+2M R_k\longrightarrow0.
+\]
+Choose a subsequence with $q_p^k\to\alpha\in[0,1]$. All other
+coordinates tend to zero. For $i\ne p$ pass to the limit in
+$Q_i(q^k)\le u_i^k+d_k$ to obtain
+\[
+ (1-\alpha)s_i+\alpha r_i(\{i,p\})\le r_i^p .
+\]
+Since $p$ is normal, \cref{lem:solo} gives the conclusion.
+\end{proof}
+
+Only the last application of \cref{lem:solo} uses normality.
+The need for it is visible in the continuation vectors. When $p$
+alone is persistent, a deviation in which $p$ waits forever can
+leave a positive probability of perpetual play. On that event the
+game pays zero, whereas the limiting continuation assigned to $p$
+is $s_p$, which can be negative.
+
+\begin{remark}
+For example, take two players with $r^1=(-1,0)$, $r^2=(0,0)$
+and $r(\{1,2\})=(0,0)$. At continuation $x=(-1,0)$ the product
+$q=(1/2,0)$ is an equilibrium and $F(q,x)=x$. Repetition gives
+infinite weight with zero one-stage errors. Player 1 nevertheless
+gains one by waiting forever. Indeed $P_1=0>s_1$, since she can
+secure zero by continuing. The game itself has an equilibrium in
+which both players always continue. The example shows why one
+cannot infer the equilibrium property of the repeated word from
+its one-stage equalities alone.
+\end{remark}

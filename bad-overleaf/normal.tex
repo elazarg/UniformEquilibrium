@@ -1,0 +1,200 @@
+\section{Why four players suffice}\label{sec:normal}
+
+The argument in this section uses the normal-player matrix of
+Solan and Solan \cite{SS20}. We derive the particular complementarity
+conditions we need by perturbing the payoff after a date on which
+everyone continues. A single direction of perturbation will suffice.
+
+\begin{proposition}\label[proposition]{prop:normal}
+If $|I|\le4$ and the game has no uniform equilibrium payoff, then
+$N=I$.
+\end{proposition}
+
+Define the matrix $G$ by $G_{ij}=r_i^j-s_i$. Its diagonal vanishes.
+Two simple facts about minmax values will be useful. Opponents who
+always continue give $P_i\le\max\{0,s_i\}$. Also
+\begin{equation}\label{eq:abnormal}
+ i\notin N\quad\Longrightarrow\quad G_{ij}>0\quad(j\ne i).
+\end{equation}
+Indeed, if $r_i^j\le s_i$, let $j$ quit with a fixed small probability
+$\beta>0$ each date and all other opponents continue. Waiting forever
+gives $r_i^j$. For a finite private date, earlier exits give $r_i^j$
+and the quit offer is at most $s_i+2M\beta$. Send $\beta$ to zero.
+
+For the remainder of this section suppose that a uniform equilibrium payoff
+fails to exist. Some $s_i$ is positive, since otherwise everyone
+continuing forever is an equilibrium. Thus $N$ is nonempty. Write
+$A=G_{NN}$ for the submatrix on normal players.
+
+\begin{lemma}\label[lemma]{lem:matrix}
+If the game has no uniform equilibrium payoff, every column of
+$A$ has a negative entry and there exists a vector
+$z\in\R^N$, $z\ge0$, such that $Az\ge\mathbf1$.
+\end{lemma}
+\begin{proof}
+If column $p$ is nonnegative, \eqref{eq:abnormal} extends this
+inequality to the whole column of $G$. Apply \cref{lem:solo} with
+$\alpha=0$.
+
+\smallskip
+\noindent\emph{Excluding a homogeneous solution.}
+We first show that there is no probability vector $w$ on $N$ with
+\begin{equation}\label{eq:homogeneous}
+ Aw\ge0,\qquad w_i(Aw)_i=0\quad(i\in N).
+\end{equation}
+Extend $w$ by zero to $I$. Its support must contain at least two
+players by the column property. Let each player quit with constant
+probability $\beta w_i$ at each date, for $0<\beta<1$. Absorption
+occurs almost surely, even after deletion of any one player.
+As $\beta\downarrow0$ the prescribed payoff tends to
+$u=\sum_j w_j\solo j$, since the conditional probability of a
+multiplayer exit given absorption is $O(\beta)$.
+By \eqref{eq:abnormal} and \eqref{eq:homogeneous}, $u_i\ge s_i$
+for every $i$, with equality on the support.
+
+Against the stationary opponents of $i$, the best response value is
+the maximum of quitting immediately and waiting forever. Indeed each
+finite private date gives a convex combination of these two values,
+by conditioning on whether the opponents quit earlier. The former
+value tends to $s_i$ and the latter tends to
+\[
+ \frac{u_i-w_i s_i}{1-w_i}=u_i.
+\]
+Thus all regrets tend to zero, contradicting \cref{lem:terminal}.
+
+\smallskip
+\noindent\emph{A perturbed continuation.}
+Put $b_i=s_i-1$ for $i\in N$ and $b_i=s_i+1$ otherwise.
+For each $0<\lambda<1$ there are $q=q^\lambda$ and $v=v^\lambda$
+satisfying
+\begin{equation}\label{eq:perturb}
+ x=(1-\lambda)v+\lambda b,\qquad
+ v=F(q,x),\qquad q\text{ is an equilibrium at }x.
+\end{equation}
+For existence apply Brouwer's fixed point theorem to
+\[
+ (q,v)\longmapsto
+ \big(\clip(q+Q(q)-C(q,x)),\,F(q,x)\big)
+\]
+on $[0,1]^I\times[-M-1,M+1]^I$, where $\clip$ projects each
+coordinate onto $[0,1]$. The second coordinate stays in the box by
+convexity. The projection fixes a coordinate exactly when its
+chosen mixture is optimal.
+
+Take a sequence $\lambda\downarrow0$ along which $(q,v)$ converges
+to $(q^*,v^*)$. We claim $q^*=0$. First observe that if $i\notin N$
+and $q_{-i}\to0$, then eventually $q_i=0$. Otherwise pass to a
+subsequence with $q_i>0$, so $v_i=Q_i(q)\to s_i$. Let $D$ be
+the random set of opponents quitting in this product. Then
+\begin{equation}\label{eq:wait-difference}
+ C_i(q,x)-v_i=
+ \sum_{S\ne\varnothing}\Prb(D=S)(r_i(S)-v_i)
+       +\Prb(D=\varnothing)\lambda(b_i-v_i).
+\end{equation}
+All singleton differences are bounded below by a positive constant
+by \eqref{eq:abnormal}. If $d=\sum_{j\ne i}q_j$, singleton mass
+is $d+O(d^2)$ and the probability of two or more opponents quitting
+is $O(d^2)$. The sum is therefore nonnegative for small $d$,
+and the final term is strictly positive. This contradicts optimality.
+
+By continuity, $v^*=F(q^*,v^*)$ and $q^*$ is an equilibrium at
+$v^*$. If two or more coordinates of $q^*$ are positive, its stationary
+repetition gives an exact terminal equilibrium by the finite iteration
+in \cref{sec:model}. Every deviation leaves a positive probability of
+absorption per date from the opponents. If only $q^*_p$ is positive,
+the preceding observation gives $p\in N$. Then $v^*=\solo p$ and
+the quit inequalities for the other players are \eqref{eq:solo}
+with $\alpha=q^*_p$. This also contradicts failure.
+
+\smallskip
+\noindent\emph{The limit at zero.}
+We now have $q\to0$, and eventually all abnormal coordinates vanish.
+Write $d=\sum_{j\in N}q_j$ and, passing to a further subsequence, set
+\[
+ \kappa=\lim\frac{\lambda}{\lambda+d},\qquad
+ w_j=\lim\frac{q_j}{\lambda+d}\quad(j\in N).
+\]
+Thus $\kappa+\sum_j w_j=1$. Rearranging \eqref{eq:perturb} yields
+\[
+ (a(q)+\lambda c(q))(v-s)
+ =\sum_{S\ne\varnothing}\pi_q(S)(r(S)-s)+\lambda c(q)(b-s).
+\]
+Since $a(q)=d+O(d^2)$ and each singleton mass is $q_j+O(d^2)$,
+division by $\lambda+d$ gives
+\[
+ v_N^*-s_N=Aw-\kappa\mathbf1.
+\]
+For each $i\in N$, $v_i\ge Q_i(q)\to s_i$, with equality in the
+limit if $w_i>0$ because then $q_i>0$ eventually. If $\kappa=0$ we
+obtain the excluded solution \eqref{eq:homogeneous}. Hence $\kappa>0$
+and $z=w/\kappa$ has the desired property.
+\end{proof}
+
+\subsection{The residual three-player cycle}
+
+\begin{proof}[Proof of \cref{prop:normal}]
+Suppose $N\ne I$, so $n=|N|\le3$. By \cref{lem:matrix} every row of
+$A$ has a positive entry and every column a negative one. There must
+be at least $2n$ off-diagonal entries, forcing $n=3$ and equality.
+Each row and each column has one entry of each sign. Label the three
+players cyclically by $0,1,2$ so that
+\[
+ A=\begin{pmatrix}
+ 0&-b_0&a_0\\
+ a_1&0&-b_1\\
+ -b_2&a_2&0
+ \end{pmatrix},\qquad a_i,b_i>0 .
+\]
+The inequalities $a_i z_{i-1}>b_i z_{i+1}$ force all $z_i>0$.
+Multiplying them gives $\prod_i a_i>\prod_i b_i$.
+
+We construct three phases, indexed modulo three. In phase $i$ only
+player $i$ can quit. We seek phase exit probabilities $p_i\in(0,1)$
+such that
+\begin{equation}\label{eq:cycle-odds}
+ \frac{p_i}{1-p_i}=\frac{a_{i-1}}{b_{i-1}}p_{i+1}.
+\end{equation}
+To see existence let $f_i(p)=a_{i-1}p/(b_{i-1}+a_{i-1}p)$.
+The composition $f_0\circ f_1\circ f_2$ fixes zero, has derivative
+$\prod_i a_i/\prod_i b_i>1$ there, and takes $1$ to a point below
+$1$. Take an interior fixed point $p_0$ and put $p_2=f_2(p_0)$,
+$p_1=f_1(p_2)$.
+
+Consider infinite repetition of these phases. On $N$, the expected
+terminal payoff at the start of phase $i$, measured relative to $s_N$,
+is
+\[
+ y^i=a_{i+1}p_i\,\mathbf e_{i+1},
+\]
+where $\mathbf e_j$ is a coordinate vector. Indeed
+\begin{equation}\label{eq:cycle}
+ y^i=p_i A\mathbf e_i+(1-p_i)y^{i+1}.
+\end{equation}
+The negative entry in row $i-1$ cancels by \eqref{eq:cycle-odds}.
+The other two entries give the asserted positive coordinate and
+zero for the mover. The equations determine the payoffs uniquely
+since the probability of surviving a full period is less than one.
+Every outside player always continues and receives a mixture of
+singleton rewards strictly above her own singleton by
+\eqref{eq:abnormal}.
+
+The mover is indifferent throughout her phase. To control the
+incentive to join her, replace each phase $i$ by $L$ dates with
+individual quit probability $h_i=1-(1-p_i)^{1/L}$ for $i$ alone.
+This preserves all phase values. At every intermediate date the
+value is a convex combination of $\solo i$ and the next phase value.
+More precisely it lies on the segment between the two consecutive
+phase values, since the \emph{remaining} phase exit probability
+belongs to $[0,p_i]$. Thus each player's value covers her singleton,
+and the mover's equals her singleton. A waiting player $j\ne i$
+can receive at most $s_j+2Mh_i$ by quitting at this date.
+
+For any unilateral private date, all earlier play by the deviator
+is Continue. Where this changes the prescription, the deviator is
+the indifferent mover. Iterating her continuation equalities up
+to her chosen date bounds her gain by $2M\max_i h_i$. The same
+argument for infinity uses the fact that at least two other movers
+remain if one mover is removed, so survival tends to zero.
+This bounds every behavioral deviation by mixing over private dates.
+Sending $L$ to infinity contradicts \cref{lem:terminal}.
+\end{proof}

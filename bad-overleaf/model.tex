@@ -1,0 +1,165 @@
+\section{The game and the two existence results}\label{sec:model}
+
+Let $I$ be a nonempty finite set. For each nonempty $S\subseteq I$ fix
+$r(S)\in\R^I$. Write $\solo j=r(\{j\})$, $s_i=r^i_i$, and fix
+$M\ge 1$ with $\norm{r(S)}\le M$ for all $S$. Inequalities between
+vectors are coordinatewise.
+
+Starting at date $1$, the players simultaneously choose Quit or
+Continue at each live date. The stage payoff at a live date is zero.
+If the set $S$ of quitters is nonempty, every subsequent stage pays
+$r(S)$. Otherwise play continues. Denote the first exit date by
+$\theta$ and the exiting coalition by $S_\theta$. On perpetual
+continuation $\theta=\infty$ and all payoffs are zero.
+
+There is a unique live history at each date. A behavioral profile
+$\sigma$ is therefore specified by a sequence $q^t\in[0,1]^I$ of
+conditional quitting probabilities, with independent randomizations
+across players. Equivalently, players draw independent private
+first-quit dates in $\{1,2,\ldots\}\cup\{\infty\}$. The probability
+of a private date $t$ for player $i$ is
+$q^t_i\prod_{k<t}(1-q^k_i)$, with the remaining mass at infinity.
+Conversely, conditioning any private date on survival gives the
+behavioral probabilities, with arbitrary choices after zero survival.
+A unilateral deviation may replace the entire law of one private date.
+
+Write $U$ for expected terminal payoff and $g_T$ for expected average
+payoff over the first $T$ stages. With the integrands set to zero
+on $\{\theta=\infty\}$,
+\[
+ U(\sigma)=\E_\sigma[\mathbf1_{\{\theta<\infty\}}r(S_\theta)],
+ \qquad
+ g_T(\sigma)=\E_\sigma\left[\frac{(T-\theta)_+}{T}r(S_\theta)\right].
+\]
+In particular $g_T(\sigma)\to U(\sigma)$ for each fixed profile.
+A \emph{terminal $\eps$-equilibrium} is a profile at which no
+unilateral deviation gains more than $\eps$ in $U$.
+
+\begin{theorem}\label{thm:four}
+Every four-player quitting game admits a uniform equilibrium payoff.
+That is, there exists $v\in\R^I$ such that for every $\eps>0$ there
+are a behavioral profile $\sigma$ and an integer $T_0\ge1$ such that,
+for every $T\ge T_0$,
+\begin{equation}\label{eq:uniform}
+ \norm{g_T(\sigma)-v}\le\eps,\qquad
+ g_{T,i}(\tau_i,\sigma_{-i})\le g_{T,i}(\sigma)+\eps
+ \quad\text{for all $i$ and all behavioral $\tau_i$.}
+\end{equation}
+\end{theorem}
+
+Define the minmax value and the set of normal players by
+\[
+ P_i=\inf_{\sigma_{-i}}\sup_{\tau_i}U_i(\tau_i,\sigma_{-i}),
+ \qquad N=\{i\in I:P_i\le s_i\}.
+\]
+The infimum ranges over profiles of independent opponents. Thus for
+$i\in N$ and any $\eta>0$ the opponents have a profile that holds
+$i$ to at most $s_i+\eta$ against every strategy. We will use this
+profile at a publicly specified date conditional on continued play.
+
+\begin{theorem}\label{thm:normal}
+For every finite nonempty $I$, if $N=I$, the game admits a uniform
+equilibrium payoff.
+\end{theorem}
+
+\subsection{From terminal payoffs to long horizons}
+
+The following argument treats signed rewards. In particular, a player
+can use a late exit to reduce the weight of a negative payment.
+
+\begin{lemma}\label[lemma]{lem:terminal}
+A uniform equilibrium payoff exists if and only if terminal
+$\eps$-equilibria exist for every $\eps>0$.
+\end{lemma}
+\begin{proof}
+For necessity fix the profile in \eqref{eq:uniform} and take limits
+for each deviation. For sufficiency fix $i$ and $\sigma_{-i}$.
+Let $D$ be the earliest private date of any opponent, with
+$D=\infty$ if none quits. Put
+$B_i=\sup_{\tau_i}U_i(\tau_i,\sigma_{-i})$.
+For a given deviation and date $k$, replace the deviator's private
+date by infinity whenever it is at least $k$. The resulting terminal
+reward agrees with the stage-$k$ reward of the original deviation
+whenever play ended before $k$. On other plays the stage reward is
+zero and the modified terminal reward can be nonzero only if
+$k\le D<\infty$. Consequently, uniformly over deviations,
+\[
+ g_{T,i}(\tau_i,\sigma_{-i})
+ \le B_i+\frac M T\sum_{k=1}^T\Prb_{\sigma_{-i}}(k\le D<\infty).
+\]
+The last term tends to zero by Ces\`aro averaging, even if
+$\Prb(D=\infty)>0$.
+
+Take terminal $\eta_n$-equilibria $\sigma^n$ with $\eta_n\downarrow0$.
+By compactness pass to a subsequence with $U(\sigma^n)\to v$.
+For a given $\eps$ choose $n$ with $\eta_n<\eps/3$ and
+$\norm{U(\sigma^n)-v}<\eps/3$. For this fixed profile take a common
+threshold above which the last term for every player and
+$\norm{g_T(\sigma^n)-U(\sigma^n)}$ are below $\eps/3$.
+These bounds give both inequalities in \eqref{eq:uniform}.
+\end{proof}
+
+\subsection{One-stage games}
+
+At a vector $x\in\R^I$ consider the one-stage game with reward $r(S)$
+for a nonempty quitting set and continuation $x$ if everyone continues.
+For a product $q\in[0,1]^I$ write $\pi_q(S)$ for its probability of
+exactly $S$, and set
+\begin{align}
+ c(q)&=\prod_{i\in I}(1-q_i),&
+ a(q)&=1-c(q),&
+ c_{-i}(q)&=\prod_{j\ne i}(1-q_j),\label{eq:prob}\\
+ F(q,x)&=\sum_{S\ne\varnothing}\pi_q(S)r(S)+c(q)x .\notag
+\end{align}
+Here and below $q^{i,p}$ replaces coordinate $i$ by $p$. The two
+pure offers and the one-stage regret are
+\begin{align*}
+ Q_i(q)&=F_i(q^{i,1},x), & C_i(q,x)&=F_i(q^{i,0},x),\\
+ e_i(q,x)&=\max\{Q_i(q),C_i(q,x)\}-F_i(q,x).
+\end{align*}
+The quit offer is independent of $x$. Since $F_i$ is affine in $q_i$,
+$q$ is a Nash equilibrium at $x$ precisely when all $e_i(q,x)=0$.
+We call such a product an \emph{equilibrium at $x$}. For $q=0$ this
+condition is $x\ge s$. The output is then $x$.
+
+We will repeatedly use the following finite iteration. With prescribed
+products $q^1,\ldots,q^L$ and a terminal vector $u^{L+1}$, suppose
+\[
+ \max\{Q_i(q^t),C_i(q^t,u^{t+1})\}\le u_i^t+d_t,\qquad d_t\ge0.
+\]
+Against these opponents every strategy of $i$ earns at most
+$u_i^1+\sum_{t=1}^L d_t$ when survival past $L$ pays $u_i^{L+1}$.
+This follows by backward induction since the coefficient of the
+next value is a probability. Absolute errors for prescribed play add
+in the same way. For an infinite word with bounded vectors, the final
+term disappears if the probability of survival tends to zero. Against
+a deviation by $i$ it suffices that $\prod_{t=1}^L c_{-i}(q^t)\to0$.
+
+\begin{lemma}[One possible quitter]\label[lemma]{lem:solo}
+Suppose $p\in N$ and for some $\alpha\in[0,1]$,
+\begin{equation}\label{eq:solo}
+ (1-\alpha)s_i+\alpha r_i(\{i,p\})\le r^p_i
+ \qquad(i\ne p).
+\end{equation}
+Then $\solo p$ is a uniform equilibrium payoff.
+\end{lemma}
+\begin{proof}
+Fix $\eta>0$. Choose $\beta\in(0,1]$ so that \eqref{eq:solo} holds
+with $\beta$ in place of $\alpha$ and error at most $\eta$.
+This accommodates $\alpha=0$. For $L$ dates let $p$ alone quit
+with probability $\beta$ at each date. If play survives, switch to
+opponents holding $p$ to $s_p+\eta$, and prescribe any strategy for
+$p$ there. Choose $L$ so that $2M(1-\beta)^L\le\eta$.
+
+The prescribed terminal payoff is within $\eta$ of $\solo p$.
+Player $p$ can earn at most $s_p+\eta$ by any deviation. For another
+player $i$, assign the temporary terminal value $r_i^p$ at the deadline.
+Continuing preserves this value, and the quit offer is at most
+$r_i^p+\eta$. The gain of $\eta$ can be incurred only on the single
+date at which $i$ quits. More explicitly, condition on her private
+date. Earlier exits by $p$ pay $r_i^p$, and if her date lies in the
+first $L$ stages the conditional quit offer obeys the stated bound.
+Restoring the actual tail costs at most $2M(1-\beta)^L$ even under
+her deviation. The terminal regret is at most $3\eta$. The proof of
+\cref{lem:terminal} gives the claimed target.
+\end{proof}
